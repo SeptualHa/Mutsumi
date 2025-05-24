@@ -1,0 +1,2 @@
+1	0	str	False	3.3	4.4	1,23	ADD_HP|ADD_PP
+2	0	str	False	3.3	4.4	2,46	ADD_PP|ADD_PP

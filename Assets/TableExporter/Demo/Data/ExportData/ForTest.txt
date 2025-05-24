@@ -1,0 +1,2 @@
+1	ForTest_Property_outputKey_1	文本1	0	str	False	3.3	4.4	1,23	ADD_HP
+2	ForTest_Property_outputKey_2	文本2	0	str	False	3.3	4.4	2,46	ADD_PP

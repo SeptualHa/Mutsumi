@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dictionaries>
+  <Dictionary Language = "ChineseSimplified" >
+  <!-- file = Item.xlsx sheet = Item name = Name -->
+    <String Key="Item_Name_10001" Value="简单硬币" />
+    <String Key="Item_Name_10002" Value="月尘" />
+    <String Key="Item_Name_11001" Value="电吉他" />
+    <String Key="Item_Name_11002" Value="剑" />
+    <String Key="Item_Name_11003" Value="灵魂核心" />
+    <String Key="Item_Name_11004" Value="生命果" />
+    <String Key="Item_Name_11005" Value="月之泪" />
+    <String Key="Item_Name_11006" Value="园艺浇水壶" />
+    <String Key="Item_Name_11007" Value="歌词本" />
+    <String Key="Item_Name_11008" Value="便携光源" />
+    <String Key="Item_Name_11009" Value="攀爬纹章" />
+    <String Key="Item_Name_11010" Value="羽翼纹章" />
+    <String Key="Item_Name_11011" Value="猫的纹章" />
+    <String Key="Item_Name_11012" Value="试炼纹章" />
+    <String Key="Item_Name_12001" Value="黄瓜汁" />
+    <String Key="Item_Name_12002" Value="芒果汁" />
+    <String Key="Item_Name_12003" Value="苦瓜糖" />
+    <String Key="Item_Name_12004" Value="普通飞刀" />
+    <String Key="Item_Name_12005" Value="火焰飞刀" />
+    <String Key="Item_Name_12006" Value="寒冰飞刀" />
+    <String Key="Item_Name_12007" Value="毒飞刀" />
+    <String Key="Item_Name_12008" Value="月光飞刀" />
+    <String Key="Item_Name_13001" Value="破碎项链" />
+    <String Key="Item_Name_13002" Value="红色种子" />
+    <String Key="Item_Name_14001" Value="感受着 灼烧与挣扎" />
+    <String Key="Item_Name_14002" Value="将那小小的胸口撕裂" />
+    <String Key="Item_Name_14003" Value="追求着 渴望着 被折磨着" />
+    <String Key="Item_Name_14901" Value="从没觉得乐队开心过" />
+  <!-- file = Weapon.xlsx sheet = Weapon name = Name -->
+    <String Key="Weapon_Name_2001" Value="吉他" />
+    <String Key="Weapon_Name_2002" Value="剑" />
+</Dictionary>
+</Dictionaries>

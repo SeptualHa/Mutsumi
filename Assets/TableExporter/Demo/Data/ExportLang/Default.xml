@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Dictionaries>
+  <Dictionary Language = "ChineseSimplified" >
+  <!-- file = ForTest.xlsx sheet = ForTest name = Property_outputKey -->
+    <String Key="ForTest_Property_outputKey_1" Value="你好冒险家" />
+    <String Key="ForTest_Property_outputKey_2" Value="你好小伙子" />
+  <!-- file = Npc.xlsx sheet = Npc name = Name -->
+    <String Key="Npc_Name_1001" Value="小明" />
+    <String Key="Npc_Name_1002" Value="小红" />
+  <!-- file = Npc.xlsx sheet = Player name = Name -->
+    <String Key="Player_Name_1001" Value="玩家1" />
+    <String Key="Player_Name_1002" Value="玩家2" />
+</Dictionary>
+</Dictionaries>
