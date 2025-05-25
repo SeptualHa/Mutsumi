@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public enum EAnyEffect
 {
-    ADD_HP, 
+    ADD_FLOATHP, 
     ADD_BUFF, REMOVE_BUFF,
     CREATE_FLYKNIFE,CREATE_AREA
 }
@@ -23,17 +23,17 @@ public class AnyEffect
     public Dictionary<EAnyEffect, UnityAction<string[]>> anyEffects = new Dictionary<EAnyEffect, UnityAction<string[]>>();
     public AnyEffect()
     {
-        anyEffects.Add(EAnyEffect.ADD_HP, AddHP);
+        anyEffects.Add(EAnyEffect.ADD_FLOATHP, AddFloatHP);
         anyEffects.Add(EAnyEffect.ADD_BUFF, AddBuff);
         anyEffects.Add(EAnyEffect.REMOVE_BUFF, RemoveBuff);
         anyEffects.Add(EAnyEffect.CREATE_FLYKNIFE, CreateFlyKnife);
         anyEffects.Add(EAnyEffect.CREATE_AREA, CreateArea);
     }
 
-    void AddHP(string[] value)
+    void AddFloatHP(string[] value)
     {
-        Debug.Log(">>> ADD_HP " + value[0]);
-        PlayerLifeController.Instance.UpdateHpByEffect(int.Parse(value[0]));
+        Debug.Log(">>> ADD_FLOATHP " + value[0]);
+        PlayerLifeController.Instance.UpdateFloatHpByEffect(int.Parse(value[0]));
     }
 
     void AddBuff(string[] value)

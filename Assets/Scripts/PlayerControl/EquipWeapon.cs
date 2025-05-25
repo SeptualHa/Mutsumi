@@ -40,6 +40,12 @@ public class EquipWeapon : MonoBehaviour
     }
     public void AltChar(bool toMts)
     {
+        if (PlayerController.Instance.IsDying)
+        {
+            animator.Play("parry");
+            return;
+        }
+
         animator.Play(toMts ? "toMts" : "toMtm");
     }
 

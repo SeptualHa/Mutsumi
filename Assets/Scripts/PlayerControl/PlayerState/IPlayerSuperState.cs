@@ -129,7 +129,7 @@ public class IPlayerAltCharSuperState : IState
         controller.SetInSuperState(true);
         controller.SetCanInteract(false);
         controller.SetAttackEndTrue(false);
-        controller.SetInvulnerable();
+        //controller.SetInvulnerable();
 
         controller.EnableSpriteRenderer(false);
         EquipWeapon.Instance.AltChar(!controller.IsMortis);
@@ -139,7 +139,7 @@ public class IPlayerAltCharSuperState : IState
     {
         controller.SetInSuperState(false);
         controller.SetCanInteract(true);
-        controller.SetInvulnerableFalse();
+        //controller.SetInvulnerableFalse();
 
         controller.ClearReInputs();
         controller.EnableSpriteRenderer();
@@ -149,7 +149,7 @@ public class IPlayerAltCharSuperState : IState
     public void OnFixedUpdate()
     {
         // 受击
-        //if (controller.CheckHurtAll(false)) return;
+        if (controller.CheckHurtAll(false)) return;
 
         // 进行转向
         controller.CheckFaceDirection();

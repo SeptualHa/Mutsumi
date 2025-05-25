@@ -8,19 +8,21 @@ public class Defend
 {
     public int antiKnockBack;
 
-    public float antiNormal;
-    public float antiWood;
-    public float antiIce;
-    public float antiFire;
-    public float antiPoison;
+    public int antiEarth;
+    public int antiWater;
+    public int antiFire;
+    public int antiAir;
+    public int antiBlood;
+    public int antiMoonlight;
 
-    public Defend(float[] defendData)
+    public Defend(int[] defendData)
     {
-        antiKnockBack = (int)defendData[0];
-        antiNormal = defendData[1];
-        antiWood = defendData[2];
-        antiIce = defendData[3];
-        antiFire = defendData[4];
-        antiPoison = defendData[5];
+        antiKnockBack = defendData[0];
+        antiEarth = defendData[1];
+        antiWater = defendData[2];
+        antiFire = defendData[3];
+        antiAir = defendData[4];
+        antiBlood = defendData[5];
+        antiMoonlight = defendData[6];
     }
 }

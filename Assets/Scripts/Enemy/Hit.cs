@@ -18,10 +18,11 @@ public class Hit : MonoBehaviour
     [SerializeField] private int knockBackLevel = 1;
 
     [Space]
-    [Header("∂¡±Ì")]
+    [Header("…À∫¶")]
     //»Õ–‘…À∫¶
     [SerializeField] private float poiseDamage;
     //…À∫¶
+    [SerializeField] private float[] damageComposition = new float[6];
     [SerializeField] private Damage damage;
 
     [Space]
@@ -32,13 +33,14 @@ public class Hit : MonoBehaviour
         OnHit.Invoke();
     }
 
-    public void SetDamage(float[] damageData)
+    public void SetDamageByLevel(float basicDamage)
     {
-        damage.SetDamage(damageData);
-    }
-    public void SetPoiseDamage(float value)
-    {
-        poiseDamage = value;
+        float[] damages = new float[6];
+        for(int i = 0; i < 6; i++)
+        {
+            damages[i] = basicDamage * damageComposition[i];
+        }
+        damage.SetDamage(damages);
     }
 
 

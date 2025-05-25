@@ -15,6 +15,8 @@ public class Weapon : MonoBehaviour
     private DRWeapon drWeapon;
     private DRWeaponLevel drWeaponLevel;
 
+    [SerializeField] private PlayerHit[] playerHits;
+
     [Header("其他物件")]
     [SerializeField] private Animator charAnimator;
 
@@ -37,7 +39,11 @@ public class Weapon : MonoBehaviour
     void InitiateWeaponData()
     {
         drWeapon = TableManager.Instance.WeaponTable.GetData(weaponId);
+        drWeaponLevel = TableManager.Instance.WeaponLevelTable.GetData(weaponId * 10 + weaponLevel);
 
+        SetDamageByLevel();
+
+        /*
         // 普通攻击连击次数
         attackNormalCombo = drWeapon.NormalAnimationIndex.Length;
         // 特殊攻击模组加载
@@ -45,14 +51,47 @@ public class Weapon : MonoBehaviour
         specialAttack = GetComponent<PlayerSepcialAttack>();
         // 伤害
         InitiateDamage();
+        */
+    }
+    void SetDamageByLevel()
+    {
+        basicDamage = drWeaponLevel.Damage;
+        foreach(var hit in playerHits)
+        {
+            hit.SetDamageByLevel(basicDamage);
+        }
     }
 
+    /*
     void InitiateDamage()
     {
         drWeaponLevel = TableManager.Instance.WeaponLevelTable.GetData(weaponId * 10 + weaponLevel);
         basicDamage = drWeaponLevel.Damage;
-    }
+        for (int i = 0; i < normalHits.Length; i++)
+        {
+            normalHits[i].SetDamage(CreateDamage(basicDamage * drWeapon.NormalHPDamage[i],drWeapon.NormalComposition));
+        }
+        upHit.SetDamage(CreateDamage(basicDamage * drWeapon.UpHPDamage, drWeapon.UpComposition));
+        downHit.SetDamage(CreateDamage(basicDamage * drWeapon.DownHPDamage, drWeapon.DownComposition));
+        for (int i = 0; i < specialHits.Length; i++)
+        {
+            specialHits[i].SetDamage(CreateDamage(basicDamage * drWeapon.SpecialHPDamage[i], drWeapon.SpecialComposition));
+        }
+        for (int i = 0; i < altHits.Length; i++)
+        {
+            altHits[i].SetDamage(CreateDamage(basicDamage * drWeapon.AltHPDamage[i], drWeapon.AltComposition));
 
+    }
+    float[] CreateDamage(float basic, float[] composition)
+    {
+        float[] damages = new float[6];
+        for (int i = 0; i < composition.Length; i++)
+        {
+            damages[i] = basic * composition[i];
+        }
+        return damages;
+    }
+    */
 
 
 

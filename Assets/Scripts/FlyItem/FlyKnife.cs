@@ -57,7 +57,8 @@ public class FlyKnife : MonoBehaviour
         speed = speeds[(int)type];
         animator.SetInteger("type", (int)type);
 
-        hit.SetDamage(GetTypeDamage());
+        /* ÐèÒªÐÞ¸Ä */
+        //hit.SetDamage(GetTypeDamage());
     }
 
     float[] GetTypeDamage()

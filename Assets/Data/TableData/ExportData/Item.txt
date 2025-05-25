@@ -12,7 +12,7 @@
 11010	Item_Name_11010	1	item_11010	可以在空中再次跃起。	True	False	False	False		0	FALSE	FALSE						
 11011	Item_Name_11011	1	item_11011	可以通过狭窄的区域。	True	False	False	False		0	FALSE	FALSE						
 11012	Item_Name_11012	1	item_11012	可以更快地冲刺。	True	False	False	False		0	FALSE	FALSE						
-12001	Item_Name_12001	2	item_12001	使用新鲜采摘的黄瓜制成的饮料。&饮用后可以恢复生命值，休息后会自动补充。	False	False	True	True	item_1	0	True	False		ADD_HP	1	15		
+12001	Item_Name_12001	2	item_12001	使用新鲜采摘的黄瓜制成的饮料。&饮用后可以恢复生命值，休息后会自动补充。	False	False	True	True	item_1	0	True	False		ADD_FLOATHP	1	15		
 12002	Item_Name_12002	2	item_12002	使用名为芒果的东西制成的饮料。&饮用后可以缓慢恢复生命值。	False	True	False	True	item_1	0	True	False		ADD_BUFF	1|1	ADD_HP_CONTINUOUS|10+100		
 12003	Item_Name_12003	2	item_12003	清除异常状态。	False	True	False	True	item_2	0	True	True		ADD_BUFF	1|1	ADD_HP_CONTINUOUS|10+100		
 12004	Item_Name_12004	2	item_12004	造成伤害。	False	True	False	True	item_3	0	True	True		CREATE_FLYKNIFE	1	0		

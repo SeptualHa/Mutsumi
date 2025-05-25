@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class LifeController : MonoBehaviour
 {
-    [SerializeField] private Hurt hurt;
+    [SerializeField] protected Hurt hurt;
     [Header("属性")]
     [SerializeField] protected float maxHp;
     [SerializeField] private float maxPoise;
@@ -49,13 +49,13 @@ public class LifeController : MonoBehaviour
     {
         bool defendSuccess = CheckDefendSuccess(hit);
         // 血
-        CheckHpByHit(hit, defendSuccess);
+        CheckHpByHit(hit.GetDamage(), defendSuccess);
 
         // 韧性
         CheckPoiseByHit(hit);
 
         // 击退
-        CheckKnockBackByHit(hit,defendSuccess);
+        CheckKnockBackByHit(hit, defendSuccess);
     }
 
     public void GetDamageByExecute(float damage)
@@ -63,12 +63,40 @@ public class LifeController : MonoBehaviour
         UpdateHp(damage * -1);
     }
 
-    void CheckHpByHit(Hit hit,bool success)
+    protected virtual void CheckHpByHit(Damage damage, bool success)
     {
-        /* 需要加上减伤 */
-        float damage = hit.GetDamage().normalDamage * (1 - CheckAntiNormal(success));
-
-        UpdateHp(damage * -1);
+        if (damage.earthDamage > 0)
+        {
+            float dmg = damage.earthDamage * CheckAntiEarth(success);
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
+        if (damage.waterDamage > 0)
+        {
+            float dmg = damage.waterDamage * CheckAntiWater(success);
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
+        if (damage.fireDamage > 0)
+        {
+            float dmg = damage.fireDamage * CheckAntiFire(success);
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
+        if (damage.airDamage > 0)
+        {
+            Debug.Log($"{gameObject.name} > get air damage");
+            float dmg = damage.airDamage * CheckAntiAir(success);
+            Debug.Log($"{gameObject.name} > air dmg = {dmg}");
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
+        if (damage.bloodDamage > 0)
+        {
+            float dmg = damage.bloodDamage * CheckAntiBlood(success);
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
+        if (damage.moonlightDamage > 0)
+        {
+            float dmg = damage.moonlightDamage * CheckAntiMoonlight(success);
+            if (dmg != 0) UpdateHp(dmg * -1);
+        }
     }
 
     void CheckPoiseByHit(Hit hit)
@@ -90,7 +118,7 @@ public class LifeController : MonoBehaviour
         float hitK = hit.GetKnockBackLevel();
 
         /* 防击退强度足够 */
-        if (antiK > hitK) return;
+        if (antiK >= hitK) return;
 
         /* 防击退强度不足 */
         float coef = 5 - (hitK - antiK);
@@ -137,10 +165,51 @@ public class LifeController : MonoBehaviour
         return true;
 
     }
-    float CheckAntiNormal(bool success)
+
+    protected float CheckAntiEarth(bool success)
     {
-        return success ?  defend.antiNormal : 0;
+        int anti = success ? defend.antiEarth : 2;
+        return AntiToFloat(anti);
     }
+    protected float CheckAntiWater(bool success)
+    {
+        int anti = success ? defend.antiWater : 2;
+        return AntiToFloat(anti);
+    }
+    protected float CheckAntiFire(bool success)
+    {
+        int anti = success ? defend.antiFire : 2;
+        return AntiToFloat(anti);
+    }
+    protected float CheckAntiAir(bool success)
+    {
+        int anti = success ? defend.antiAir : 2;
+        return AntiToFloat(anti);
+    }
+    protected float CheckAntiBlood(bool success)
+    {
+        int anti = success ? defend.antiBlood : 2;
+        return AntiToFloat(anti);
+    }
+    protected float CheckAntiMoonlight(bool success)
+    {
+        int anti = success ? defend.antiMoonlight : 2;
+        return AntiToFloat(anti);
+    }
+    float AntiToFloat(int anti)
+    {
+        switch (anti)
+        {
+            case 0: return 1.75f;
+            case 1: return 1.25f;
+            case 2: return 1f;
+            case 3: return 0.75f;
+            case 5: return 0.25f;
+            case 99: return 0f;
+            default: return 0.25f;
+        }
+    }
+
     float CheckAntiKnockBack(bool success)
     {
         return success ? antiKnockBack + defend.antiKnockBack : antiKnockBack;
@@ -189,8 +258,4 @@ public class LifeController : MonoBehaviour
         }
     }
 
-    public void UpdateHpByEffect(float deltaHp)
-    {
-        UpdateHp(deltaHp);
-    }
 }

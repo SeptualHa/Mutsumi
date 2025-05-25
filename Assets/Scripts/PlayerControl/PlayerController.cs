@@ -15,11 +15,24 @@ public class PlayerController : MonoBehaviour
 
     [Header("½ÇÉ«×´Ì¬")]
     [SerializeField] private bool isMortis;
+    [SerializeField] private bool isDying;
+    [SerializeField] private bool isCounter;
     public bool IsMortis
     {
         get { return isMortis; }
         set { isMortis = value; }
     }
+    public bool IsDying
+    {
+        get { return isDying; }
+        set { isDying = value; }
+    }
+    public bool IsCounter
+    {
+        get { return isCounter; }
+        set { isCounter = value; }
+    }
+    [Space]
     public bool inSuperState;
     [SerializeField] private EPlayerSuperStateType currentSuperState;
     private Dictionary<EPlayerSuperStateType, IState> playerSuperStates = new Dictionary<EPlayerSuperStateType, IState>();
@@ -546,6 +559,8 @@ public class PlayerController : MonoBehaviour
     {
         if (!InputController.Instance.AltCharButtonDown) return false;
         InputController.Instance.AltCharButtonDown = false;
+
+        // if (IsDying) return false;
 
         SwitchState(EPlayerStateType.Default);
         SwitchSuperState(EPlayerSuperStateType.AltChar);
@@ -1522,6 +1537,30 @@ public class PlayerController : MonoBehaviour
         return physicsCheck.IsOnGround;
     }
 
+    public void EnterDying()
+    {
+        Debug.Log("½øÈë±ôËÀ×´Ì¬");
+        IsDying = true;
+
+        /* ×Ô¶¯ÇÐ»» mts */
+        if (!IsMortis)
+        {
+            AltChar();
+        }
+
+        /* ²¥·ÅÌØÐ§ */
+
+        /* UI */
+
+    }
+    public void ExitDying()
+    {
+        Debug.Log("ÍÑÀë±ôËÀ×´Ì¬");
+        IsDying = false;
+
+        /* UI */
+
+    }
 
 
     #region ¶¯»­

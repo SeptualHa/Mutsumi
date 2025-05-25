@@ -782,7 +782,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.32858667, g: 0.3679245, b: 0.33295754, a: 1}
+  m_Color: {r: 0.26076898, g: 0.2830189, b: 0.26299396, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1225,7 +1225,7 @@ GameObject:
   - component: {fileID: 56686977}
   - component: {fileID: 56686976}
   m_Layer: 5
-  m_Name: fill delay
+  m_Name: hp real
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1264,7 +1264,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.6320754, g: 0.562871, b: 0.30212405, a: 1}
+  m_Color: {r: 0.6603774, g: 0.28450215, b: 0.2957224, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1974,6 +1974,100 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 75279079}
   m_CullTransparentMesh: 1
+--- !u!1 &77115806
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 77115807}
+  - component: {fileID: 77115809}
+  - component: {fileID: 77115808}
+  m_Layer: 14
+  m_Name: Alt 2 wave
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &77115807
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77115806}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.81, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6068836071707419821}
+  m_RootOrder: 7
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &77115808
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77115806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4562dcf08c5d84146afbb6bd9d7cd5e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isParried: 0
+  ignoreDefend: 0
+  canBeParied: 1
+  knockBackForce: {x: 100, y: 100}
+  knockBackLevel: 1
+  poiseDamage: 20
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1.5
+  damage:
+    earthDamage: 0
+    waterDamage: 0
+    fireDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!61 &77115809
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77115806}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -1.71, y: 0.96922207}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 2.1694746, y: 2.0092716}
+  m_EdgeRadius: 0
 --- !u!1 &77912282
 GameObject:
   m_ObjectHideFlags: 0
@@ -5141,7 +5235,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 221530044}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.46, y: 0.48, z: 0}
+  m_LocalPosition: {x: -0.344, y: 0.812, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16953,7 +17047,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 343901852}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.246, z: 0}
+  m_LocalPosition: {x: 1.088, y: 0.205, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -18156,7 +18250,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 378771499}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.66, y: -0.246, z: 0}
+  m_LocalPosition: {x: -1.148, y: 0.213, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26358,7 +26452,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 780619966}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -36.51, y: 3.1, z: 0}
+  m_LocalPosition: {x: -28.1, y: -4.77, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -26505,6 +26599,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   parameter: {fileID: 11400000, guid: 5033b3209f0955e46b08ea0904d39cee, type: 2}
   isMortis: 0
+  isDying: 0
+  isCounter: 0
   inSuperState: 0
   currentSuperState: 0
   currentState: 0
@@ -26704,14 +26800,16 @@ MonoBehaviour:
   getDefend: 0
   defend:
     antiKnockBack: 0
-    antiNormal: 0
-    antiWood: 0
-    antiIce: 0
+    antiEarth: 0
+    antiWater: 0
     antiFire: 0
-    antiPoison: 0
+    antiAir: 0
+    antiBlood: 0
+    antiMoonlight: 0
   currentHp: 0
   currentPoise: 0
   currentDefendPoise: 0
+  currentFloatHp: 0
 --- !u!1 &781132489
 GameObject:
   m_ObjectHideFlags: 0
@@ -32583,7 +32681,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 55.130737, y: 31.521118}
+  m_AnchoredPosition: {x: 55.13086, y: 31.521118}
   m_SizeDelta: {x: 289.00732, y: 207}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &819738169
@@ -33822,7 +33920,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 886770032}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.34, y: 0.45, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -33995,11 +34093,12 @@ MonoBehaviour:
   getDefend: 0
   defend:
     antiKnockBack: 0
-    antiNormal: 0
-    antiWood: 0
-    antiIce: 0
+    antiEarth: 0
+    antiWater: 0
     antiFire: 0
-    antiPoison: 0
+    antiAir: 0
+    antiBlood: 0
+    antiMoonlight: 0
   currentHp: 0
   currentPoise: 0
   currentDefendPoise: 0
@@ -35407,10 +35506,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
@@ -37839,7 +37938,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1072989948}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.77, y: -0.41, z: 0}
+  m_LocalPosition: {x: -1.28, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40472,12 +40571,14 @@ MonoBehaviour:
   knockBackForce: {x: 500, y: 250}
   knockBackLevel: 1
   poiseDamage: 10
+  damageComposition: []
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -42094,6 +42195,100 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
+--- !u!1 &1224355967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1224355968}
+  - component: {fileID: 1224355970}
+  - component: {fileID: 1224355969}
+  m_Layer: 14
+  m_Name: Alt 2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!4 &1224355968
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224355967}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0.81, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2659628371244289112}
+  m_RootOrder: 8
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1224355969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224355967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4562dcf08c5d84146afbb6bd9d7cd5e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  isParried: 0
+  ignoreDefend: 0
+  canBeParied: 1
+  knockBackForce: {x: 100, y: 100}
+  knockBackLevel: 1
+  poiseDamage: 30
+  damageComposition:
+  - 1.3
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  damage:
+    earthDamage: 0
+    waterDamage: 0
+    fireDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!61 &1224355970
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1224355967}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: -1.71, y: 0.96922207}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0, y: 0}
+    oldSize: {x: 0, y: 0}
+    newSize: {x: 0, y: 0}
+    adaptiveTilingThreshold: 0
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  serializedVersion: 2
+  m_Size: {x: 2.1694746, y: 2.0092716}
+  m_EdgeRadius: 0
 --- !u!1 &1226958182
 GameObject:
   m_ObjectHideFlags: 0
@@ -45870,6 +46065,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2659628371630150074}
   - {fileID: 2659628371244289112}
   - {fileID: 6068836071707419821}
   m_Father: {fileID: 1041212815}
@@ -46165,11 +46361,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a38d9b1c44627fe45aec9bb6ee4a482a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  HPFill: {fileID: 1565165610}
-  HPFillDelay: {fileID: 56686976}
+  HPFill: {fileID: 56686976}
+  FloatHPFill: {fileID: 1565165610}
   HPIncreaseSpeed: 2
-  HPReduceSpeed: 0.5
-  HPDelayTime: 0.5
+  HPReduceSpeed: 1
+  HPDelayTime: 0
 --- !u!1 &1367802625
 GameObject:
   m_ObjectHideFlags: 0
@@ -48760,7 +48956,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1506179994}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.96, y: 0.48, z: 0}
+  m_LocalPosition: {x: 0.512, y: 1.006, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -50885,7 +51081,7 @@ GameObject:
   - component: {fileID: 1565165611}
   - component: {fileID: 1565165610}
   m_Layer: 5
-  m_Name: fill
+  m_Name: hp float
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -50924,7 +51120,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5188679, g: 0.25780225, b: 0.26859543, a: 1}
+  m_Color: {r: 0.46666667, g: 0.6, b: 0.46666667, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -54466,7 +54662,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1716346618}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.34, y: 0.45, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -60653,17 +60849,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1920, y: 1080}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!223 &1923843370
 Canvas:
   m_ObjectHideFlags: 0
@@ -61404,7 +61600,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1955930172}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.114, y: -0.41, z: 0}
+  m_LocalPosition: {x: 1.145, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -63353,12 +63549,14 @@ MonoBehaviour:
   knockBackForce: {x: 500, y: 200}
   knockBackLevel: 1
   poiseDamage: 10
+  damageComposition: []
   damage:
-    normalDamage: 10
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 35
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 5
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -77630,13 +77828,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 100, y: 100}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 5
+  damageComposition:
+  - 0.5
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -77693,7 +77899,7 @@ GameObject:
   - component: {fileID: 2659628371089264913}
   - component: {fileID: 2659628371089264912}
   m_Layer: 14
-  m_Name: Normal air
+  m_Name: Alt 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77715,14 +77921,22 @@ MonoBehaviour:
   ignoreDefend: 0
   canBeParied: 1
   knockBackForce: {x: 300, y: 0}
-  knockBackLevel: 1
-  poiseDamage: 10
+  knockBackLevel: 2
+  poiseDamage: 20
+  damageComposition:
+  - 1.5
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -77805,9 +78019,9 @@ Transform:
   - {fileID: 2659628371599939160}
   - {fileID: 2659628372324014217}
   - {fileID: 2659628371089264915}
-  - {fileID: 2659628371630150074}
+  - {fileID: 1224355968}
   m_Father: {fileID: 1348539326}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2659628371244289113
 GameObject:
@@ -77819,8 +78033,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2659628371244289112}
   - component: {fileID: 2659628371244289119}
-  - component: {fileID: 2659628371244289118}
   - component: {fileID: 2659628371244289117}
+  - component: {fileID: 2659628371244289120}
   m_Layer: 0
   m_Name: Guitar
   m_TagString: Untagged
@@ -77843,31 +78057,20 @@ MonoBehaviour:
   weaponId: 2001
   weaponLevel: 2
   basicDamage: 0
-  attackNormalCombo: 0
-  specialAttack: {fileID: 0}
+  attackNormalCombo: 3
+  specialAttack: {fileID: 2659628371244289120}
+  playerHits:
+  - {fileID: 2659628372968007418}
+  - {fileID: 2659628372811626181}
+  - {fileID: 2659628371092247505}
+  - {fileID: 2659628371249026676}
+  - {fileID: 2659628372464303080}
+  - {fileID: 2659628371599939167}
+  - {fileID: 2659628372324014216}
+  - {fileID: 2659628371089264912}
+  - {fileID: 1224355969}
   charAnimator: {fileID: 1348539328}
   attackNormalComboTime: 0.5
---- !u!95 &2659628371244289118
-Animator:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2659628371244289113}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 3f307d8d4d7308e46872d7976c62df2a, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &2659628371244289119
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -77920,6 +78123,24 @@ SpriteRenderer:
   m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &2659628371244289120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2659628371244289113}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2face8693e12dbc489877231770c204d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  usableOnGround: 0
+  usableOnAir: 0
+  currentSAtkStep: 0
+  canReInput: 0
+  canReadReInputs: 0
+  attackOver: 0
 --- !u!1 &2659628371249026672
 GameObject:
   m_ObjectHideFlags: 0
@@ -77932,7 +78153,7 @@ GameObject:
   - component: {fileID: 2659628371249026677}
   - component: {fileID: 2659628371249026676}
   m_Layer: 14
-  m_Name: Up
+  m_Name: Up 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -77955,13 +78176,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 0, y: 200}
   knockBackLevel: 1
-  poiseDamage: 2
+  poiseDamage: 10
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0.7
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -78081,14 +78310,22 @@ MonoBehaviour:
   ignoreDefend: 0
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
-  knockBackLevel: 1
-  poiseDamage: 10
+  knockBackLevel: 3
+  poiseDamage: 17
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0.8
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -78116,7 +78353,7 @@ BoxCollider2D:
     adaptiveTiling: 0
   m_AutoTiling: 0
   serializedVersion: 2
-  m_Size: {x: 2.1491141, y: 2.2878006}
+  m_Size: {x: 1.8191895, y: 1.9484832}
   m_EdgeRadius: 0
 --- !u!114 &2659628371630150073
 MonoBehaviour:
@@ -78137,13 +78374,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2659628371630150075}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.89, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 1.52, y: -0.59, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 2659628371244289112}
-  m_RootOrder: 8
+  m_Father: {fileID: 1348539326}
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2659628371630150075
 GameObject:
@@ -78179,14 +78416,22 @@ MonoBehaviour:
   ignoreDefend: 0
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
-  knockBackLevel: 1
-  poiseDamage: 10
+  knockBackLevel: 3
+  poiseDamage: 30
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 1.3
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -78261,7 +78506,7 @@ GameObject:
   - component: {fileID: 2659628372464303081}
   - component: {fileID: 2659628372464303080}
   m_Layer: 14
-  m_Name: Down
+  m_Name: Down 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -78283,14 +78528,22 @@ MonoBehaviour:
   ignoreDefend: 0
   canBeParied: 1
   knockBackForce: {x: 100, y: -200}
-  knockBackLevel: 1
-  poiseDamage: 10
+  knockBackLevel: 3
+  poiseDamage: 30
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 1.3
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -78385,13 +78638,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 15
+  damageComposition:
+  - 1.2
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -78472,12 +78733,20 @@ MonoBehaviour:
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
   poiseDamage: 10
+  damageComposition:
+  - 1
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -83685,12 +83954,14 @@ MonoBehaviour:
   knockBackForce: {x: 10, y: 0}
   knockBackLevel: 1
   poiseDamage: 1
+  damageComposition: []
   damage:
-    normalDamage: 1
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -88718,7 +88989,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 7
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836070582074030
 MonoBehaviour:
@@ -88737,13 +89008,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 30
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 2.5
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -88786,7 +89065,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 3
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836070639892809
 MonoBehaviour:
@@ -88805,13 +89084,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 0, y: 200}
   knockBackLevel: 1
-  poiseDamage: 2
+  poiseDamage: 10
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -88853,7 +89140,7 @@ GameObject:
   - component: {fileID: 6068836070639892810}
   - component: {fileID: 6068836070639892809}
   m_Layer: 14
-  m_Name: Up
+  m_Name: Up 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88897,7 +89184,7 @@ GameObject:
   - component: {fileID: 6068836070705788728}
   - component: {fileID: 6068836070705788735}
   m_Layer: 14
-  m_Name: Normal air
+  m_Name: Alt 1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88916,7 +89203,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 2
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836070705788735
 MonoBehaviour:
@@ -88936,12 +89223,20 @@ MonoBehaviour:
   knockBackForce: {x: 100, y: 100}
   knockBackLevel: 1
   poiseDamage: 10
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0.5
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -88957,7 +89252,7 @@ GameObject:
   - component: {fileID: 6068836070784654102}
   - component: {fileID: 6068836070784654101}
   m_Layer: 14
-  m_Name: Normal 2
+  m_Name: Normal 5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -88995,13 +89290,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 15
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1.2
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -89062,7 +89365,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 6
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836071087075380
 MonoBehaviour:
@@ -89081,13 +89384,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 20
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1.5
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -89130,7 +89441,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 4
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836071316213753
 MonoBehaviour:
@@ -89149,13 +89460,21 @@ MonoBehaviour:
   canBeParied: 1
   knockBackForce: {x: 100, y: -200}
   knockBackLevel: 1
-  poiseDamage: 10
+  poiseDamage: 15
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1.2
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -89197,7 +89516,7 @@ GameObject:
   - component: {fileID: 6068836071316213754}
   - component: {fileID: 6068836071316213753}
   m_Layer: 14
-  m_Name: Down
+  m_Name: Down 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89265,8 +89584,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6068836071707419821}
   - component: {fileID: 6068836071707419816}
-  - component: {fileID: 6068836071707419823}
   - component: {fileID: 6068836071707419822}
+  - component: {fileID: 6068836071707419824}
   m_Layer: 0
   m_Name: Sword
   m_TagString: Untagged
@@ -89288,14 +89607,14 @@ Transform:
   m_Children:
   - {fileID: 6068836072028686130}
   - {fileID: 6068836070784654100}
-  - {fileID: 6068836070705788734}
   - {fileID: 6068836070639892808}
   - {fileID: 6068836071316213752}
-  - {fileID: 6068836072081362383}
   - {fileID: 6068836071087075371}
   - {fileID: 6068836070582074029}
+  - {fileID: 6068836070705788734}
+  - {fileID: 77115807}
   m_Father: {fileID: 1348539326}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &6068836071707419822
 MonoBehaviour:
@@ -89312,31 +89631,37 @@ MonoBehaviour:
   weaponId: 2002
   weaponLevel: 1
   basicDamage: 0
-  attackNormalCombo: 0
-  specialAttack: {fileID: 0}
+  attackNormalCombo: 2
+  specialAttack: {fileID: 6068836071707419824}
+  playerHits:
+  - {fileID: 6068836072028686131}
+  - {fileID: 6068836070784654101}
+  - {fileID: 6068836070639892809}
+  - {fileID: 6068836071316213753}
+  - {fileID: 6068836071087075380}
+  - {fileID: 6068836070582074030}
+  - {fileID: 6068836070705788735}
+  - {fileID: 77115808}
   charAnimator: {fileID: 1348539328}
   attackNormalComboTime: 0.5
---- !u!95 &6068836071707419823
-Animator:
-  serializedVersion: 5
+--- !u!114 &6068836071707419824
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6068836071707419820}
-  m_Enabled: 0
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 4e6d6aaf62529d54eb61d419e145feba, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f54aff55b01f7e94296f6568d42ee0d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  usableOnGround: 0
+  usableOnAir: 0
+  currentSAtkStep: 0
+  canReInput: 0
+  canReadReInputs: 0
+  attackOver: 0
 --- !u!1 &6068836072028686129
 GameObject:
   m_ObjectHideFlags: 0
@@ -89349,7 +89674,7 @@ GameObject:
   - component: {fileID: 6068836072028686140}
   - component: {fileID: 6068836072028686131}
   m_Layer: 14
-  m_Name: Normal 1
+  m_Name: Normal 4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -89388,12 +89713,20 @@ MonoBehaviour:
   knockBackForce: {x: 200, y: 0}
   knockBackLevel: 1
   poiseDamage: 10
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 1
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls: []
@@ -89423,77 +89756,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2.1694746, y: 2.0092716}
   m_EdgeRadius: 0
---- !u!114 &6068836072081362376
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6068836072081362382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8508d280e5d59d440b01d5dd7448071f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!61 &6068836072081362377
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6068836072081362382}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: -1.5453608, y: 1.2184573}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 2.1491141, y: 2.2878006}
-  m_EdgeRadius: 0
---- !u!1 &6068836072081362382
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6068836072081362383}
-  - component: {fileID: 6068836072081362377}
-  - component: {fileID: 6068836072081362376}
-  m_Layer: 20
-  m_Name: Parry
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &6068836072081362383
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6068836072081362382}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.89, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6068836071707419821}
-  m_RootOrder: 5
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6180136051221847337
 GameObject:
   m_ObjectHideFlags: 0

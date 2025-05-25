@@ -6,18 +6,20 @@ using UnityEngine;
 [Serializable]
 public class Damage
 {
-    public float normalDamage;
-    public float woodDamage;
-    public float iceDamage;
+    public float earthDamage;
+    public float waterDamage;
     public float fireDamage;
-    public float poisonDamage;
+    public float airDamage;
+    public float bloodDamage;
+    public float moonlightDamage;
 
     public void SetDamage(float[] damageData)
     {
-        normalDamage = damageData[0];
-        woodDamage = damageData[1];
-        iceDamage = damageData[2];
-        fireDamage = damageData[3];
-        poisonDamage = damageData[4];
+        earthDamage = damageData[0];
+        waterDamage = damageData[1];
+        fireDamage = damageData[2];
+        airDamage = damageData[3];
+        bloodDamage = damageData[4];
+        moonlightDamage = damageData[5];
     }
 }
