@@ -71,7 +71,7 @@ public class TogglesController : MonoBehaviour
 
         if (currentToggleIndex > -1)
         {
-            //toggles[currentToggleIndex].isOn = true;
+            toggles[currentToggleIndex].isOn = true;
             toggles[currentToggleIndex].Select();
         }
     }
