@@ -181,6 +181,15 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": false
                 },
                 {
+                    ""name"": ""Guitar"",
+                    ""type"": ""Button"",
+                    ""id"": ""5f676a46-6179-466f-aef7-2ca682456267"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Hold"",
+                    ""initialStateCheck"": false
+                },
+                {
                     ""name"": ""Tune"",
                     ""type"": ""Value"",
                     ""id"": ""8c06e7f2-0587-4a63-a380-5c1b7a76c496"",
@@ -268,6 +277,78 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst1"",
+                    ""type"": ""Button"",
+                    ""id"": ""bc814585-d841-4f8e-96d1-9b56791886b5"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst2"",
+                    ""type"": ""Button"",
+                    ""id"": ""d0f24d22-77ad-45fd-ba03-700f6b515fea"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst3"",
+                    ""type"": ""Button"",
+                    ""id"": ""53f80539-aa36-4cac-937f-65c91ba5e650"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst4"",
+                    ""type"": ""Button"",
+                    ""id"": ""859e18ce-017a-4ddf-ba5c-cef151e7b95e"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst5"",
+                    ""type"": ""Button"",
+                    ""id"": ""788a2674-7d8b-4f18-b6b2-4e7fe3e328e1"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst6"",
+                    ""type"": ""Button"",
+                    ""id"": ""fc9b4407-5cc7-48bc-8255-118a93cb9d27"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst7"",
+                    ""type"": ""Button"",
+                    ""id"": ""7a9c91c1-ff58-4af9-b5c7-9c4494f5454f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""MusicBurst8"",
+                    ""type"": ""Button"",
+                    ""id"": ""f946bb64-ea6b-4fc4-9b69-1ff55402de91"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""SlowTap"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -873,7 +954,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""ffd475d0-8e4e-4825-9702-6dff0052f81d"",
+                    ""id"": ""ae717d0a-a2b4-4975-96b4-554859a4ce4d"",
                     ""path"": ""<Keyboard>/numpad9"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -884,8 +965,30 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""01457734-f171-4985-8a11-42d3429fdb70"",
+                    ""path"": ""<Keyboard>/numpadPlus"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Music8"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""61973e83-1690-4e77-9446-53fae6aa08fe"",
+                    ""path"": ""<Keyboard>/pageUp"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Music8"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""0afd3e3d-32e2-4846-9655-8db804a5206d"",
-                    ""path"": ""<Keyboard>/q"",
+                    ""path"": ""<Keyboard>/numpad5"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -945,6 +1048,105 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ExitFastMap"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""5fdf56a9-e634-41f7-8b67-7f5995378ffa"",
+                    ""path"": ""<Keyboard>/numpad6"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst1"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""cb506b7d-a6ef-4009-9bd8-0b1de40ac93f"",
+                    ""path"": ""<Keyboard>/numpad3"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst2"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""90c414f5-cf6f-4dc8-8cc3-8ad895d13fe8"",
+                    ""path"": ""<Keyboard>/numpad2"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst3"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""a298cd16-2e70-4f2d-87f1-6cc2602b86bd"",
+                    ""path"": ""<Keyboard>/numpad1"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst4"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""da7e7bb7-212f-4229-a40f-dd6a57dc0fc2"",
+                    ""path"": ""<Keyboard>/numpad4"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst5"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""32529a78-e685-4908-9ddf-244cae38271a"",
+                    ""path"": ""<Keyboard>/numpad7"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst6"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""18664530-1934-4020-bd94-db1b504f0c74"",
+                    ""path"": ""<Keyboard>/numpad8"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst7"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""c294451a-b081-4c4d-a49f-d5a89bb70d79"",
+                    ""path"": ""<Keyboard>/numpad9"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MusicBurst8"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""0a990d48-b075-4030-baa2-b847963fc3b3"",
+                    ""path"": ""<Keyboard>/x"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Guitar"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1577,6 +1779,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         m_CharControls_LastItem = m_CharControls.FindAction("LastItem", throwIfNotFound: true);
         m_CharControls_NextItem = m_CharControls.FindAction("NextItem", throwIfNotFound: true);
         m_CharControls_Test = m_CharControls.FindAction("Test", throwIfNotFound: true);
+        m_CharControls_Guitar = m_CharControls.FindAction("Guitar", throwIfNotFound: true);
         m_CharControls_Tune = m_CharControls.FindAction("Tune", throwIfNotFound: true);
         m_CharControls_Music1 = m_CharControls.FindAction("Music1", throwIfNotFound: true);
         m_CharControls_Music2 = m_CharControls.FindAction("Music2", throwIfNotFound: true);
@@ -1587,6 +1790,14 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         m_CharControls_Music7 = m_CharControls.FindAction("Music7", throwIfNotFound: true);
         m_CharControls_Music8 = m_CharControls.FindAction("Music8", throwIfNotFound: true);
         m_CharControls_BreakMusic = m_CharControls.FindAction("BreakMusic", throwIfNotFound: true);
+        m_CharControls_MusicBurst1 = m_CharControls.FindAction("MusicBurst1", throwIfNotFound: true);
+        m_CharControls_MusicBurst2 = m_CharControls.FindAction("MusicBurst2", throwIfNotFound: true);
+        m_CharControls_MusicBurst3 = m_CharControls.FindAction("MusicBurst3", throwIfNotFound: true);
+        m_CharControls_MusicBurst4 = m_CharControls.FindAction("MusicBurst4", throwIfNotFound: true);
+        m_CharControls_MusicBurst5 = m_CharControls.FindAction("MusicBurst5", throwIfNotFound: true);
+        m_CharControls_MusicBurst6 = m_CharControls.FindAction("MusicBurst6", throwIfNotFound: true);
+        m_CharControls_MusicBurst7 = m_CharControls.FindAction("MusicBurst7", throwIfNotFound: true);
+        m_CharControls_MusicBurst8 = m_CharControls.FindAction("MusicBurst8", throwIfNotFound: true);
         m_CharControls_CallMenu = m_CharControls.FindAction("CallMenu", throwIfNotFound: true);
         m_CharControls_ShowFastMap = m_CharControls.FindAction("ShowFastMap", throwIfNotFound: true);
         m_CharControls_ExitFastMap = m_CharControls.FindAction("ExitFastMap", throwIfNotFound: true);
@@ -1685,6 +1896,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_CharControls_LastItem;
     private readonly InputAction m_CharControls_NextItem;
     private readonly InputAction m_CharControls_Test;
+    private readonly InputAction m_CharControls_Guitar;
     private readonly InputAction m_CharControls_Tune;
     private readonly InputAction m_CharControls_Music1;
     private readonly InputAction m_CharControls_Music2;
@@ -1695,6 +1907,14 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_CharControls_Music7;
     private readonly InputAction m_CharControls_Music8;
     private readonly InputAction m_CharControls_BreakMusic;
+    private readonly InputAction m_CharControls_MusicBurst1;
+    private readonly InputAction m_CharControls_MusicBurst2;
+    private readonly InputAction m_CharControls_MusicBurst3;
+    private readonly InputAction m_CharControls_MusicBurst4;
+    private readonly InputAction m_CharControls_MusicBurst5;
+    private readonly InputAction m_CharControls_MusicBurst6;
+    private readonly InputAction m_CharControls_MusicBurst7;
+    private readonly InputAction m_CharControls_MusicBurst8;
     private readonly InputAction m_CharControls_CallMenu;
     private readonly InputAction m_CharControls_ShowFastMap;
     private readonly InputAction m_CharControls_ExitFastMap;
@@ -1719,6 +1939,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         public InputAction @LastItem => m_Wrapper.m_CharControls_LastItem;
         public InputAction @NextItem => m_Wrapper.m_CharControls_NextItem;
         public InputAction @Test => m_Wrapper.m_CharControls_Test;
+        public InputAction @Guitar => m_Wrapper.m_CharControls_Guitar;
         public InputAction @Tune => m_Wrapper.m_CharControls_Tune;
         public InputAction @Music1 => m_Wrapper.m_CharControls_Music1;
         public InputAction @Music2 => m_Wrapper.m_CharControls_Music2;
@@ -1729,6 +1950,14 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         public InputAction @Music7 => m_Wrapper.m_CharControls_Music7;
         public InputAction @Music8 => m_Wrapper.m_CharControls_Music8;
         public InputAction @BreakMusic => m_Wrapper.m_CharControls_BreakMusic;
+        public InputAction @MusicBurst1 => m_Wrapper.m_CharControls_MusicBurst1;
+        public InputAction @MusicBurst2 => m_Wrapper.m_CharControls_MusicBurst2;
+        public InputAction @MusicBurst3 => m_Wrapper.m_CharControls_MusicBurst3;
+        public InputAction @MusicBurst4 => m_Wrapper.m_CharControls_MusicBurst4;
+        public InputAction @MusicBurst5 => m_Wrapper.m_CharControls_MusicBurst5;
+        public InputAction @MusicBurst6 => m_Wrapper.m_CharControls_MusicBurst6;
+        public InputAction @MusicBurst7 => m_Wrapper.m_CharControls_MusicBurst7;
+        public InputAction @MusicBurst8 => m_Wrapper.m_CharControls_MusicBurst8;
         public InputAction @CallMenu => m_Wrapper.m_CharControls_CallMenu;
         public InputAction @ShowFastMap => m_Wrapper.m_CharControls_ShowFastMap;
         public InputAction @ExitFastMap => m_Wrapper.m_CharControls_ExitFastMap;
@@ -1792,6 +2021,9 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Test.started += instance.OnTest;
             @Test.performed += instance.OnTest;
             @Test.canceled += instance.OnTest;
+            @Guitar.started += instance.OnGuitar;
+            @Guitar.performed += instance.OnGuitar;
+            @Guitar.canceled += instance.OnGuitar;
             @Tune.started += instance.OnTune;
             @Tune.performed += instance.OnTune;
             @Tune.canceled += instance.OnTune;
@@ -1822,6 +2054,30 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @BreakMusic.started += instance.OnBreakMusic;
             @BreakMusic.performed += instance.OnBreakMusic;
             @BreakMusic.canceled += instance.OnBreakMusic;
+            @MusicBurst1.started += instance.OnMusicBurst1;
+            @MusicBurst1.performed += instance.OnMusicBurst1;
+            @MusicBurst1.canceled += instance.OnMusicBurst1;
+            @MusicBurst2.started += instance.OnMusicBurst2;
+            @MusicBurst2.performed += instance.OnMusicBurst2;
+            @MusicBurst2.canceled += instance.OnMusicBurst2;
+            @MusicBurst3.started += instance.OnMusicBurst3;
+            @MusicBurst3.performed += instance.OnMusicBurst3;
+            @MusicBurst3.canceled += instance.OnMusicBurst3;
+            @MusicBurst4.started += instance.OnMusicBurst4;
+            @MusicBurst4.performed += instance.OnMusicBurst4;
+            @MusicBurst4.canceled += instance.OnMusicBurst4;
+            @MusicBurst5.started += instance.OnMusicBurst5;
+            @MusicBurst5.performed += instance.OnMusicBurst5;
+            @MusicBurst5.canceled += instance.OnMusicBurst5;
+            @MusicBurst6.started += instance.OnMusicBurst6;
+            @MusicBurst6.performed += instance.OnMusicBurst6;
+            @MusicBurst6.canceled += instance.OnMusicBurst6;
+            @MusicBurst7.started += instance.OnMusicBurst7;
+            @MusicBurst7.performed += instance.OnMusicBurst7;
+            @MusicBurst7.canceled += instance.OnMusicBurst7;
+            @MusicBurst8.started += instance.OnMusicBurst8;
+            @MusicBurst8.performed += instance.OnMusicBurst8;
+            @MusicBurst8.canceled += instance.OnMusicBurst8;
             @CallMenu.started += instance.OnCallMenu;
             @CallMenu.performed += instance.OnCallMenu;
             @CallMenu.canceled += instance.OnCallMenu;
@@ -1886,6 +2142,9 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Test.started -= instance.OnTest;
             @Test.performed -= instance.OnTest;
             @Test.canceled -= instance.OnTest;
+            @Guitar.started -= instance.OnGuitar;
+            @Guitar.performed -= instance.OnGuitar;
+            @Guitar.canceled -= instance.OnGuitar;
             @Tune.started -= instance.OnTune;
             @Tune.performed -= instance.OnTune;
             @Tune.canceled -= instance.OnTune;
@@ -1916,6 +2175,30 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @BreakMusic.started -= instance.OnBreakMusic;
             @BreakMusic.performed -= instance.OnBreakMusic;
             @BreakMusic.canceled -= instance.OnBreakMusic;
+            @MusicBurst1.started -= instance.OnMusicBurst1;
+            @MusicBurst1.performed -= instance.OnMusicBurst1;
+            @MusicBurst1.canceled -= instance.OnMusicBurst1;
+            @MusicBurst2.started -= instance.OnMusicBurst2;
+            @MusicBurst2.performed -= instance.OnMusicBurst2;
+            @MusicBurst2.canceled -= instance.OnMusicBurst2;
+            @MusicBurst3.started -= instance.OnMusicBurst3;
+            @MusicBurst3.performed -= instance.OnMusicBurst3;
+            @MusicBurst3.canceled -= instance.OnMusicBurst3;
+            @MusicBurst4.started -= instance.OnMusicBurst4;
+            @MusicBurst4.performed -= instance.OnMusicBurst4;
+            @MusicBurst4.canceled -= instance.OnMusicBurst4;
+            @MusicBurst5.started -= instance.OnMusicBurst5;
+            @MusicBurst5.performed -= instance.OnMusicBurst5;
+            @MusicBurst5.canceled -= instance.OnMusicBurst5;
+            @MusicBurst6.started -= instance.OnMusicBurst6;
+            @MusicBurst6.performed -= instance.OnMusicBurst6;
+            @MusicBurst6.canceled -= instance.OnMusicBurst6;
+            @MusicBurst7.started -= instance.OnMusicBurst7;
+            @MusicBurst7.performed -= instance.OnMusicBurst7;
+            @MusicBurst7.canceled -= instance.OnMusicBurst7;
+            @MusicBurst8.started -= instance.OnMusicBurst8;
+            @MusicBurst8.performed -= instance.OnMusicBurst8;
+            @MusicBurst8.canceled -= instance.OnMusicBurst8;
             @CallMenu.started -= instance.OnCallMenu;
             @CallMenu.performed -= instance.OnCallMenu;
             @CallMenu.canceled -= instance.OnCallMenu;
@@ -2119,6 +2402,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         void OnLastItem(InputAction.CallbackContext context);
         void OnNextItem(InputAction.CallbackContext context);
         void OnTest(InputAction.CallbackContext context);
+        void OnGuitar(InputAction.CallbackContext context);
         void OnTune(InputAction.CallbackContext context);
         void OnMusic1(InputAction.CallbackContext context);
         void OnMusic2(InputAction.CallbackContext context);
@@ -2129,6 +2413,14 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         void OnMusic7(InputAction.CallbackContext context);
         void OnMusic8(InputAction.CallbackContext context);
         void OnBreakMusic(InputAction.CallbackContext context);
+        void OnMusicBurst1(InputAction.CallbackContext context);
+        void OnMusicBurst2(InputAction.CallbackContext context);
+        void OnMusicBurst3(InputAction.CallbackContext context);
+        void OnMusicBurst4(InputAction.CallbackContext context);
+        void OnMusicBurst5(InputAction.CallbackContext context);
+        void OnMusicBurst6(InputAction.CallbackContext context);
+        void OnMusicBurst7(InputAction.CallbackContext context);
+        void OnMusicBurst8(InputAction.CallbackContext context);
         void OnCallMenu(InputAction.CallbackContext context);
         void OnShowFastMap(InputAction.CallbackContext context);
         void OnExitFastMap(InputAction.CallbackContext context);

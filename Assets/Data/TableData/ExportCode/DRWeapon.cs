@@ -18,6 +18,14 @@ namespace GDT
         /// </summary>
         public string Name { get; protected set; }
         /// <summary>
+        /// 图片icon  
+        /// </summary>
+        public string Image { get; protected set; }
+        /// <summary>
+        /// 可通常攻击  
+        /// </summary>
+        public bool UseAttack { get; protected set; }
+        /// <summary>
         /// 普通攻击  
         /// </summary>
         public int[] NormalAnimationIndex { get; protected set; }
@@ -37,6 +45,34 @@ namespace GDT
         /// 形态转换  
         /// </summary>
         public int AltAnimationIndex { get; protected set; }
+        /// <summary>
+        /// 上攻击消耗  
+        /// </summary>
+        public int[] UpUseCost { get; protected set; }
+        /// <summary>
+        /// 下攻击消耗  
+        /// </summary>
+        public int[] DownUseCost { get; protected set; }
+        /// <summary>
+        /// 特殊攻击消耗  
+        /// </summary>
+        public int[] SpecialUseCost { get; protected set; }
+        /// <summary>
+        /// 是否进入超状态  
+        /// </summary>
+        public int[] NormalSuperState { get; protected set; }
+        /// <summary>
+        ///   
+        /// </summary>
+        public int[] OtherSuperState { get; protected set; }
+        /// <summary>
+        /// 空中或地面  
+        /// </summary>
+        public int[] NormalAir { get; protected set; }
+        /// <summary>
+        ///   
+        /// </summary>
+        public int[] OtherAir { get; protected set; }
         /// <summary>
         /// 处决  
         /// </summary>
@@ -126,11 +162,20 @@ namespace GDT
         
             Id = int.Parse(text[index++]);
             Name = DataTableExtension.GetStringFromKey(text[index++]);
+            Image = text[index++];
+            UseAttack = bool.Parse(text[index++]);
             NormalAnimationIndex = DataTableExtension.ParseIntArr(text[index++]);
             UpAnimationIndex = int.Parse(text[index++]);
             DownAnimationIndex = int.Parse(text[index++]);
             SpecialAnimationIndex = int.Parse(text[index++]);
             AltAnimationIndex = int.Parse(text[index++]);
+            UpUseCost = DataTableExtension.ParseIntArr(text[index++]);
+            DownUseCost = DataTableExtension.ParseIntArr(text[index++]);
+            SpecialUseCost = DataTableExtension.ParseIntArr(text[index++]);
+            NormalSuperState = DataTableExtension.ParseIntArr(text[index++]);
+            OtherSuperState = DataTableExtension.ParseIntArr(text[index++]);
+            NormalAir = DataTableExtension.ParseIntArr(text[index++]);
+            OtherAir = DataTableExtension.ParseIntArr(text[index++]);
             ExecuteAnimationIndex = int.Parse(text[index++]);
             ExecuteNormalMultiplier = float.Parse(text[index++]);
             ExecuteCollapsedMultiplier = float.Parse(text[index++]);

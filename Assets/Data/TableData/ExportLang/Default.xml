@@ -26,12 +26,14 @@
     <String Key="Item_Name_12008" Value="月光飞刀" />
     <String Key="Item_Name_13001" Value="破碎项链" />
     <String Key="Item_Name_13002" Value="红色种子" />
-    <String Key="Item_Name_14001" Value="感受着 灼烧与挣扎" />
-    <String Key="Item_Name_14002" Value="将那小小的胸口撕裂" />
-    <String Key="Item_Name_14003" Value="追求着 渴望着 被折磨着" />
+    <String Key="Item_Name_14001" Value="火球" />
+    <String Key="Item_Name_14002" Value="撕裂" />
+    <String Key="Item_Name_14003" Value="渴望" />
     <String Key="Item_Name_14901" Value="从没觉得乐队开心过" />
   <!-- file = Weapon.xlsx sheet = Weapon name = Name -->
-    <String Key="Weapon_Name_2001" Value="吉他" />
+    <String Key="Weapon_Name_2001" Value="吉他MTS" />
     <String Key="Weapon_Name_2002" Value="剑" />
+    <String Key="Weapon_Name_2003" Value="吉他MTM" />
+    <String Key="Weapon_Name_2004" Value="镰刀" />
 </Dictionary>
 </Dictionaries>

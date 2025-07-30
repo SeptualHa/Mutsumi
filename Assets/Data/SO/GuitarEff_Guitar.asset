@@ -13,19 +13,19 @@ MonoBehaviour:
   m_Name: GuitarEff_Guitar
   m_EditorClassIdentifier: 
   mainClips:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 8300000, guid: e8b04fb0687b1e148a72c5510855a662, type: 3}
+  - {fileID: 8300000, guid: 82655f96aebd8d54fb0bf4b45f34aa8a, type: 3}
+  - {fileID: 8300000, guid: d60e931b0c3e7ee4db9cf8fdd7cc4e44, type: 3}
+  - {fileID: 8300000, guid: 2985bc75952acfb49af6438ee5ca8ae0, type: 3}
+  - {fileID: 8300000, guid: 559b225579c5d1a45a5e5396fbced87b, type: 3}
+  - {fileID: 8300000, guid: f3d71fed8509d2f4a8b5c5e8e9eb50b6, type: 3}
+  - {fileID: 8300000, guid: d4f030eecc694244190419ce05644d64, type: 3}
+  - {fileID: 8300000, guid: 01a8e9f234a38e34a8ced75138919f9a, type: 3}
+  - {fileID: 8300000, guid: 37d0562e87beec949b103f696c4a77c8, type: 3}
+  - {fileID: 8300000, guid: 9b93aca91c3546740877f096a716bc80, type: 3}
+  - {fileID: 8300000, guid: f4e3977d75130f64d94ee5a11cb2da0d, type: 3}
+  - {fileID: 8300000, guid: 05f8b8242775d0a48ba49fbdf4a1fec0, type: 3}
+  - {fileID: 8300000, guid: c957db751785a894fa71bb595d32a829, type: 3}
   - {fileID: 8300000, guid: 1d49312efff32db47a2a75e6fb970b32, type: 3}
   - {fileID: 0}
   - {fileID: 8300000, guid: b684532517eeb9d41a06346eef015520, type: 3}

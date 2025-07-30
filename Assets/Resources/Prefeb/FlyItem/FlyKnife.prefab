@@ -76,13 +76,27 @@ MonoBehaviour:
   canBeParied: 0
   knockBackForce: {x: 0, y: 0}
   knockBackLevel: 1
+  canHitCompanion: 0
+  canHitEnemy: 1
+  canHitEnvir: 1
   poiseDamage: 5
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 0
-    woodDamage: 0
-    iceDamage: 0
+    earthDamage: 0
+    waterDamage: 0
     fireDamage: 0
-    poisonDamage: 0
+    airDamage: 0
+    bloodDamage: 0
+    moonlightDamage: 0
+  OnHit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &5594113811480819698
 GameObject:
   m_ObjectHideFlags: 0
@@ -97,7 +111,7 @@ GameObject:
   - component: {fileID: 5594113811480819701}
   - component: {fileID: 745467983543354425}
   - component: {fileID: 5594113811480819700}
-  m_Layer: 22
+  m_Layer: 19
   m_Name: FlyKnife
   m_TagString: Untagged
   m_Icon: {fileID: 0}

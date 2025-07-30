@@ -22,7 +22,7 @@
 12008	Item_Name_12008	2	item_12008	造成月光伤害。	False	True	False	True	item_3	0	True	True		CREATE_FLYKNIFE	1	4		
 13001	Item_Name_13001	3	item_13001	陈旧的项链，早已失去光泽，\n然而亦有人将其视若珍宝，简直愚蠢。&可以稍微增强歌声的力量。	True	False	False	False		0	FALSE	FALSE			1|1	ADD_POWER_MUTSUMI|0.2		
 13002	Item_Name_13002	3	item_13002	尚未生长就被不知何物的鲜血浸染的种子。&可以稍微增强Mortis的攻击力。	True	False	False	False		0	FALSE	FALSE			1|1	ADD_ATK_MORTIS|0.2		
-14001	Item_Name_14001	4		月球表面，平静，海？&向前方释放火焰。\n只能在地面使用。	True	False	False	True		0	True	False	10002|1	ADD_BUFF	1|1	ADD_1|10+100	感受着\t\t\n\t灼烧与挣扎	感受着\t\t\n\t<color=#F83C3C><size=32>灼烧与挣扎
-14002	Item_Name_14002	4		死将降临。&向前方释放风之利刃。\n可以在地面或空中使用。	True	False	False	True		0	True	True	10002|2	ADD_BUFF	1|1	ADD_2|10+100	将那小小的胸口###撕裂	将那小小的胸口###撕裂
+14001	Item_Name_14001	4		月球表面，平静，海？&向前方释放火焰。\n只能在地面使用。	True	False	False	True		0	True	False	1|1	ADD_BUFF	1|1	ADD_1|10+100	感受着\t\t\n\t灼烧与挣扎	感受着\t\t\n\t灼烧与挣扎
+14002	Item_Name_14002	4		死将降临。&向前方释放风之利刃。\n可以在地面或空中使用。	True	False	False	True		0	True	True	1|2	ADD_BUFF	1|1	ADD_2|10+100	将那小小的胸口###撕裂	将那小小的胸口###撕裂
 14003	Item_Name_14003	4		抖M爱用。&提升自身受到的伤害。\n只能在空中使用。	True	False	False	True		0	False	True	999|20	ADD_BUFF	1|1	ADD_3|10+100	追求着## 渴望着## 被折磨着	追求着## 渴望着## 被折磨着
-14901	Item_Name_14901	4		少女在第一次奏响音乐之歌前，\n究竟怀抱着怎样的心情按下和弦？&这是不能随意说出口的话语。	True	False	False	True		1	True	False	10002|1	CREATE_AREA	1	14901	从没觉得乐队开心过	从没觉得乐队开心过
+14901	Item_Name_14901	4		少女在第一次奏响音乐之歌前，\n究竟怀抱着怎样的心情按下和弦？&这是不能随意说出口的话语。	True	False	False	True		1	True	False	999|5	CREATE_AREA	1	14901	从没觉得乐队开心过	从没觉得乐队开心过

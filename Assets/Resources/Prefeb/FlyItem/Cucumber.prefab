@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4880090396282562513}
   - component: {fileID: 4880090396282562515}
   - component: {fileID: 4880090396282562512}
-  m_Layer: 22
+  m_Layer: 0
   m_Name: particle break
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4946,13 +4946,24 @@ MonoBehaviour:
   canBeParied: 0
   knockBackForce: {x: 10, y: 0}
   knockBackLevel: 1
+  canHitCompanion: 0
+  canHitEnemy: 1
+  canHitEnvir: 0
   poiseDamage: 1
+  damageComposition:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
   damage:
-    normalDamage: 1
-    woodDamage: 0
-    iceDamage: 0
-    fireDamage: 0
-    poisonDamage: 0
+    earthDamage: 1
+    waterDamage: 1
+    fireDamage: 1
+    airDamage: 1
+    bloodDamage: 0
+    moonlightDamage: 0
   OnHit:
     m_PersistentCalls:
       m_Calls:
@@ -4968,6 +4979,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  getDustOnHit: 0.05
 --- !u!1 &4880090397718234414
 GameObject:
   m_ObjectHideFlags: 0
@@ -5131,14 +5143,16 @@ MonoBehaviour:
   antiKnockBack: 0
   poiseRecoverSpeed: 0
   defendPoiseRecoverSpeed: 0
+  poiseRecoverDelay: 0
   getDefend: 0
   defend:
     antiKnockBack: 0
-    antiNormal: 0
-    antiWood: 0
-    antiIce: 0
+    antiEarth: 0
+    antiWater: 0
     antiFire: 0
-    antiPoison: 0
+    antiAir: 0
+    antiBlood: 0
+    antiMoonlight: 0
   currentHp: 0
   currentPoise: 0
   currentDefendPoise: 0
@@ -5170,7 +5184,7 @@ GameObject:
   - component: {fileID: 4880090397885858786}
   - component: {fileID: 4880090397885858789}
   - component: {fileID: 3693518424711868391}
-  m_Layer: 17
+  m_Layer: 13
   m_Name: hurt box
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5237,6 +5251,7 @@ MonoBehaviour:
   IsHurt: 0
   IsKnocked: 0
   DoKnocked: 0
+  IsHeavyHurted: 0
   IsDefendCollapsed: 0
   IsCollapsed: 0
   IsDead: 0
@@ -5246,6 +5261,7 @@ MonoBehaviour:
   hurtInvulnerableTime: 1
   invulnerableTime: 0
   knockTime: 0.2
+  hurtType: 1
   canGetPlayerHit: 0
   canGetEnemyHit: 0
   canGetEnvirHit: 0

@@ -19,16 +19,16 @@ TagManager:
   - Interact
   - IgnorePlatform
   - Airflow
-  - CompanionHurt
-  - CompanionHit
-  - EnemyHurt
-  - EnemyHit
-  - EnvironmentHurt
-  - EnvironmentHit
-  - Enemy
-  - CompanionParry
-  - EnemyParry
-  - MapObj
+  - Hurt
+  - Hit
+  - 
+  - 
+  - 
+  - 
+  - ActiveObj
+  - Parry
+  - 
+  - StaticObj
   - Cucumber
   - 
   - 
@@ -42,7 +42,7 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Enemy
+  - name: Background
     uniqueID: 1071311673
     locked: 0
   - name: Player
@@ -50,6 +50,9 @@ TagManager:
     locked: 0
   - name: FlyItem
     uniqueID: 3082097045
+    locked: 0
+  - name: ForeGround
+    uniqueID: 2481538667
     locked: 0
   - name: Effect
     uniqueID: 1670764063
