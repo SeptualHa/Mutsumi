@@ -70,6 +70,7 @@ public class GuitarOto : MonoBehaviour
         SetOtoType((EGuitarOtoType)index);
         PlayParticle();
 
+        GuitarRecord.Instance.AddRecord(index);
     }
 
     public void CheckBreakMusic()
@@ -122,9 +123,13 @@ public class GuitarOto : MonoBehaviour
     }
 
 
-    public void ExitGuitar()
+    public void ExitGuitar(bool playEndAnimation = true)
     {
-        animator.SetTrigger("end"); // 动画事件
+        if(playEndAnimation)animator.SetTrigger("end"); // 动画事件
+        else
+        {
+            RecoverPlayerSprite();
+        }
     }
     public void PlayGuitarAnimation()
     {

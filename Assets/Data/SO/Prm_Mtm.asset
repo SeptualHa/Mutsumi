@@ -25,8 +25,11 @@ MonoBehaviour:
   slideWallSpeed: 60
   jumpWallSpeed: 200
   jumpWallTime: 0.2
-  executeModifier_1: 1
+  altCharAttackTime: 2
+  executeModifier_1: 1.5
   executeModifier_2: 3
+  executeGetDust_1: 0.1
+  executeGetDust_2: 0.6
   floatSpeed: 200
   ladderSpeed: 150
   ziplineSpeed: 10

@@ -14,8 +14,9 @@ public class Interactable : MonoBehaviour
 {
     public e_InteractableType type;
     public bool CanInteract = true;  // 该物品是否可被互动，只与物品状态有关
+    public bool AutoInteract = false;  // 自动产生互动 
     public bool EnterInteracting = true;  // 该物品互动后是否进入一个持续状态
-    public bool AutoCanInteract = false;
+    public bool ResetInteractable = false;  // 互动结束后可以再次互动
     public bool CanOnlyGround = true;  // 角色站在地面上才能互动
     public bool TimeStop = false; // 互动时是否时停
     public bool Invulnerable = false; // 互动时是否无敌
@@ -59,6 +60,14 @@ public class Interactable : MonoBehaviour
     {
         if (!CanInteract) return;
 
+        if (AutoInteract)
+        {
+            OnInteract.Invoke();
+
+            /* 玩家状态 */
+            PlayerController.Instance.ForcedInteract();
+        }
+
         if (other.CompareTag("Player"))
         {
             // 角色接触物品，在可互动列表中加入
@@ -68,7 +77,7 @@ public class Interactable : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && !AutoInteract)
         {
             // 角色离开物品，从可互动列表中排除
             PlayerController.Instance.DeleteInteractable(this);
@@ -102,7 +111,7 @@ public class Interactable : MonoBehaviour
     }
     public virtual void OnInteractExit()
     {
-        if(AutoCanInteract) TriggerCanInteract(true);
+        if(ResetInteractable) TriggerCanInteract(true);
         if (Invulnerable)
         {
             PlayerController.Instance.SetInvulnerableFalse();

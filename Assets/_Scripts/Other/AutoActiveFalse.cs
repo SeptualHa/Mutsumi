@@ -7,6 +7,10 @@ public class AutoActiveFalse : MonoBehaviour
     [SerializeField] private float time;
     private float counter;
 
+    private void OnEnable()
+    {
+        counter = 0;
+    }
 
     private void FixedUpdate()
     {

@@ -9,7 +9,7 @@ public class PhysicsCheck : MonoBehaviour
 {
     [Header("µÿ√Ê")]
     [SerializeField] private Transform[] checkDownPoints = new Transform[3];
-    [SerializeField] private float _checkGroundDistance = 0.028f;
+    [SerializeField] private float _checkGroundDistance = 0.15f;
     [SerializeField] private float[] checkDownDistances = new float[3] { 114f, 114f, 114f }; /* ≤‚ ‘”√ */
 
     [Header("–±∆¬")]
@@ -23,7 +23,7 @@ public class PhysicsCheck : MonoBehaviour
 
     [Header("«Ω±⁄")]
     [SerializeField] private Transform checkWallPoint;
-    [SerializeField] private float _checkWallDistance = 0.002f;
+    [SerializeField] private float _checkWallDistance = 0.006f;
     [SerializeField] private float checkWallDisance = 114f;
 
     [Header("Õ∑∂•")]
@@ -34,8 +34,8 @@ public class PhysicsCheck : MonoBehaviour
     public bool IsOnSlope;
     public bool IsOnPlatform;
     public Collider2D CurrentPlatform;
-    [HideInInspector] public bool IsOnLeftWall;
-    [HideInInspector] public bool IsOnRightWall;
+    public bool IsOnLeftWall;
+    public bool IsOnRightWall;
     public bool IsInTunnel;
     // public Collider2D ForwardHill;
 
@@ -75,7 +75,7 @@ public class PhysicsCheck : MonoBehaviour
                 IsOnGround = true;
             }
 
-            if(ray.collider.gameObject.layer == 7)
+            if (ray.collider.gameObject.layer == 7)
             {
                 CurrentPlatform = ray.collider;
             }
@@ -153,8 +153,10 @@ public class PhysicsCheck : MonoBehaviour
 
         if (hit && hit.distance < _checkWallDistance)
         {
-            IsOnLeftWall = transform.localScale.x > 0 ? true : false;
-            IsOnRightWall = transform.localScale.x < 0 ? true : false;
+            //IsOnLeftWall = transform.localScale.x > 0 ? true : false;
+            //IsOnRightWall = transform.localScale.x < 0 ? true : false;
+            IsOnLeftWall = transform.position.x > hit.point.x ? true : false;
+            IsOnRightWall = !IsOnLeftWall;
         }
         else
         {

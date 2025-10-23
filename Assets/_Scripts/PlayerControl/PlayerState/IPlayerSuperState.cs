@@ -68,6 +68,7 @@ public class IPlayerAttackSuperState : IState
                 if (controller.CheckRush()) return;
                 // 进行切换角色
                 if (controller.CheckAltChar()) return;
+                if (controller.CheckAltCharAttack()) return;
                 // 忽略按键
                 controller.IgnoreInput(ref InputController.Instance.AttackNormalButtonDown);
                 controller.IgnoreInput(ref InputController.Instance.AttackUpButtonDown);
@@ -92,7 +93,9 @@ public class IPlayerAttackSuperState : IState
                 // 进行冲刺
                 if (controller.CheckRush()) return;
                 // 进行切换角色
+                if (controller.CheckGuitarAttck()) return;
                 if (controller.CheckAltChar()) return;
+                if (controller.CheckAltCharAttack()) return;
                 // 武器
                 if (controller.CheckExecuteEnemy()) return;
                 if (controller.CheckAttackNormal()) return;
@@ -185,6 +188,7 @@ public class IPlayerAltCharSuperState : IState
                 // 进行切换角色
                 if (controller.CheckAltChar()) return;
                 // 武器
+                if (controller.CheckGuitarAttck()) return;
                 if (controller.CheckExecuteEnemy()) return;
                 if (controller.CheckAttackNormal()) return;
                 if (controller.CheckAttackUp()) return;

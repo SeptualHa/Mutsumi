@@ -484,7 +484,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &24266665
 Transform:
   m_ObjectHideFlags: 0
@@ -618,7 +618,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 42, y: 0}
-  m_SizeDelta: {x: 0, y: 57.35547}
+  m_SizeDelta: {x: 729.7, y: 57.35547}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &28944328
 MonoBehaviour:
@@ -820,7 +820,7 @@ GameObject:
   - component: {fileID: 35059060}
   m_Layer: 0
   m_Name: Camera Confiner
-  m_TagString: Untagged
+  m_TagString: CameraBorder
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11453,7 +11453,6 @@ MonoBehaviour:
   IsHeavyHurted: 0
   IsDefendCollapsed: 0
   IsCollapsed: 0
-  IsDead: 0
   currentHits: []
   knockForce: {x: 0, y: 0}
   AutoInvulnerable: 0
@@ -12135,8 +12134,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -23953,7 +23953,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 57.35547}
+  m_SizeDelta: {x: 543.16, y: 57.35547}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &317957751
 MonoBehaviour:
@@ -24147,8 +24147,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -24397,7 +24398,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -694, y: -275}
-  m_SizeDelta: {x: 400.0758, y: 0}
+  m_SizeDelta: {x: 400.0758, y: 329.5845}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &331730539
 MonoBehaviour:
@@ -24775,7 +24776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e76019b30030241a5b358a1a4ac522, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  executed: {fileID: 0}
+  hurt: {fileID: 0}
   redPoint: {fileID: 1506179994}
   isCollapsedExecute: 0
   specialAnimation: 0
@@ -24840,7 +24841,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 1005.60004, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &349589289
 MonoBehaviour:
@@ -25384,10 +25385,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 920.55, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &372703810
 MonoBehaviour:
@@ -25894,7 +25895,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e76019b30030241a5b358a1a4ac522, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  executed: {fileID: 0}
+  hurt: {fileID: 0}
   redPoint: {fileID: 221530044}
   isCollapsedExecute: 1
   specialAnimation: 0
@@ -31100,10 +31101,6 @@ MonoBehaviour:
   offsetY: 8
   rainRadius: 2
   getInterval: 1
-  drawInterval: 0.3
-  distances: []
-  angle: 0
-  offsetX: 0
 --- !u!1 &441257841
 GameObject:
   m_ObjectHideFlags: 0
@@ -31228,8 +31225,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 2
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 0
   TimeStop: 0
   Invulnerable: 0
@@ -58455,7 +58453,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!81 &519420029
 AudioListener:
   m_ObjectHideFlags: 0
@@ -60060,8 +60058,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -60265,9 +60264,9 @@ RectTransform:
   m_Father: {fileID: 331730538}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200.0379, y: -164.79227}
   m_SizeDelta: {x: 334.6763, y: 72.4615}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &584746349
@@ -65845,7 +65844,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &621493085
 CanvasGroup:
@@ -66032,8 +66031,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -67834,7 +67834,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &711697622
 MonoBehaviour:
@@ -67990,7 +67990,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &718034508
 CanvasGroup:
@@ -68307,7 +68307,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &741397562
 CanvasGroup:
@@ -68687,7 +68687,6 @@ MonoBehaviour:
   IsHeavyHurted: 0
   IsDefendCollapsed: 0
   IsCollapsed: 0
-  IsDead: 0
   currentHits: []
   knockForce: {x: 0, y: 0}
   AutoInvulnerable: 1
@@ -69525,7 +69524,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &780619967
 Transform:
   m_ObjectHideFlags: 0
@@ -69534,7 +69533,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 780619966}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -23.830002, y: -3.3500001, z: 0}
+  m_LocalPosition: {x: -8.19, y: -3.3500001, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -69692,6 +69691,7 @@ MonoBehaviour:
   musicDirection: {x: 0, y: 0}
   isFloating: 0
   coyoteTimeOver: 0
+  ParrySuccess: 0
   leaveLadderSpeed: 550
   maxVelocityVertical: 15
   reInputs: 0
@@ -69875,6 +69875,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f6af26970102dd49a6c711b056bb660, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDead: 0
   hurt: {fileID: 750941842}
   maxHp: 0
   maxPoise: 20
@@ -70591,7 +70592,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 57.35547}
+  m_SizeDelta: {x: 729.7, y: 57.35547}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &799012580
 MonoBehaviour:
@@ -76197,7 +76198,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 42, y: 0}
-  m_SizeDelta: {x: 0, y: 57.35547}
+  m_SizeDelta: {x: 543.16, y: 57.35547}
   m_Pivot: {x: 0, y: 0}
 --- !u!114 &824154682
 MonoBehaviour:
@@ -77699,6 +77700,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5cc75782444c7094c9543ce8eb8505c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDead: 0
   hurt: {fileID: 171085384}
   maxHp: 100
   maxPoise: 30
@@ -78701,8 +78703,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 0
   TimeStop: 0
   Invulnerable: 1
@@ -79636,7 +79639,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &952202225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -79752,10 +79755,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 419.25, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &956460837
 MonoBehaviour:
@@ -80121,8 +80124,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -89288,7 +89292,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1037180969
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -89329,6 +89333,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   interactablSO: {fileID: 11400000, guid: 350d725a0430bd047ae1ec449e04c00f, type: 2}
+  flyItemSO: {fileID: 0}
 --- !u!1 &1041212814
 GameObject:
   m_ObjectHideFlags: 0
@@ -89645,6 +89650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81c7ddbc071959e4b82f9f2a529c0686, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  IsDead: 0
   hurt: {fileID: 2077369790}
   maxHp: 1000
   maxPoise: 50
@@ -90099,7 +90105,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1063741108
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -90322,10 +90328,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 753.45, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1072150710
 MonoBehaviour:
@@ -91567,8 +91573,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 0
   TimeStop: 0
   Invulnerable: 1
@@ -102638,7 +102645,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1127009374
 MonoBehaviour:
@@ -103141,7 +103148,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1155694375}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -13.87, y: -1.21, z: 0}
+  m_LocalPosition: {x: -13.8, y: 1.19, z: 0}
   m_LocalScale: {x: 3.0514, y: 2.9176, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -109017,10 +109024,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 252.15001, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1190604762
 MonoBehaviour:
@@ -109781,7 +109788,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &1220850064
 CanvasGroup:
@@ -110544,7 +110551,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1250450802
 MonoBehaviour:
@@ -110935,8 +110942,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -111225,7 +111233,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &1271735796
 CanvasGroup:
@@ -111555,8 +111563,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 1
@@ -111774,8 +111783,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -114798,8 +114808,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 4
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -115076,7 +115087,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1367960714
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119095,7 +119106,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -110, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0}
 --- !u!225 &1548092605
 CanvasGroup:
@@ -119328,7 +119339,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1550293735
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119353,6 +119364,7 @@ MonoBehaviour:
   SwitchInteractButtonDown: 0
   CallMenuButtonDown: 0
   AltCharButtonDown: 0
+  AltCharButtonPress: 0
   ToOceanButtonDown: 0
   _altCharPressTime: 5
   AttackButtonPress: 0
@@ -126251,7 +126263,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1630237672
 MonoBehaviour:
@@ -127198,8 +127210,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 1
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -127579,9 +127592,9 @@ RectTransform:
   m_Father: {fileID: 331730538}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200.0379, y: -243.35376}
   m_SizeDelta: {x: 334.6763, y: 72.4615}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1695346076
@@ -127828,7 +127841,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1700823471
 MonoBehaviour:
@@ -127974,10 +127987,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 85.05, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1700962688
 MonoBehaviour:
@@ -133970,7 +133983,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1727724769
 Transform:
   m_ObjectHideFlags: 0
@@ -134245,8 +134258,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 3
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 0
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -134810,10 +134824,10 @@ RectTransform:
   m_Father: {fileID: 349589288}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 586.35004, y: -40}
+  m_SizeDelta: {x: 170.1, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1756572400
 MonoBehaviour:
@@ -135677,8 +135691,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -136513,7 +136528,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1806881461
 RectTransform:
   m_ObjectHideFlags: 0
@@ -137685,9 +137700,9 @@ RectTransform:
   m_Father: {fileID: 331730538}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 200.0379, y: -86.23075}
   m_SizeDelta: {x: 334.6763, y: 72.4615}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1828446385
@@ -150902,7 +150917,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMax: {x: 0.147, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -151411,7 +151426,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
   m_AnchoredPosition: {x: 0, y: 713.3}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 252.01, y: 40.55}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1913597561
 MonoBehaviour:
@@ -151657,7 +151672,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1923843368
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -151850,7 +151865,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1924759942
 Transform:
   m_ObjectHideFlags: 0
@@ -151993,8 +152008,8 @@ RectTransform:
   m_Father: {fileID: 160220843}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.147, y: 0}
+  m_AnchorMax: {x: 0.147, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 9.7988, y: 11.9495}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -156492,7 +156507,6 @@ MonoBehaviour:
   IsHeavyHurted: 0
   IsDefendCollapsed: 0
   IsCollapsed: 0
-  IsDead: 0
   currentHits: []
   knockForce: {x: 0, y: 0}
   AutoInvulnerable: 0
@@ -156764,7 +156778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2086885081
 Transform:
   m_ObjectHideFlags: 0
@@ -157115,8 +157129,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -157465,7 +157480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 84e76019b30030241a5b358a1a4ac522, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  executed: {fileID: 1044836714}
+  hurt: {fileID: 0}
   redPoint: {fileID: 1448042342}
   isCollapsedExecute: 1
   specialAnimation: 0
@@ -158061,8 +158076,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   type: 0
   CanInteract: 1
+  AutoInteract: 0
   EnterInteracting: 1
-  AutoCanInteract: 1
+  ResetInteractable: 0
   CanOnlyGround: 1
   TimeStop: 0
   Invulnerable: 0
@@ -164006,7 +164022,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 50}
+  m_SizeDelta: {x: 140.01, y: 50}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &2127475913
 MonoBehaviour:

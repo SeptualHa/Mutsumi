@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d99acb8f48fa5b14cbc7da968d599375, type: 3}
+  m_Name: GuitarEff_Piano
+  m_EditorClassIdentifier: 
+  mainClips:
+  - {fileID: 8300000, guid: 9b989f324525324478882216e3ae9dd4, type: 3}
+  - {fileID: 8300000, guid: c59b3d837c3d1744db95b4551008276b, type: 3}
+  - {fileID: 8300000, guid: 00175f1857427874a8bfd3e0c4844a2b, type: 3}
+  - {fileID: 8300000, guid: 2b5fa2e15c788104484b5f2214557b46, type: 3}
+  - {fileID: 8300000, guid: 16e373512b5706a46b8bf421ce4921f0, type: 3}
+  - {fileID: 8300000, guid: 67e54041f529d64418861a6762bbce33, type: 3}
+  - {fileID: 8300000, guid: 9768b5280d9ede847b24db34f1c07886, type: 3}
+  - {fileID: 8300000, guid: e9050bd9a8ca4af40a7361aa29ea8470, type: 3}
+  - {fileID: 8300000, guid: a7f9ce7ddcc76ec4e9c9b2181635530f, type: 3}
+  - {fileID: 8300000, guid: 24125a77b7f18324782804ba98b0668d, type: 3}
+  - {fileID: 8300000, guid: 31e013ae0ff966643906f02d1c19c2a0, type: 3}
+  - {fileID: 8300000, guid: 2f68d3eacdb04994990c814e5aff6cf7, type: 3}
+  - {fileID: 8300000, guid: 73cbf2f0d48a0324c8a4162d4058f4f3, type: 3}
+  - {fileID: 8300000, guid: fbbedff677af09a49bbaced309c49e1f, type: 3}
+  - {fileID: 8300000, guid: 6bce2220c029552469f7696f63c67773, type: 3}
+  - {fileID: 8300000, guid: f5d4b80a0b19af143804625d58fb4e8d, type: 3}
+  - {fileID: 8300000, guid: 6521813e724bb2540ace2b063872281f, type: 3}
+  - {fileID: 8300000, guid: 2108011e56584d54cb6ed2ed96f36819, type: 3}
+  - {fileID: 8300000, guid: a2586047dd10f2d4db3e344ef4e322ca, type: 3}
+  - {fileID: 8300000, guid: 14eea5d3ad6e3b34bbe21e28ab68aac0, type: 3}
+  - {fileID: 8300000, guid: b58b921fb11ffcf45a664519b47ef046, type: 3}
+  - {fileID: 8300000, guid: d65bed3c3cc46fd4fb1175447982c76a, type: 3}
+  - {fileID: 8300000, guid: 1cf9442167873504ab756b6d5333979a, type: 3}
+  - {fileID: 8300000, guid: 74202faeea2d48249b71e15c2f4e8f20, type: 3}
+  - {fileID: 8300000, guid: 79adf81570d6945438b3dfde8749e77b, type: 3}
+  - {fileID: 8300000, guid: 430706b57990ff641ac6ea1efaadabd0, type: 3}
+  - {fileID: 8300000, guid: 4e4813c6ee293a94691de981db8aedaf, type: 3}
+  - {fileID: 8300000, guid: 2fec27ab3743ddf42a45caefd75cf3bb, type: 3}
+  - {fileID: 8300000, guid: c63b0db912dd7cd4385be293d5709114, type: 3}
+  - {fileID: 8300000, guid: 98a71869d056a6545884034a11061418, type: 3}
+  - {fileID: 8300000, guid: 52a48296d79052943a1477ff32f0203b, type: 3}
+  - {fileID: 8300000, guid: 83937f524944c3043bc161308315c208, type: 3}
+  - {fileID: 8300000, guid: d6a07cd07e43d9d4498447103a04e0a4, type: 3}
+  - {fileID: 8300000, guid: 791bfea0b6c524847b0023a5bb916e31, type: 3}
+  - {fileID: 8300000, guid: e59d0a50fe667444d98b8dce7c6215d5, type: 3}
+  - {fileID: 8300000, guid: 63d40349db364e74ebb73764ad9b4484, type: 3}
+  - {fileID: 8300000, guid: 357e25e8d76320f4f98950d5c66ea08f, type: 3}
+  - {fileID: 8300000, guid: 660ca5b4c6e655145b11e1009f0d12c6, type: 3}
+  - {fileID: 8300000, guid: 96320291946b3ad449183f7910190e8b, type: 3}
+  lingerClips:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}

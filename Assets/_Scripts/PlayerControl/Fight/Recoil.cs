@@ -21,6 +21,14 @@ public class Recoil : MonoBehaviour
 
         recoiled = true;
         PlayerController.Instance.SetCanNotMove(recoilDirection * recoilForce);
+        PlayerController.Instance.ResetCanJumpAir();
+        PlayerController.Instance.ResetCanRush();
         Debug.Log($"Add Recoil Force");
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log($"Recoil > OnTriggerEnter2D");
+        AddRecoilForceToObj(collision);
     }
 }

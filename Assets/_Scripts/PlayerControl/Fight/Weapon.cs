@@ -340,7 +340,7 @@ public class Weapon : MonoBehaviour
     }
     public bool CheckSAtkUsable(bool air, bool isFloating = false)
     {
-        if (!unlockWeaponSkills[2]) return false;
+        if (!useAttack || !unlockWeaponSkills[2]) return false;
         if (isFloating) return true;
         if (!air && specialAttack.usableOnGround) return true;
         if (air && specialAttack.usableOnAir) return true;

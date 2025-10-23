@@ -38,6 +38,6 @@ Material:
     - _Smoothness: 21.9
     - _Width: 2.4
     m_Colors:
-    - _Color: {r: 0.46278617, g: 0.64790064, b: 1.3222462, a: 0}
+    - _Color: {r: 0.039215688, g: 0.22745098, b: 0.32156864, a: 0}
     - _Speed: {r: -1, g: 0.98, b: 0, a: 0}
   m_BuildTextureStacks: []

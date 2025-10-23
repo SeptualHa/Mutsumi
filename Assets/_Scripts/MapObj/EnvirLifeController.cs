@@ -26,6 +26,7 @@ public class EnvirLifeController : LifeController
 
     protected override void Die()
     {
+        base.Die();
         OnDie?.Invoke();
     }
 }

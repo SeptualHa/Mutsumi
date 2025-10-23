@@ -28,7 +28,7 @@ public class InputController : MonoBehaviour
     public bool CallMenuButtonDown;
 
     public bool AltCharButtonDown;
-    bool altCharButtonPress;
+    public bool AltCharButtonPress;
     public bool ToOceanButtonDown;
     float altCharPressTime;
     [SerializeField] float _altCharPressTime = 5f;
@@ -297,8 +297,12 @@ public class InputController : MonoBehaviour
     private void AltChar_started(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
         AltCharButtonDown = true;
-        altCharButtonPress = true;
+        AltCharButtonPress = true;
         altCharPressTime = 0;
+    }
+    private void AltChar_canceled(UnityEngine.InputSystem.InputAction.CallbackContext obj)
+    {
+        AltCharButtonPress = false;
     }
     /* 菜单 */
     private void CallMenu_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
@@ -445,10 +449,6 @@ public class InputController : MonoBehaviour
     private void AltAttack_started(InputAction.CallbackContext obj)
     {
         AltAttackButtonDown = true;
-    }
-    private void AltChar_canceled(UnityEngine.InputSystem.InputAction.CallbackContext obj)
-    {
-        altCharButtonPress = false;
     }
     /* 魔法技能 */
     private void SwitchMagic_started(InputAction.CallbackContext obj)
@@ -605,7 +605,7 @@ public class InputController : MonoBehaviour
 
     void ToOceanCheck()
     {
-        if (altCharButtonPress)
+        if (AltCharButtonPress)
         {
             /* 长按进入意识之海 */
             altCharPressTime += Time.deltaTime;

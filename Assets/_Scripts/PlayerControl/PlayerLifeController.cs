@@ -79,6 +79,8 @@ public class PlayerLifeController : LifeController
         currentFloatHp = maxHp;
         CurrentHp = maxHp;
         currentPoise = maxPoise;
+        IsDead = false; 
+        PlayerController.Instance.ExitDying();
         UIPlayerHpController.Instance.InitiateBar(CurrentHp, currentFloatHp, maxHp);
     }
 
@@ -157,7 +159,7 @@ public class PlayerLifeController : LifeController
             }
             else
             {
-                if (!hurt.IsDead) PlayerController.Instance.EnterDying();
+                if (!IsDead) PlayerController.Instance.EnterDying();
             }
         }
         else if (PlayerController.Instance.IsDying)
@@ -191,7 +193,7 @@ public class PlayerLifeController : LifeController
         if (CurrentHp == 0)
         {
             // หฦมห
-            hurt.IsDead = true;
+            IsDead = true;
             base.Die();
         }
         //Debug.Log($"UpdateHp > {currentFloatHp}, {currentHp}");

@@ -20,6 +20,7 @@ public class GameSOManager : MonoBehaviour
     }
 
     public InteractableSO interactablSO;
+    public FlyItemSO flyItemSO;
 
 }
 

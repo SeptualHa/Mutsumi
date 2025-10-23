@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb8e35e6f03a9a243b63f23afd9812f1, type: 3}
+  m_Name: FlyItemSO
+  m_EditorClassIdentifier: 
+  flyItemTypes:
+  - type: 0
+    prefab: {fileID: 7766234706125715056, guid: 1b27c30e3a2dcd644816f6c612175ea3, type: 3}
+  - type: 1
+    prefab: {fileID: 5698280283417497858, guid: eb41dc6665bf25c45a4422183aa21fae, type: 3}

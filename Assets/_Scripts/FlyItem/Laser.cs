@@ -45,7 +45,7 @@ public class Laser : MonoBehaviour
         fireTrigger = true;
     }
 
-    void SetOverlap(Vector2 start, Vector2 end)
+    void SetOverlapAndParticles(Vector2 start, Vector2 end)
     {
         InitHitOverlap();
         Vector2 center = (start + end) / 2;
@@ -53,6 +53,12 @@ public class Laser : MonoBehaviour
         Vector2 direction = end - start;
         float angle = 180f - Mathf.Atan2(direction.x, direction.y) * 180 / Mathf.PI;
         hitOverlap.SetOverlap(center, size, angle);
+
+        /* 设置粒子系统位置、大小、方向 */
+        pS.transform.position = center;
+        ParticleSystem.ShapeModule shape = pS.shape;
+        shape.rotation = new Vector3(270 - angle, 90, 0);
+        shape.scale = new Vector3(size.x + 1f, 1, size.y);
     }
 
     private void Awake()
@@ -70,7 +76,7 @@ public class Laser : MonoBehaviour
         if (fireTrigger) Fire();
 
         UpdateLaser();
-        SetOverlap(start, end);
+        SetOverlapAndParticles(start, end);
     }
 
     public void Fire()

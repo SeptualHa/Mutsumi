@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 2
   tags:
   - Water
+  - FxTemporaire
+  - CameraBorder
   layers:
   - Default
   - TransparentFX
@@ -25,11 +27,11 @@ TagManager:
   - 
   - 
   - 
-  - ActiveObj
+  - NPC
   - Parry
   - 
-  - StaticObj
-  - Cucumber
+  - 
+  - ActiveObj
   - 
   - 
   - 

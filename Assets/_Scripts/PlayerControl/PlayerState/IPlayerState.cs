@@ -8,7 +8,7 @@ public enum e_PlayerStateType
     Default = 0,
     Ground, Air, Float, Ladder, Zipline, Interact, Item, Magic, Wall, JumpWall, Rush, Collapsed,
     Guitar,
-    AttackRelease, AttackSpecial, Execute, AltChar,
+    AttackRelease, AttackSpecial, Execute, AltChar, AltCharAttack, GuitarAttck
 }
 
 public interface IState
@@ -81,6 +81,7 @@ public class PlayerGroundState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (!controller.inSuperState)
@@ -113,7 +114,9 @@ public class PlayerGroundState : IState
         if (!controller.inSuperState)
         {
             // 进行切换角色
+            if (controller.CheckGuitarAttck()) return;
             if (controller.CheckAltChar()) return;
+            if (controller.CheckAltCharAttack()) return;
             // 武器
             if (controller.CheckExecuteEnemy()) return;
             if (controller.CheckAttackNormal()) return;
@@ -160,6 +163,7 @@ public class PlayerAirState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
         controller.CheckCanInteract(); // 能否互动
 
         // 受击
@@ -196,7 +200,9 @@ public class PlayerAirState : IState
         if (!controller.inSuperState)
         {
             // 进行切换角色
+            if (controller.CheckGuitarAttck()) return;
             if (controller.CheckAltChar()) return;
+            if (controller.CheckAltCharAttack()) return;
             // 武器
             if (controller.CheckExecuteEnemy()) return;
             if (controller.CheckAttackNormal()) return;
@@ -288,6 +294,7 @@ public class PlayerRushState : IState
     public void OnFixedUpdate()
     {
         //controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         /*// 受击
         controller.CheckHurt();
@@ -353,6 +360,7 @@ public class PlayerItemState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false)) return;
@@ -423,6 +431,7 @@ public class PlayerMagicState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false))
@@ -495,6 +504,7 @@ public class PlayerInteractState : IState
     public void OnFixedUpdate()
     {
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false)) return;
@@ -505,7 +515,7 @@ public class PlayerInteractState : IState
         // 切换道具
         controller.CheckSwitchItem();
         // 魔法
-        controller.CheckMagic(true);
+        // controller.CheckMagic(true);
 
 
         // 忽略按键
@@ -555,6 +565,7 @@ public class PlayerLadderState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
         controller.CheckCanInteract(); // 能否互动
 
         // 受击
@@ -570,6 +581,7 @@ public class PlayerLadderState : IState
         // 切换道具
         controller.CheckSwitchItem();
         // 武器
+        if (controller.CheckGuitarAttck()) return;
         if (controller.CheckAttackNormal()) return;
         if (controller.CheckAttackUp()) return;
         if (controller.CheckAttackDown()) return;
@@ -626,6 +638,7 @@ public class PlayerZiplineState : IState
     public void OnFixedUpdate()
     {
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false)) return;
@@ -690,6 +703,7 @@ public class PlayerFloatState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
         // controller.CheckCanInteract(); // 能否互动
 
         // 受击
@@ -722,7 +736,9 @@ public class PlayerFloatState : IState
         if (!controller.inSuperState)
         {
             // 进行切换角色
+            if (controller.CheckGuitarAttck()) return;
             if (controller.CheckAltChar()) return;
+            if (controller.CheckAltCharAttack()) return;
             // 武器
             if (controller.CheckExecuteEnemy()) return;
             if (controller.CheckAttackNormal()) return;
@@ -773,6 +789,7 @@ public class PlayerCollapsedState : IState
     public void OnFixedUpdate()
     {
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         if (controller.CheckCollapsedOver()) return;
         controller.CheckCollapsedVelocity();
@@ -786,6 +803,7 @@ public class PlayerCollapsedState : IState
         controller.ReInputRush();
         // 忽略按键
         controller.IgnoreInput(ref InputController.Instance.JumpButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.RushButtonDown);
         controller.IgnoreInput(ref InputController.Instance.InteractButtonDown);
         controller.IgnoreInput(ref InputController.Instance.SwitchInteractButtonDown);
         controller.IgnoreInput(ref InputController.Instance.UseItemButtonDown);
@@ -827,6 +845,7 @@ public class PlayerWallState : IState
     public void OnFixedUpdate()
     {
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false)) return;
@@ -844,7 +863,9 @@ public class PlayerWallState : IState
         // 切换道具
         controller.CheckSwitchItem();
         // 进行切换角色
+        if (controller.CheckGuitarAttck()) return;
         if (controller.CheckAltChar()) return;
+        if (controller.CheckAltCharAttack()) return;
         // 武器
         if (controller.CheckAttackNormal()) return;
         if (controller.CheckAttackUp()) return;
@@ -896,6 +917,7 @@ public class PlayerJumpWallState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         // 受击
@@ -913,7 +935,9 @@ public class PlayerJumpWallState : IState
         // 魔法
         if (controller.CheckMagic(true)) return;
         // 进行切换角色
+        if (controller.CheckGuitarAttck()) return;
         if (controller.CheckAltChar()) return;
+        if (controller.CheckAltCharAttack()) return;
         // 武器
         if (controller.CheckAttackNormal()) return;
         if (controller.CheckAttackUp()) return;
@@ -973,6 +997,7 @@ public class PlayerAttackState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll()) return;
@@ -999,6 +1024,7 @@ public class PlayerAttackState : IState
                 if (controller.CheckRush()) return;
                 // 进行切换角色
                 if (controller.CheckAltChar()) return;
+                if (controller.CheckAltCharAttack()) return;
                 // 忽略按键
                 controller.IgnoreInput(ref InputController.Instance.AttackNormalButtonDown);
                 controller.IgnoreInput(ref InputController.Instance.AttackUpButtonDown);
@@ -1023,7 +1049,9 @@ public class PlayerAttackState : IState
                 // 进行冲刺
                 if (controller.CheckRush()) return;
                 // 进行切换角色
+                if (controller.CheckGuitarAttck()) return;
                 if (controller.CheckAltChar()) return;
+                if (controller.CheckAltCharAttack()) return;
                 // 武器
                 if (controller.CheckAttackNormal()) return;
                 if (controller.CheckAttackUp()) return;
@@ -1065,9 +1093,12 @@ public class IPlayerAltCharState : IState
         controller.ResetAttackVelocity();
         controller.SetVelocityEnterAttack();
         //controller.SetInvulnerable();
+        // 进行转向
+        controller.CheckFaceDirection();
 
         controller.EnableSpriteRenderer(false);
         EquipWeapon.Instance.AltChar(!controller.IsMortis);
+        controller.ResetAltCharAttack();
     }
 
     public void OnExit()
@@ -1077,6 +1108,115 @@ public class IPlayerAltCharState : IState
         controller.ClearReInputs();
         controller.EnableSpriteRenderer();
         EquipWeapon.Instance.ExitAltChar();
+    }
+
+    public void OnFixedUpdate()
+    {
+        controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
+        controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
+
+        // 受击
+        if (controller.CheckHurtAll()) return;
+        // 切换道具
+        controller.CheckSwitchItem();
+
+        // 检查float速度
+        controller.CheckVelocityAttackFloat();
+        // 攻击位移
+        controller.SetGravityAttack();
+        controller.SetVelocityAttack();
+        // 进行普通跳跃
+        controller.CheckJumpNormalPress();
+
+        /* 分为三部分 */
+        switch (controller.attackStep)
+        {
+            case 1:
+                // 忽略按键
+                controller.IgnoreInput(ref InputController.Instance.RushButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AltCharButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackNormalButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackUpButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackDownButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AltAttackButtonDown);
+                break;
+            case 2:
+                // 预输入
+                controller.ReInputRush();
+                controller.ReInputAltChar();
+                controller.ReInputAttackNormal();
+                controller.ReInputAttackUp();
+                controller.ReInputAttackDown();
+                controller.ReInputAltAttack();
+                // 忽略按键 
+                controller.IgnoreInput(ref InputController.Instance.JumpButtonDown);
+                break;
+            case 3:
+                controller.RescueReInput();
+                // 进行跳跃
+                if (controller.CheckJumpNormalOrAir()) return;
+                // 进行冲刺
+                if (controller.CheckRush()) return;
+                // 进行切换角色
+                if (controller.CheckGuitarAttck()) return;
+                if (controller.CheckAltChar()) return;
+                if (controller.CheckAltCharAttack()) return;
+                // 武器
+                if (controller.CheckAttackNormal()) return;
+                if (controller.CheckAttackUp()) return;
+                if (controller.CheckAttackDown()) return;
+                if (controller.CheckSpecialAttack()) return;
+                if (controller.CheckSwitchWeapon()) return;
+                if (controller.CheckAttackOver()) return;
+                break;
+            default: break;
+        }
+
+
+        // 忽略按键
+        controller.IgnoreInput(ref InputController.Instance.UseItemButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.MagicButtonDowns);
+        controller.IgnoreInput(ref InputController.Instance.GuitarButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.MusicBursts);
+        controller.IgnoreInput(ref InputController.Instance.InteractButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.SwitchInteractButtonDown);
+    }
+
+    public void OnUpdate() { }
+}
+
+public class IPlayerAltCharAttackState : IState
+{
+    PlayerController controller;
+    public IPlayerAltCharAttackState(PlayerController controller)
+    {
+        this.controller = controller;
+    }
+
+    public void OnEnter()
+    {
+        controller.SetCanInteract(false);
+        controller.SetCoyoteTimeOver();
+        controller.SetAttackEndTrue(false);
+        controller.ResetAttackGravity();
+        controller.ResetAttackVelocity();
+        controller.SetVelocityEnterAttack();
+        if (controller.ParrySuccess) controller.SetInvulnerable();
+        // 进行转向
+        controller.CheckFaceDirection();
+
+        controller.EnableSpriteRenderer(false);
+        EquipWeapon.Instance.AltCharAttack(!controller.IsMortis);
+    }
+
+    public void OnExit()
+    {
+        controller.SetInvulnerableFalse();
+
+        controller.ClearReInputs();
+        controller.EnableSpriteRenderer();
+        EquipWeapon.Instance.ExitAltCharAttack();
     }
 
     public void OnFixedUpdate()
@@ -1110,8 +1250,6 @@ public class IPlayerAltCharState : IState
                 controller.IgnoreInput(ref InputController.Instance.AltAttackButtonDown);
                 break;
             case 2:
-                // 进行切换角色
-                if (controller.CheckAltChar()) return;
                 // 预输入
                 controller.ReInputRush();
                 //controller.ReInputAltChar();
@@ -1129,7 +1267,9 @@ public class IPlayerAltCharState : IState
                 // 进行冲刺
                 if (controller.CheckRush()) return;
                 // 进行切换角色
+                if (controller.CheckGuitarAttck()) return;
                 if (controller.CheckAltChar()) return;
+                //if (controller.CheckAltCharAttack()) return;
                 // 武器
                 if (controller.CheckAttackNormal()) return;
                 if (controller.CheckAttackUp()) return;
@@ -1154,6 +1294,111 @@ public class IPlayerAltCharState : IState
     public void OnUpdate() { }
 }
 
+public class IPlayerGuitarAttackState : IState
+{
+    PlayerController controller;
+    public IPlayerGuitarAttackState(PlayerController controller)
+    {
+        this.controller = controller;
+    }
+
+    public void OnEnter()
+    {
+        controller.SetCanInteract(false);
+        controller.SetCoyoteTimeOver();
+        controller.SetAttackEndTrue(false);
+        controller.ResetAttackGravity();
+        controller.ResetAttackVelocity();
+        controller.SetVelocityEnterAttack();
+
+        controller.EnableSpriteRenderer(false);
+        EquipWeapon.Instance.GuitarAttack();
+    }
+
+    public void OnExit()
+    {
+        controller.ClearReInputs();
+        controller.EnableSpriteRenderer();
+        EquipWeapon.Instance.ExitGuitarAttack();
+    }
+
+    public void OnFixedUpdate()
+    {
+        controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
+        controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
+
+        // 受击
+        if (controller.CheckHurtAll()) return;
+        // 切换道具
+        controller.CheckSwitchItem();
+
+        // 检查float速度
+        controller.CheckVelocityAttackFloat();
+        // 攻击位移
+        controller.SetGravityAttack();
+        controller.SetVelocityAttack();
+        // 进行普通跳跃
+        controller.CheckJumpNormalPress();
+
+        /* 分为三部分 */
+        switch (controller.attackStep)
+        {
+            case 1:
+                // 进行转向
+                controller.CheckFaceDirection();
+                // 忽略按键
+                controller.IgnoreInput(ref InputController.Instance.RushButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AltCharButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackNormalButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackUpButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AttackDownButtonDown);
+                controller.IgnoreInput(ref InputController.Instance.AltAttackButtonDown);
+                break;
+            case 2:
+                // 预输入
+                controller.ReInputRush();
+                //controller.ReInputAltChar();
+                controller.ReInputAttackNormal();
+                controller.ReInputAttackUp();
+                controller.ReInputAttackDown();
+                controller.ReInputAltAttack();
+                // 忽略按键 
+                controller.IgnoreInput(ref InputController.Instance.JumpButtonDown);
+                break;
+            case 3:
+                controller.RescueReInput();
+                // 进行跳跃
+                if (controller.CheckJumpNormalOrAir()) return;
+                // 进行冲刺
+                if (controller.CheckRush()) return;
+                // 进行切换角色
+                if (controller.CheckGuitarAttck()) return;
+                if (controller.CheckAltChar()) return;
+                //if (controller.CheckAltCharAttack()) return;
+                // 武器
+                if (controller.CheckAttackNormal()) return;
+                if (controller.CheckAttackUp()) return;
+                if (controller.CheckAttackDown()) return;
+                if (controller.CheckSpecialAttack()) return;
+                if (controller.CheckSwitchWeapon()) return;
+                if (controller.CheckAttackOver()) return;
+                break;
+            default: break;
+        }
+
+
+        // 忽略按键
+        controller.IgnoreInput(ref InputController.Instance.UseItemButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.MagicButtonDowns);
+        controller.IgnoreInput(ref InputController.Instance.GuitarButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.MusicBursts);
+        controller.IgnoreInput(ref InputController.Instance.InteractButtonDown);
+        controller.IgnoreInput(ref InputController.Instance.SwitchInteractButtonDown);
+    }
+
+    public void OnUpdate() { }
+}
 public class PlayerAttackSpecialState : IState
 {
     PlayerController controller;
@@ -1189,6 +1434,7 @@ public class PlayerAttackSpecialState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         // if (controller.CheckHurtAll()) return;
@@ -1261,6 +1507,7 @@ public class PlayerExecuteState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         /* // 受击
          controller.CheckHurt();
@@ -1303,6 +1550,7 @@ public class PlayerExecuteState : IState
 public class PlayerGuitarState : IState
 {
     PlayerController controller;
+    bool playEndAnimation;
     public PlayerGuitarState(PlayerController controller)
     {
         this.controller = controller;
@@ -1317,11 +1565,13 @@ public class PlayerGuitarState : IState
 
         controller.EnableSpriteRenderer(false);
         GuitarOto.Instance.PlayGuitarAnimation();
+
+        playEndAnimation = false;
     }
 
     public void OnExit()
     {
-        GuitarOto.Instance.ExitGuitar();
+        GuitarOto.Instance.ExitGuitar(playEndAnimation);
         UIMagicDialogController.Instance.StopChanting();
     }
 
@@ -1329,6 +1579,7 @@ public class PlayerGuitarState : IState
     {
         controller.CheckClearIgnorePlatforms(); // 检测清空忽略平台
         controller.CheckRushCD(); // 冲刺cd
+        controller.CheckCanAltCharAttack(); // 切换反击时间
 
         // 受击
         if (controller.CheckHurtAll(false)) return;
@@ -1350,8 +1601,8 @@ public class PlayerGuitarState : IState
         // 魔法
         //controller.CheckMagic(true,true);
 
-        if (controller.CheckPlayGuitarOver()) return;
-
+        if (controller.CheckGuitarAttck(true)) return;
+        if (controller.CheckPlayGuitarOver(ref playEndAnimation)) return;
 
         // 忽略按键
         //controller.IgnoreInput(ref InputController.Instance.JumpButtonDown);

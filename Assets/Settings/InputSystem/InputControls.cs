@@ -285,7 +285,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""bc814585-d841-4f8e-96d1-9b56791886b5"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -294,7 +294,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""d0f24d22-77ad-45fd-ba03-700f6b515fea"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -303,7 +303,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""53f80539-aa36-4cac-937f-65c91ba5e650"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -312,7 +312,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""859e18ce-017a-4ddf-ba5c-cef151e7b95e"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -321,7 +321,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""788a2674-7d8b-4f18-b6b2-4e7fe3e328e1"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -330,7 +330,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""fc9b4407-5cc7-48bc-8255-118a93cb9d27"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -339,7 +339,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""7a9c91c1-ff58-4af9-b5c7-9c4494f5454f"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {
@@ -348,7 +348,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""id"": ""f946bb64-ea6b-4fc4-9b69-1ff55402de91"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
-                    ""interactions"": ""SlowTap"",
+                    ""interactions"": ""SlowTap(duration=1)"",
                     ""initialStateCheck"": false
                 },
                 {

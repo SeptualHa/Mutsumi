@@ -25,6 +25,7 @@ public class MtmParameter : ScriptableObject
     public float slideWallSpeed = 60f;
     public float jumpWallSpeed = 300f;
     public float jumpWallTime = 0.2f;
+    public float altCharAttackTime = 1f;
     public float executeModifier_1 = 1f;
     public float executeModifier_2 = 3f;
     public float executeGetDust_1 = 0.1f;

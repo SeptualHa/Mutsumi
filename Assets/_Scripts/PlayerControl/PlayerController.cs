@@ -50,6 +50,8 @@ public class PlayerController : MonoBehaviour
         playerStates.Add(e_PlayerStateType.AttackSpecial, new PlayerAttackSpecialState(this));
         playerStates.Add(e_PlayerStateType.Execute, new PlayerExecuteState(this));
         playerStates.Add(e_PlayerStateType.AltChar, new IPlayerAltCharState(this));
+        playerStates.Add(e_PlayerStateType.AltCharAttack, new IPlayerAltCharAttackState(this));
+        playerStates.Add(e_PlayerStateType.GuitarAttck, new IPlayerGuitarAttackState(this));
         #endregion
 
 
@@ -230,6 +232,9 @@ public class PlayerController : MonoBehaviour
 
     private float jumpWallTimeCounter;
     //[SerializeField] private float parameter.jumpWallTime = 0.2f;
+    private float altCharAttackTimeCounter;
+    private bool canAltCharAttack;
+    public bool ParrySuccess;
 
     private float coef_floatShift = 0.1f;
     private float fallToFloat = -2f;
@@ -551,6 +556,18 @@ public class PlayerController : MonoBehaviour
         SwitchState(currentInteractable.NextState);
         return true;
     }
+    public void ForcedInteract()
+    {
+        /* 强制进入互动 */
+        SwitchSuperState(e_PlayerSuperStateType.Default);
+        SwitchState(e_PlayerStateType.Interact);
+    }
+    public void ForcedResetState()
+    {
+        /* 强制重置状态 */
+        SwitchSuperState(e_PlayerSuperStateType.Default);
+        SwitchState(e_PlayerStateType.Default);
+    }
 
     public void CheckSwitchInteract()
     {
@@ -660,6 +677,57 @@ public class PlayerController : MonoBehaviour
         SwitchSuperState(e_PlayerSuperStateType.Default);
         return true;
     }
+    public bool CheckGuitarAttck(bool playing = false)
+    {
+        if (EquipWeapon.Instance.CheckGuitarAttack(playing))
+        {
+            SwitchSuperState(e_PlayerSuperStateType.Default);
+            SwitchState(e_PlayerStateType.GuitarAttck);
+            return true;
+        }
+        return false;
+    }
+
+    public void CheckCanAltCharAttack()
+    {
+        if (!canAltCharAttack) return;
+
+        if (!InputController.Instance.AltCharButtonPress)
+        {
+            canAltCharAttack = false;
+            return;
+        }
+
+        CustomTimer(ref altCharAttackTimeCounter, parameter.altCharAttackTime);
+        if (altCharAttackTimeCounter >= parameter.altCharAttackTime)
+        {
+            canAltCharAttack = false;
+        }
+    }
+    public bool CheckAltCharAttack()
+    {
+        if (!canAltCharAttack) return false;
+
+        if (!InputController.Instance.AttackNormalButtonDown) return false;
+        InputController.Instance.AttackNormalButtonDown = false;
+        canAltCharAttack = false;
+
+        SwitchState(e_PlayerStateType.AltCharAttack);
+        SwitchSuperState(e_PlayerSuperStateType.Default);
+        return true;
+    }
+    public void ResetAltCharAttack()
+    {
+        altCharAttackTimeCounter = 0;
+        canAltCharAttack = true;
+        ParrySuccess = false;
+    }
+
+    /* OnParry事件 */
+    public void SetParrySuccessTrue()
+    {
+        ParrySuccess = true;
+    }
 
     /* -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
     /* -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
@@ -709,12 +777,13 @@ public class PlayerController : MonoBehaviour
         SwitchState(e_PlayerStateType.Guitar);
         return true;
     }
-    public bool CheckPlayGuitarOver()
+    public bool CheckPlayGuitarOver(ref bool playEndAnimation)
     {
         if (!InputController.Instance.GuitarButtonDown && !InputController.Instance.AttackNormalButtonDown && !physicsCheck.IsInWater) return false;
 
         InputController.Instance.GuitarButtonDown = false;
         InputController.Instance.AttackNormalButtonDown = false;
+        playEndAnimation = true;
 
         SwitchState(e_PlayerStateType.Default);
         return true;
@@ -941,7 +1010,7 @@ public class PlayerController : MonoBehaviour
         */
     }
 
-    void MoveNormal(bool air = false)
+    public void MoveNormal(bool air = false)
     {
         if (air)
         {
@@ -1377,6 +1446,7 @@ public class PlayerController : MonoBehaviour
     public void SetCurrentInteracting(Interactable interactable)
     {
         CurrentInteracting = interactable;
+        Debug.Log(CurrentInteracting.name);
     }
 
     public void ResetCurrentInteracting()

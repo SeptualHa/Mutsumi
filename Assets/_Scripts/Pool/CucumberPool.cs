@@ -19,12 +19,14 @@ public class CucumberPool : BasePool<Cucumber>
     [SerializeField] private float getInterval;
     private float getCounter;
 
+    /*
     [Header("Test")]
     [HideInInspector]public float drawInterval;
     [HideInInspector]public List<float> distances;
     [Range(0, 360)]
     public float angle;
     public float offsetX;
+    */
 
     private void Update()
     {
@@ -133,6 +135,7 @@ public class CucumberPool : BasePool<Cucumber>
         return (Vector2)PlayerController.Instance.transform.position + Vector2.up * 0.5f;
     }
 
+    /*
     void DrawCheckUp(Vector2 origin, float angle)
     {
         RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, objSize, angle, Vector2.up, offsetY, 1 << 6);
@@ -143,6 +146,6 @@ public class CucumberPool : BasePool<Cucumber>
             Debug.DrawLine(origin + Vector2.right * drawInterval * (i + 1), hits[i].point);
             distances.Add(hits[i].distance);
         }
-
     }
+    */
 }

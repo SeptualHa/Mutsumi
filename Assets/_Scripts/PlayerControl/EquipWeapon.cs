@@ -143,7 +143,6 @@ public class EquipWeapon : MonoBehaviour
     public void ExitAltChar()
     {
         animator.Play("blank");
-
     }
     public void AltChar(bool toMts)
     {
@@ -155,6 +154,40 @@ public class EquipWeapon : MonoBehaviour
 
         animator.Play(toMts ? "toMts" : "toMtm", 0, 0);
     }
+    public void ExitAltCharAttack()
+    {
+        animator.Play("blank");
+    }
+    public void AltCharAttack(bool toMts)
+    {
+        animator.Play(toMts ? "toMts_atk" : "toMtm_atk", 0, 0);
+    }
+    public void ExitGuitarAttack()
+    {
+        animator.Play("blank");
+    }
+    public void GuitarAttack()
+    {
+        animator.Play("guitarAttack_1", 0, 0);
+    }
+    public bool CheckGuitarAttack(bool playing)
+    {
+        if (!playing &&
+            (!InputController.Instance.AttackButtonPress || !InputController.Instance.AltCharButtonDown))
+        {
+            return false;
+        }
+        if (playing &&!InputController.Instance.AltCharButtonDown)
+        {
+            return false;
+        }
+
+        if (equipWeapons[currentWeaponIndex].UseAttack) return false;
+
+        InputController.Instance.AltCharButtonDown = false;
+        return true;
+    }
+
 
     public void ExitAttackAnimation()
     {

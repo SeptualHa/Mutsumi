@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ExecuteArea : MonoBehaviour
 {
-    [SerializeField] private EnemyExecuted executed;
+    public Hurt hurt;
     [SerializeField] private GameObject redPoint;
     [SerializeField] private bool isCollapsedExecute;
     [SerializeField] private bool specialAnimation;
@@ -46,6 +46,6 @@ public class ExecuteArea : MonoBehaviour
     }
     public void SetExecutedTrue()
     {
-        if (isCollapsedExecute) executed.SetExecutedCollapsed(true);
+        if (isCollapsedExecute) hurt.IsExecutedCollapsed = true;
     }
 }
