@@ -96,6 +96,10 @@ namespace CusAI
                 float h1 = g * t1 * t1 / 2;
                 //float h1 = g * t1 / 2 + jumpSpeed * t1;
                 float h2 = transform.position.y + h1 - TargetPos.Value.y;
+                if(h2 <= 0)
+                {
+                    return transform.localScale.x * horizontalSpeed;
+                }
                 float t2 = Mathf.Sqrt(2 * h2 / g);
                 float x = TargetPos.Value.x - transform.position.x;
                 float speedX = x / (t1 + t2);

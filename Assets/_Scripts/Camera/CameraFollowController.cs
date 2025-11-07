@@ -56,9 +56,11 @@ public class CameraFollowController : MonoBehaviour
             return;
         }
 
+        if (Target != PlayerController.Instance.transform) return;
+
         if (DeathFollow)
         {
-            transform.position = Target.position;
+            transform.position = GetTargetPosition();
         }
 
 
@@ -97,6 +99,35 @@ public class CameraFollowController : MonoBehaviour
     {
         TargetOffsetY = 0.0f;
         TargetOffsetX = 2.0f;
+    }
+
+    public void SetCameraFollow(Transform target, bool death)
+    {
+        if (target != null)
+        {
+            Target = target;
+            if (death)
+            {
+                transform.position = Target.position;
+                //CameraController.Instance.SetCameraPos(transform.position);
+            }
+        }
+        else
+        {
+            ResetCameraFollow(death);
+        }
+    }
+    public void ResetCameraFollow(bool death)
+    {
+        if (PlayerController.Instance != null)
+        {
+            Target = PlayerController.Instance.transform;
+            if (death) transform.position = GetTargetPosition();
+        }
+        else
+        {
+            Debug.LogWarning("ResetCameraFollow > Can not find player.");
+        }
     }
 
 }

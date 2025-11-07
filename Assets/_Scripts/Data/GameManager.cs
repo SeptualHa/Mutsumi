@@ -7,6 +7,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
     public int SceneIndex;
+    public int TargetSceneIndex;
+    public Vector3 TargetPosition;
 
     private AsyncOperation _asyncOperation;
     public bool loaded
@@ -33,21 +35,40 @@ public class GameManager : MonoBehaviour
     }
 
 
-    public void GoToScene(int index)
+    public void SwitchCursor(bool active)
     {
-        _asyncOperation = SceneManager.LoadSceneAsync(index);
-        SceneIndex = index;
+        Cursor.visible = active;
     }
 
-    public void GoToSceneDelay(int index, float delay)
+    public void SetTargetScene(int index)
     {
-        StartCoroutine(DelaySwitch(index, delay));
+        TargetSceneIndex = index;
+    }
+    public void SetTargetPosition(Vector3 position)
+    {
+        TargetPosition = position;
     }
 
-    IEnumerator DelaySwitch(int index, float delay)
+    public void GoToScene()
+    {
+        _asyncOperation = SceneManager.LoadSceneAsync(TargetSceneIndex);
+        SceneIndex = TargetSceneIndex;
+    }
+
+    public void GoToSceneDelay(float delay = 0.1f)
+    {
+        StartCoroutine(DelaySwitch(delay));
+    }
+
+    IEnumerator DelaySwitch(float delay)
     {
         yield return new WaitForSecondsRealtime(delay);
 
-        GoToScene(index);
+        while(!TransitionPanel.Instance.FullyDisplayed())
+        {
+            yield return null;
+        }
+        GoToScene();
     }
+
 }

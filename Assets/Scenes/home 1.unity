@@ -12132,7 +12132,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -24145,7 +24145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -31223,7 +31223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dff618d4a02d461458ddeb41b72b485a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 2
+  type: 3
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -60056,7 +60056,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -66029,7 +66029,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -80122,7 +80122,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -110940,7 +110940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -111781,7 +111781,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -114806,7 +114806,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 445bf7fbc74d34d488b6b9e0f94adecb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 4
+  type: 5
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -127208,7 +127208,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be421cedbd0afd643a2579c36d944123, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 1
+  type: 2
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -134256,7 +134256,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be421cedbd0afd643a2579c36d944123, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 3
+  type: 2
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -135689,7 +135689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -157127,7 +157127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1
@@ -158074,7 +158074,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14256bcbf8e60834ab15e11e24e0dab0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  type: 0
+  type: 1
   CanInteract: 1
   AutoInteract: 0
   EnterInteracting: 1

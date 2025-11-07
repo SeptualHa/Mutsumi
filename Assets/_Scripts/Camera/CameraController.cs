@@ -53,8 +53,9 @@ public class CameraController : MonoBehaviour
         confiner.InvalidateCache();
     }
 
-    public void SwitchBorder(Collider2D col)
+    public void SwitchBorder(Collider2D col, float damping)
     {
+        confiner.m_Damping = damping;
         confiner.m_BoundingShape2D = col;
         confiner.InvalidateCache();
     }
@@ -62,6 +63,11 @@ public class CameraController : MonoBehaviour
     public Collider2D GetBorder()
     {
         return confiner.m_BoundingShape2D;
+    }
+
+    public void SetCameraPos(Vector3 pos)
+    {
+        transform.parent.position = pos;
     }
 
     /*

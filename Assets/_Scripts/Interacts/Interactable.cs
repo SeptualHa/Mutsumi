@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public enum e_InteractableType
 {
-    PickUp, Check, Touch, Speach,Rest
+    DoNotShow, PickUp, Check, Touch, Speach, Rest, Enter, Exit
 }
 
 
@@ -33,11 +33,11 @@ public class Interactable : MonoBehaviour
 
     protected void OnEnable()
     {
-        if(spriteRenderer == null) spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
-        if(col == null) col = GetComponent<Collider2D>();
-        
-        if(col) col.enabled = CanInteract;
-        
+        if (spriteRenderer == null) spriteRenderer = gameObject.GetComponent<SpriteRenderer>();
+        if (col == null) col = GetComponent<Collider2D>();
+
+        if (col) col.enabled = CanInteract;
+
         SetHighLine(false);
         OnInteract.AddListener(DoOnInteract);
     }
@@ -60,17 +60,21 @@ public class Interactable : MonoBehaviour
     {
         if (!CanInteract) return;
 
-        if (AutoInteract)
-        {
-            OnInteract.Invoke();
 
-            /* 玩家状态 */
-            PlayerController.Instance.ForcedInteract();
-        }
-
+        // 角色接触物品
         if (other.CompareTag("Player"))
         {
-            // 角色接触物品，在可互动列表中加入
+            // 自动触发互动
+            if (AutoInteract)
+            {
+                OnInteract.Invoke();
+
+                /* 玩家状态 */
+                PlayerController.Instance.ForcedInteract();
+                return;
+            }
+
+            // 手动触发互动，在可互动列表中加入
             PlayerController.Instance.AddInteractable(this);
         }
     }
@@ -95,7 +99,7 @@ public class Interactable : MonoBehaviour
     {
         Debug.Log(this.name + " >>> Interact");
 
-        if(EnterInteracting)
+        if (EnterInteracting)
         {
             PlayerController.Instance.SetCurrentInteracting(this);
         }
@@ -111,7 +115,7 @@ public class Interactable : MonoBehaviour
     }
     public virtual void OnInteractExit()
     {
-        if(ResetInteractable) TriggerCanInteract(true);
+        if (ResetInteractable) TriggerCanInteract(true);
         if (Invulnerable)
         {
             PlayerController.Instance.SetInvulnerableFalse();

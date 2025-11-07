@@ -13,15 +13,19 @@ MonoBehaviour:
   m_Name: InteractableSO
   m_EditorClassIdentifier: 
   interactableTypes:
-  - type: 0
-    text: "\u62FE\u8D77"
   - type: 1
-    text: "\u89C2\u5BDF"
+    text: "\u62FE\u8D77"
   - type: 2
-    text: "\u89E6\u78B0"
+    text: "\u89C2\u5BDF"
   - type: 3
-    text: "\u5BF9\u8BDD"
+    text: "\u89E6\u78B0"
   - type: 4
+    text: "\u5BF9\u8BDD"
+  - type: 5
     text: "\u4F11\u606F"
+  - type: 6
+    text: "\u8FDB\u5165"
+  - type: 7
+    text: "\u79BB\u5F00"
   normalMaterial: {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
   highlightMaterial: {fileID: 2100000, guid: 59e35c4cdb3ea1041bdfdc1031ce97c3, type: 2}

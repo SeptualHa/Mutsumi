@@ -7,26 +7,28 @@ public class SwitchScene : Interactable
     public int targetSceneIndex;
     public Vector3 targetPos;
 
-    public float delayExitTime = 0.3f;
-    public float counter;
-    private bool loaded;
+    //public float delayExitTime = 0.3f;
+    //public float counter;
+    //private bool loaded;
 
     private void Awake()
     {
-       // DontDestroyOnLoad(gameObject);
+        // DontDestroyOnLoad(gameObject);
     }
 
     public override void OnInteractEnter()
     {
         base.OnInteractEnter();
-        //PlayerController.Instance.SetVelocityZero();
+        PlayerController.Instance.SetVelocityZero();
         // 播放人物动画？
 
         TransitionPanel.Instance.ShowTransition(0);
-        GameManager.Instance.GoToSceneDelay(targetSceneIndex, 0.5f);
+        GameManager.Instance.SetTargetScene(targetSceneIndex);
+        GameManager.Instance.SetTargetPosition(targetPos);
+        GameManager.Instance.GoToSceneDelay();
 
-        counter = 0;
-        loaded = false;
+        //counter = 0;
+        //loaded = false;
     }
 
     public override void OnInteractExit()
@@ -38,15 +40,17 @@ public class SwitchScene : Interactable
 
     public override bool OnInteractFixedUpdate()
     {
+        /*
         if (GameManager.Instance.loaded)
         {
-            /* 移动玩家位置 */
-            PlayerController.Instance.transform.position = targetPos;
-            PlayerController.Instance.MoveNormal();
-            /* ui */
-            TransitionPanel.Instance.ExitTransition();
-            /* camera */
-            CameraController.Instance.GetNewBorder();
+            Debug.LogWarning("loaded");
+            // 移动玩家位置
+            //PlayerController.Instance.transform.position = targetPos;
+           // PlayerController.Instance.MoveNormal();  // 后面单独做玩家移动/动画
+            //ui 
+            //TransitionPanel.Instance.ExitTransition();
+            // camera 
+            //CameraController.Instance.GetNewBorder();
 
             loaded = true;
         }
@@ -55,6 +59,12 @@ public class SwitchScene : Interactable
         if (counter >= delayExitTime)
         {
             PlayerController.Instance.ForcedResetState();
+            return true;
+        }
+        */
+
+        if (GameManager.Instance.loaded)
+        {
             return true;
         }
         return false;

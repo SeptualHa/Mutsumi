@@ -217,11 +217,12 @@ public class PlayerController : MonoBehaviour
 
     /* 手感参数 */
     private float jumpNormalForceDuration;
-    private float _jumpNormalForceDuration = 0.4f;
-    private float jumpNormalIgnoreDuration = 0.02f;
-    private float jumpNormalStrongDuration = 0.2f;
+    [Header("手感参数")]
+    [SerializeField] private float _jumpNormalForceDuration = 0.3f;
+    [SerializeField] private float jumpNormalIgnoreDuration = 0.02f;
+    [SerializeField] private float jumpNormalStrongDuration = 0.2f;
     private float coef_jumpNormalForceStrong;
-    private float _coef_jumpNormalForceStrong = 2f;
+    [SerializeField] private float _coef_jumpNormalForceStrong = 2f;
     private float coyoteTimeCounter;
     private float coyoteTime = 0.2f;
 
@@ -526,7 +527,17 @@ public class PlayerController : MonoBehaviour
         {
             InputController.Instance.JumpButtonDown = false;
             canJumpAir = false;
-            JumpAir();
+
+            /* 跳跃方式一：直接跳 */
+            //JumpAir();
+
+            /* 跳跃方式二：长按跳 */
+            jumpNormalPress = true;
+            jumpNormalForceDuration = 0;
+            coef_jumpNormalForceStrong = 1; 
+            playJumpAirAnimation = true;
+            SetVelocityZero(false, true);
+
             SwitchState(e_PlayerStateType.Air);
             return true;
         }

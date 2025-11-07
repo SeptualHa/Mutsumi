@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Prm_Mtm
   m_EditorClassIdentifier: 
   normalGravity: 3
-  fallGravity: 3.5
+  fallGravity: 4
   mtmRunSpeed: 270
-  mtmJumpSpeed: 220
+  mtmJumpSpeed: 230
   mtmRushSpeed: 500
   mtsRunSpeed: 280
-  mtsJumpSpeed: 220
-  mtsRushSpeed: 600
+  mtsJumpSpeed: 230
+  mtsRushSpeed: 700
   swimSpeed: 150
   doubleJumpSpeed: 600
   slideWallSpeed: 60

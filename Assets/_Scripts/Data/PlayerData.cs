@@ -27,6 +27,8 @@ public class PlayerData
     public float CurrentHp;
     public float CurrentFloatHp;
     public float CurrentDust;
+    public int CurrentSceneIndex;
+    public Vector3 CurrentPosition;
 
     /* ÄÜÁ¦ */
     public bool UnlockJumpAir;
@@ -64,6 +66,8 @@ public class PlayerData
         CurrentHp = MaxHp;
         CurrentFloatHp = MaxHp;
         CurrentDust = InitDust;
+        CurrentSceneIndex = 3;
+        CurrentPosition = new Vector3(-18.35f, -3.85f, 0);
 
         UnlockJumpAir = true;
         UnlockRushMtm = true;

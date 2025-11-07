@@ -6,9 +6,21 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/home.unity
+    path: Assets/Scenes/HomeScene.unity
+    guid: d12117f05a709e74c813a6ca49a76938
+  - enabled: 1
+    path: Assets/Scenes/LoadingScene.unity
+    guid: 58bbcb57bc399304294385aba8cd8ab6
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/3_home.unity
     guid: 9b53d9c0af127de43b0f8bfd7ce5fcf6
   - enabled: 1
-    path: Assets/Scenes/room.unity
+    path: Assets/Scenes/4_room.unity
     guid: 4f0616931c3e86e4692211eab1c4dbe8
+  - enabled: 1
+    path: Assets/Scenes/5_outdoor.unity
+    guid: c5837b596c9e96742b1c28882dd2bb74
   m_configObjects: {}

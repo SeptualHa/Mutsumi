@@ -15,7 +15,7 @@ namespace CusAI
             bool isTargetRight = Target.Value.position.x > transform.position.x;
             TargetPos.Value = Target.Value.position;
             TargetPos.Value += Vector2.right * offset.x * (isTargetRight ? 1 : -1) + Vector2.up * offset.y;
-            Debug.LogWarning(TargetPos.Value);
+            //Debug.LogWarning(TargetPos.Value);
             return TaskStatus.Success;
         }
     }
