@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class EquipWeapon : MonoBehaviour
 {
@@ -30,7 +29,7 @@ public class EquipWeapon : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -51,6 +50,9 @@ public class EquipWeapon : MonoBehaviour
     [SerializeField] private float damageSum;
     [Space]
     [SerializeField] private Laser laserMoonlight;
+
+    [Header("XV攻击")]
+    public Hit[] xvHits;
 
     /* 玩家数据 */
     private int mtsIndex
@@ -85,9 +87,10 @@ public class EquipWeapon : MonoBehaviour
     {
         /* 初始化所有武器表数据 */
         InitiateWeaponsTableData();
+        SetXvDamage();
 
         /* 初始化当前武器并更新UI */
-        SwitchCurrentWeapon(PlayerDataManager.Instance.ActivePlayerData.IsMortis ? mtsIndex : mtmIndex + 2);
+        SwitchCurrentWeapon(PlayerController.Instance.IsMortis ? mtsIndex : mtmIndex + 2);
     }
 
 
@@ -121,6 +124,14 @@ public class EquipWeapon : MonoBehaviour
         UIWeaponController.Instance.UpdateShowingWeapon(equipWeapons[currentWeaponIndex]);
     }
 
+    public void UpdateCurrentWeaponUnlockAbility()
+    {
+        UpdateHasEnoughDust();
+
+        /* 更新UI */
+        UIWeaponController.Instance.UpdateShowingWeapon(equipWeapons[currentWeaponIndex]);
+    }
+
     public void SwitchWeapon()
     {
         if (PlayerController.Instance.IsMortis)
@@ -146,12 +157,15 @@ public class EquipWeapon : MonoBehaviour
     }
     public void AltChar(bool toMts)
     {
+        Debug.Log("AltChar start");
         if (PlayerController.Instance.IsDying)
         {
-            animator.Play("parry");
+            Debug.Log("AltChar parry");
+            animator.Play("parry", 0, 0);
             return;
         }
 
+        Debug.Log("AltChar alt");
         animator.Play(toMts ? "toMts" : "toMtm", 0, 0);
     }
     public void ExitAltCharAttack()
@@ -166,28 +180,34 @@ public class EquipWeapon : MonoBehaviour
     {
         animator.Play("blank");
     }
-    public void GuitarAttack()
+    public void XvAttack()
     {
-        animator.Play("guitarAttack_1", 0, 0);
+        equipWeapons[currentWeaponIndex].XvAttack();
     }
-    public bool CheckGuitarAttack(bool playing)
+    public bool CheckXvAttack(bool playing)
     {
         if (!playing &&
             (!InputController.Instance.AttackButtonPress || !InputController.Instance.AltCharButtonDown))
         {
             return false;
         }
-        if (playing &&!InputController.Instance.AltCharButtonDown)
+        if (playing && !InputController.Instance.AltCharButtonDown)
         {
             return false;
         }
 
-        if (equipWeapons[currentWeaponIndex].UseAttack) return false;
-
         InputController.Instance.AltCharButtonDown = false;
+
+        if (!equipWeapons[currentWeaponIndex].CheckCanXvAttackConsume()) return false;
+
         return true;
     }
 
+    /* 开始计时 -> 攻击冷却间隔 */
+    public void StartAttackInterval()
+    {
+        equipWeapons[currentWeaponIndex].StartAttackInterval(attackType == 1);
+    }
 
     public void ExitAttackAnimation()
     {
@@ -197,6 +217,9 @@ public class EquipWeapon : MonoBehaviour
     public bool CheckAttackNormal(out bool enterSuperState)
     {
         enterSuperState = false;
+
+        if (equipWeapons[currentWeaponIndex].InInterval) return false;
+
         if (!InputController.Instance.AttackNormalButtonDown) return false;
         InputController.Instance.AttackNormalButtonDown = false;
 
@@ -210,6 +233,9 @@ public class EquipWeapon : MonoBehaviour
     public bool CheckAttackUp(out bool enterSuperState, bool air, bool isFloating = false)
     {
         enterSuperState = false;
+
+        if (equipWeapons[currentWeaponIndex].InInterval) return false;
+
         if (!InputController.Instance.AttackUpButtonDown) return false;
         InputController.Instance.AttackUpButtonDown = false;
 
@@ -229,6 +255,9 @@ public class EquipWeapon : MonoBehaviour
     public bool CheckAttackDown(out bool enterSuperState, bool air, bool isFloating = false)
     {
         enterSuperState = false;
+
+        if (equipWeapons[currentWeaponIndex].InInterval) return false;
+
         if (!InputController.Instance.AttackDownButtonDown) return false;
         InputController.Instance.AttackDownButtonDown = false;
 
@@ -257,8 +286,14 @@ public class EquipWeapon : MonoBehaviour
 
         if (equipWeapons[targetIndex].UseAttack)
         {
+            /*
             attackType = 4;
             return true;
+            */
+
+            /* 不单独做状态 */
+            SwitchWeapon();
+            return false;
         }
         else
         {
@@ -278,7 +313,7 @@ public class EquipWeapon : MonoBehaviour
             case 4: equipWeapons[currentWeaponIndex].AttackAlt(); break;
             default: break;
         }
-        attackType = 0;
+        //attackType = 0;
     }
 
 
@@ -307,6 +342,16 @@ public class EquipWeapon : MonoBehaviour
     {
         UIDustController.Instance.UpdateDust(PlayerController.Instance.ExecuteGetDust_2);
         return damageSum * PlayerController.Instance.ExecuteModifier_2;
+    }
+    public void SetXvDamage()
+    {
+        UpdateDamageSum();
+
+        float damage = damageSum * PlayerController.Instance.XvModifier;
+        foreach (var hit in xvHits)
+        {
+            hit.SetDamageByLevel(damage);
+        }
     }
 
 
@@ -355,7 +400,36 @@ public class EquipWeapon : MonoBehaviour
         start = (Vector2)transform.position + Vector2.up * 12f + Vector2.right * 16f * (Random.value - 0.5f);
 
         /* 获取敌人位置 */
-        Collider2D targetCol = Physics2D.OverlapCircle(transform.position, 11f, 1 << 19);
+        Collider2D targetCol = null;
+        Collider2D[] targetCols = Physics2D.OverlapCircleAll(transform.position, 11f, 1 << 13);
+
+        if (targetCols.Length > 0)
+        {
+            /* 获取敌人位置 */
+            foreach (Collider2D col in targetCols)
+            {
+                if (col.GetComponent<Hurt>() is EnemyHurt)
+                {
+                    targetCol = col;
+                    break;
+                }
+            }
+
+            /* 没有找到敌人，获取环境伤害位置 */
+            if (targetCol == null)
+            {
+                foreach (Collider2D col in targetCols)
+                {
+                    if (col.GetComponent<Hurt>() is EnvirHurt)
+                    {
+                        targetCol = col;
+                        break;
+                    }
+                }
+            }
+
+        }
+
         if (targetCol != null)
         {
             direction = ((Vector2)targetCol.transform.position + Vector2.up * 1f - start);

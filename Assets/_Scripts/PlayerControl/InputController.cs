@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Data.Common;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
@@ -32,6 +33,10 @@ public class InputController : MonoBehaviour
     public bool ToOceanButtonDown;
     float altCharPressTime;
     [SerializeField] float _altCharPressTime = 5f;
+
+    public int LookVerticalValue;
+    bool lookUpButtonPress;
+    bool lookDownButtonPress;
 
     [Header("武器")]
     bool attackButtonDown;
@@ -81,18 +86,27 @@ public class InputController : MonoBehaviour
     Action<InputAction.CallbackContext>[] LR2Action = new Action<InputAction.CallbackContext>[2];
     Action<InputAction.CallbackContext> SubmitAction;
     Action<InputAction.CallbackContext> CancelAction;
+    Action<InputAction.CallbackContext> DeleteAction;
     Action<InputAction.CallbackContext> NavigateAction;
 
 
     public void SwitchCharInput()
     {
+        Debug.Log("启用角色输入");
         controls.CharControls.Enable();
         controls.UIControls.Disable();
     }
     public void SwitchUIInput()
     {
+        Debug.Log("启用UI输入");
         controls.CharControls.Disable();
         controls.UIControls.Enable();
+    }
+    public void InactivateInput()
+    {
+        Debug.Log("禁用输入");
+        controls.CharControls.Disable();
+        controls.UIControls.Disable();
     }
 
 
@@ -149,13 +163,27 @@ public class InputController : MonoBehaviour
             CancelAction = act;
         }
     }
+    public void AddDeleteAction(Action<InputAction.CallbackContext> act, bool add = true)
+    {
+        if (DeleteAction != null) controls.UIControls.Delete.started -= DeleteAction;
+        if (add)
+        {
+            controls.UIControls.Delete.started += act;
+            DeleteAction = act;
+        }
+    }
     public void AddNavigateAction(Action<InputAction.CallbackContext> act, bool add = true)
     {
-        if (NavigateAction != null) controls.UIControls.Navigate.performed -= NavigateAction;
+        if (NavigateAction != null)
+        {
+            controls.UIControls.Navigate.performed -= NavigateAction;
+            //Debug.Log("删除NavigateAction" + NavigateAction.ToString());
+        }
         if (add)
         {
             controls.UIControls.Navigate.performed += act;
             NavigateAction = act;
+            //Debug.Log("添加NavigateAction" + NavigateAction.ToString());
         }
     }
 
@@ -168,10 +196,6 @@ public class InputController : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-        }
-        else
-        {
-            Destroy(this);
         }
 
         controls = new InputControls();
@@ -195,6 +219,11 @@ public class InputController : MonoBehaviour
 
         controls.CharControls.AltChar.started += AltChar_started;
         controls.CharControls.AltChar.canceled += AltChar_canceled;
+
+        controls.CharControls.LookUp.performed += LookUp_performed;
+        controls.CharControls.LookUp.canceled += LookUp_canceled;
+        controls.CharControls.LookDown.performed += LookDown_performed;
+        controls.CharControls.LookDown.canceled += LookDown_canceled;
 
         controls.CharControls.Guitar.performed += Guitar_performed;
         controls.CharControls.Music1.started += Music1_started;
@@ -236,7 +265,7 @@ public class InputController : MonoBehaviour
         controls.CharControls.Test.started += Test_started;
 
 
-        SwitchCharInput();
+        //SwitchCharInput();
     }
 
 
@@ -304,13 +333,31 @@ public class InputController : MonoBehaviour
     {
         AltCharButtonPress = false;
     }
+
+    /* 上下看 */
+    private void LookUp_performed(InputAction.CallbackContext obj)
+    {
+        lookUpButtonPress = true;
+    }
+    private void LookUp_canceled(InputAction.CallbackContext obj)
+    {
+        lookUpButtonPress = false;
+    }
+    private void LookDown_performed(InputAction.CallbackContext obj)
+    {
+        lookDownButtonPress = true;
+    }
+    private void LookDown_canceled(InputAction.CallbackContext obj)
+    {
+        lookDownButtonPress = false;
+    }
+
+
     /* 菜单 */
     private void CallMenu_performed(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        //CallMenuButtonDown = true;
+        CallMenuButtonDown = true;
         //Debug.Log("CallMenu_performed");
-
-        UIMenuController.Instance.UIShow();
     }
     private void ShowFastMap_performed(InputAction.CallbackContext obj)
     {
@@ -494,6 +541,7 @@ public class InputController : MonoBehaviour
     void Update()
     {
         GetInputDirection();
+        GetLookVerticalValue();
         GetTuneDirection();
         GetMusicIndex();
 
@@ -508,6 +556,33 @@ public class InputController : MonoBehaviour
     {
         InputDirection = controls.CharControls.Move.ReadValue<Vector2>();
         InputDirection = new Vector2(Mathf.Round(InputDirection.x), Mathf.Round(InputDirection.y));
+    }
+    void GetLookVerticalValue()
+    {
+        if (lookUpButtonPress && lookDownButtonPress)
+        {
+            if (LookVerticalValue != 0)
+            {
+                CameraFollowController.Instance.ResetOffset();
+            }
+            LookVerticalValue = 0;
+        }
+        else if (lookUpButtonPress)
+        {
+            LookVerticalValue = 1;
+        }
+        else if (lookDownButtonPress)
+        {
+            LookVerticalValue = -1;
+        }
+        else
+        {
+            if (LookVerticalValue != 0)
+            {
+                CameraFollowController.Instance.ResetOffset();
+            }
+            LookVerticalValue = 0;
+        }
     }
 
     void GetMusicIndex()

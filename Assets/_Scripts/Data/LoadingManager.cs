@@ -13,8 +13,10 @@ public class LoadingManager : MonoBehaviour
 
     public void LoadPlayer()
     {
-        if (PlayerController.Instance == null) Instantiate(PlayerCoreObj);
-        GameManager.Instance.SetTargetScene(PlayerDataManager.Instance.ActivePlayerData.CurrentSceneIndex);
-        GameManager.Instance.SetTargetPosition(PlayerDataManager.Instance.ActivePlayerData.CurrentPosition);
+        if (PlayerController.Instance == null)
+        {
+            GameManager.Instance.CoreObj = Instantiate<GameObject>(PlayerCoreObj);
+        }
+        GameManager.Instance.LoadRestPoint();
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine;
 public enum e_PlayerSuperStateType
 {
     Default,
-    Attack,AltChar
+    Attack, AltChar
 }
 
 
@@ -26,10 +26,10 @@ public class PlayerDefaultSuperState : IState
     public void OnUpdate() { }
 }
 
-public class IPlayerAttackSuperState : IState
+public class PlayerAttackSuperState : IState
 {
     PlayerController controller;
-    public IPlayerAttackSuperState(PlayerController controller)
+    public PlayerAttackSuperState(PlayerController controller)
     {
         this.controller = controller;
     }
@@ -86,6 +86,7 @@ public class IPlayerAttackSuperState : IState
                 // 忽略按键 
                 break;
             case 3:
+                EquipWeapon.Instance.StartAttackInterval();
                 // 进行转向
                 controller.CheckFaceDirection();
                 controller.RescueReInput();
@@ -93,7 +94,7 @@ public class IPlayerAttackSuperState : IState
                 // 进行冲刺
                 if (controller.CheckRush()) return;
                 // 进行切换角色
-                if (controller.CheckGuitarAttck()) return;
+                if (controller.CheckXvAttck()) return;
                 if (controller.CheckAltChar()) return;
                 if (controller.CheckAltCharAttack()) return;
                 // 武器
@@ -120,10 +121,10 @@ public class IPlayerAttackSuperState : IState
 
 
 
-public class IPlayerAltCharSuperState : IState
+public class PlayerAltCharSuperState : IState
 {
     PlayerController controller;
-    public IPlayerAltCharSuperState(PlayerController controller)
+    public PlayerAltCharSuperState(PlayerController controller)
     {
         this.controller = controller;
     }
@@ -188,7 +189,7 @@ public class IPlayerAltCharSuperState : IState
                 // 进行切换角色
                 if (controller.CheckAltChar()) return;
                 // 武器
-                if (controller.CheckGuitarAttck()) return;
+                if (controller.CheckXvAttck()) return;
                 if (controller.CheckExecuteEnemy()) return;
                 if (controller.CheckAttackNormal()) return;
                 if (controller.CheckAttackUp()) return;

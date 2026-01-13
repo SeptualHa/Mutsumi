@@ -1,0 +1,122 @@
+[
+  {
+    "Id": 20011,
+    "WeaponId": 2001,
+    "Level": 1,
+    "Damage": 12
+  },
+  {
+    "Id": 20012,
+    "WeaponId": 2001,
+    "Level": 2,
+    "Damage": 21
+  },
+  {
+    "Id": 20013,
+    "WeaponId": 2001,
+    "Level": 3,
+    "Damage": 35
+  },
+  {
+    "Id": 20014,
+    "WeaponId": 2001,
+    "Level": 4,
+    "Damage": 47
+  },
+  {
+    "Id": 20015,
+    "WeaponId": 2001,
+    "Level": 5,
+    "Damage": 60
+  },
+  {
+    "Id": 20021,
+    "WeaponId": 2002,
+    "Level": 1,
+    "Damage": 7
+  },
+  {
+    "Id": 20022,
+    "WeaponId": 2002,
+    "Level": 2,
+    "Damage": 10
+  },
+  {
+    "Id": 20023,
+    "WeaponId": 2002,
+    "Level": 3,
+    "Damage": 18
+  },
+  {
+    "Id": 20024,
+    "WeaponId": 2002,
+    "Level": 4,
+    "Damage": 27
+  },
+  {
+    "Id": 20025,
+    "WeaponId": 2002,
+    "Level": 5,
+    "Damage": 35
+  },
+  {
+    "Id": 20031,
+    "WeaponId": 2001,
+    "Level": 1,
+    "Damage": 12
+  },
+  {
+    "Id": 20032,
+    "WeaponId": 2001,
+    "Level": 2,
+    "Damage": 21
+  },
+  {
+    "Id": 20033,
+    "WeaponId": 2001,
+    "Level": 3,
+    "Damage": 35
+  },
+  {
+    "Id": 20034,
+    "WeaponId": 2001,
+    "Level": 4,
+    "Damage": 47
+  },
+  {
+    "Id": 20035,
+    "WeaponId": 2001,
+    "Level": 5,
+    "Damage": 60
+  },
+  {
+    "Id": 20041,
+    "WeaponId": 2002,
+    "Level": 1,
+    "Damage": 7
+  },
+  {
+    "Id": 20042,
+    "WeaponId": 2002,
+    "Level": 2,
+    "Damage": 10
+  },
+  {
+    "Id": 20043,
+    "WeaponId": 2002,
+    "Level": 3,
+    "Damage": 18
+  },
+  {
+    "Id": 20044,
+    "WeaponId": 2002,
+    "Level": 4,
+    "Damage": 27
+  },
+  {
+    "Id": 20045,
+    "WeaponId": 2002,
+    "Level": 5,
+    "Damage": 35
+  }
+]

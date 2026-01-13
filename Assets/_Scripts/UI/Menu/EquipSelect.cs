@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -74,7 +72,7 @@ public class EquipSelect : MonoBehaviour, IPointerClickHandler
         }
 
         //Debug.Log(TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
-        img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
+        img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.tables.TbItem.Get(playerItem.Id).Image);
         txt_count.text = playerItem.Count.ToString();
         img_item.gameObject.SetActive(true);
         img_mask.gameObject.SetActive(false);
@@ -117,7 +115,7 @@ public class EquipSelect : MonoBehaviour, IPointerClickHandler
             return;
         }
 
-        string name = TableManager.Instance.ItemTable.GetData(playerItem.Id).Name;
+        string name = TableManager.tables.TbItem.Get(playerItem.Id).Name;
         if (txt_magic == null) Debug.Log("txt_magic == null");
         txt_magic.text = name.Length > 13 ? name.Substring(0, 12) + "..." : name;
         img_bg.color = playerItem.Id % 1000 <= 900 ? color1 : color2;
@@ -139,7 +137,10 @@ public class EquipSelect : MonoBehaviour, IPointerClickHandler
     {
         if (!isOn) return;
         PnlEquip.Instance.UpdateRight(playerItem);
-        EquipBag.Instance.playerItem = playerItem;
+        PnlEquip.Instance.equipBag.playerItem = playerItem;
+        //Debug.LogWarning("OnSelected");
+        //Debug.LogWarning("playerItem = " + playerItem.Id);
+        //Debug.LogWarning("EquipBag.Instance.playerItem = " + PnlEquip.Instance.equipBag.name);
 
 
         /* y < -899.9719 £¬ÉèÖÃ scrl */
@@ -161,7 +162,8 @@ public class EquipSelect : MonoBehaviour, IPointerClickHandler
         if (downTime < 0.4f)
         {
             Debug.Log("EquipSelect > OnDoubleClick");
-            EquipBag.Instance.OnSubmit();
+            //EquipBag.Instance.OnSubmit();
+            PnlEquip.Instance.equipBag.OnSubmit();
             downTime = 999;
         }
         else downTime = 0;

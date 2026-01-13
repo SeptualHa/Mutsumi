@@ -1,0 +1,116 @@
+[
+  {
+    "Id": 1,
+    "Title": "装备",
+    "Image": "equip",
+    "Brief": "按下I或双击Tab打开。\\n现在可以进行【装备】了。"
+  },
+  {
+    "Id": 2,
+    "Title": "魔法",
+    "Image": "magic",
+    "Brief": "可以使用【魔法】了。\\n进行装备后，将魔法的话语说出口吧。"
+  },
+  {
+    "Id": 3,
+    "Title": "MORTIS",
+    "Image": "mortis",
+    "Brief": "按下V切换【角色】。"
+  },
+  {
+    "Id": 11001,
+    "Title": "心爱的吉他",
+    "Image": "guitar",
+    "Brief": "长按X+数字弹琴。\\n拿回了心爱的吉他。"
+  },
+  {
+    "Id": 11002,
+    "Title": "月光剑",
+    "Image": "sword",
+    "Brief": "Mortis状态下按 B 切换武器\\n获得了月光剑。"
+  },
+  {
+    "Id": 11003,
+    "Title": "生命果",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11004,
+    "Title": "月之泪",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11005,
+    "Title": "日志本",
+    "Image": "diary",
+    "Brief": "按下I或双击Tab打开。\\n除了日志，还可以看到其他有用的信息。"
+  },
+  {
+    "Id": 11006,
+    "Title": "园艺浇水壶",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11007,
+    "Title": "魔法语录",
+    "Image": "magic",
+    "Brief": "装备后按下 WASD 使用魔法。\\n可以为话语赋予魔法。"
+  },
+  {
+    "Id": 11008,
+    "Title": "便携光源",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11009,
+    "Title": "纯净灵魂",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11010,
+    "Title": "双生灵魂",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11011,
+    "Title": "黑暗灵魂",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11012,
+    "Title": "重生灵魂",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11041,
+    "Title": "下砸",
+    "Image": "quake",
+    "Brief": "在空中按下 ↓+X\\n可以砸开脆弱的地面"
+  },
+  {
+    "Id": 11042,
+    "Title": "射击",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11043,
+    "Title": "吉他特殊",
+    "Image": "",
+    "Brief": ""
+  },
+  {
+    "Id": 11044,
+    "Title": "月光",
+    "Image": "",
+    "Brief": ""
+  }
+]

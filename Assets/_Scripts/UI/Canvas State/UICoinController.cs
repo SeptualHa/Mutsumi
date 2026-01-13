@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -24,7 +23,7 @@ public class UICoinController : MonoBehaviour
 
     public void InitiateCoin(string count)
     {
-        img_coin.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.Instance.ItemTable.GetData(10001).Image);
+        img_coin.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.tables.TbItem.Get(10001).Image);
         txt_count.text = count;
     }
 

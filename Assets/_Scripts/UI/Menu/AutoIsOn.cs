@@ -8,7 +8,7 @@ public class AutoIsOn : MonoBehaviour,ISelectHandler
 {
     public  void OnSelect(BaseEventData eventData)
     {
-        Debug.Log($"{gameObject.name} : AutoIsOn > OnSelect()");
+        //Debug.Log($"{gameObject.name} : AutoIsOn > OnSelect()");
         GetComponent<Toggle>().isOn = true;
     }
 }

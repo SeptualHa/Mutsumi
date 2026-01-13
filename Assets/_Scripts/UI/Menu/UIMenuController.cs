@@ -18,27 +18,33 @@ public class UIMenuController : MonoBehaviour
     {
         InitiateToggleOn();
         gameObject.SetActive(false);
+        currentToggleIndex = 0;
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
     public int testTglIndex;
-    public int currentToggleIndex {
-        get
-        {
-            testTglIndex = PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
-            return PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
-        }
-        set
-        {
-            testTglIndex = PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
-            PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex = value;
-            SaveData();
-        }
-    }
+    public int currentToggleIndex;
+    /*{
+           get
+           {
+               testTglIndex = PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
+               return PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
+           }
+           set
+           {
+               testTglIndex = PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex;
+               PlayerDataManager.Instance.ActivePlayerData.CurrentMenuToggleIndex = value;
+               SaveData();
+           }
+       }*/
     public List<Toggle> toggles = new List<Toggle>();
+
+    [Header("屏蔽部分UI")]
+    public GameObject EquipToggle;
+    public GameObject[] MagicUi;
 
 
     private void OnEnable()
@@ -53,6 +59,10 @@ public class UIMenuController : MonoBehaviour
 
         /* 输入事件*/
         AddInputEvents();
+
+        /* 检查屏蔽部分UI */
+        CheckShowEquip();
+        CheckShowMagic();
     }
 
     private void OnDisable()
@@ -98,11 +108,41 @@ public class UIMenuController : MonoBehaviour
     }
     void LastToggle(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        SwitchToggleOn(currentToggleIndex == 0 ? toggles.Count - 1 : currentToggleIndex - 1);
+        int cur = currentToggleIndex;
+        DoLastToggle();
+
+        void DoLastToggle()
+        {
+            int target = cur == 0 ? toggles.Count - 1 : cur - 1;
+            if (toggles[target].gameObject.activeInHierarchy)
+            {
+                SwitchToggleOn(target);
+            }
+            else
+            {
+                cur = target;
+                DoLastToggle();
+            }
+        }
     }
     void NextToggle(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        SwitchToggleOn(currentToggleIndex == toggles.Count - 1 ? 0 : currentToggleIndex + 1);
+        int cur = currentToggleIndex;
+        DoNextToggle();
+
+        void DoNextToggle()
+        {
+            int target = cur == toggles.Count - 1 ? 0 : cur + 1;
+            if (toggles[target].gameObject.activeInHierarchy)
+            {
+                SwitchToggleOn(target);
+            }
+            else
+            {
+                cur = target;
+                DoNextToggle();
+            }
+        }
     }
     void UICancel(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
@@ -154,4 +194,20 @@ public class UIMenuController : MonoBehaviour
             }
         }
     }
+
+
+    void CheckShowEquip()
+    {
+        EquipToggle.SetActive(PlayerDataManager.Instance.ActivePlayerData.UnlockEquip);
+    }
+
+    void CheckShowMagic()
+    {
+        bool show = PlayerDataManager.Instance.ActivePlayerData.UnlockMagic;
+        foreach(var obj in MagicUi)
+        {
+            obj.SetActive(show);
+        }
+    }
+
 }

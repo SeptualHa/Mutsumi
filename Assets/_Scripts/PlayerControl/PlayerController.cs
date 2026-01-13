@@ -1,10 +1,7 @@
+using BehaviorDesigner.Runtime.Tasks.Unity.UnityRigidbody;
 using System.Collections;
 using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-using UnityEditor.Timeline.Actions;
 using UnityEngine;
-using UnityEngine.InputSystem.XR;
-using UnityEngine.Windows;
 
 public class PlayerController : MonoBehaviour
 {
@@ -29,8 +26,8 @@ public class PlayerController : MonoBehaviour
 
         #region 初始化状态列表
         playerSuperStates.Add(e_PlayerSuperStateType.Default, new PlayerDefaultSuperState(this));
-        playerSuperStates.Add(e_PlayerSuperStateType.Attack, new IPlayerAttackSuperState(this));
-        playerSuperStates.Add(e_PlayerSuperStateType.AltChar, new IPlayerAltCharSuperState(this));
+        playerSuperStates.Add(e_PlayerSuperStateType.Attack, new PlayerAttackSuperState(this));
+        playerSuperStates.Add(e_PlayerSuperStateType.AltChar, new PlayerAltCharSuperState(this));
 
         playerStates.Add(e_PlayerStateType.Default, new PlayerDefaultState(this));
         playerStates.Add(e_PlayerStateType.Ground, new PlayerGroundState(this));
@@ -49,11 +46,12 @@ public class PlayerController : MonoBehaviour
         playerStates.Add(e_PlayerStateType.AttackRelease, new PlayerAttackState(this));
         playerStates.Add(e_PlayerStateType.AttackSpecial, new PlayerAttackSpecialState(this));
         playerStates.Add(e_PlayerStateType.Execute, new PlayerExecuteState(this));
-        playerStates.Add(e_PlayerStateType.AltChar, new IPlayerAltCharState(this));
-        playerStates.Add(e_PlayerStateType.AltCharAttack, new IPlayerAltCharAttackState(this));
-        playerStates.Add(e_PlayerStateType.GuitarAttck, new IPlayerGuitarAttackState(this));
+        playerStates.Add(e_PlayerStateType.AltChar, new PlayerAltCharState(this));
+        playerStates.Add(e_PlayerStateType.AltCharAttack, new PlayerAltCharAttackState(this));
+        playerStates.Add(e_PlayerStateType.XvAttack, new XvAttackState(this));
+        playerStates.Add(e_PlayerStateType.Dead, new PlayerDeadState(this));
+        playerStates.Add(e_PlayerStateType.WakeUp, new PlayerWakeUpState(this));
         #endregion
-
 
     }
     void InitiateData()
@@ -61,7 +59,7 @@ public class PlayerController : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -116,25 +114,21 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public bool IsMortis
-    {
-        get
-        {
-            return PlayerDataManager.Instance.ActivePlayerData.IsMortis;
-        }
-        set
-        {
-            PlayerDataManager.Instance.ActivePlayerData.IsMortis = value;
-            SaveData();
-        }
-    }
+    public bool IsMortis;
+    public bool IsDying;
 
-    public bool IsDying; // 强制mts
     public bool IsCounter; // 反击状态，暂时不做
 
 
     [Header("角色参数")]
     [SerializeField] MtmParameter parameter;
+    public float XvModifier
+    {
+        get
+        {
+            return parameter.xvModifier;
+        }
+    }
     public float ExecuteModifier_1
     {
         get
@@ -191,6 +185,7 @@ public class PlayerController : MonoBehaviour
     private bool canJumpAir = true;
     private bool canRush = true; // 是否可以再次使用：滞空只能用1次，除非再次接触地面等
     private bool cdRushOver = true; // 是否可以再次使用：cd是否结束
+    private bool cdAltOver = true; // 是否可以再次使用：cd是否结束
     private Vector2 rushDirection;
 
     private float moveSpeed
@@ -227,7 +222,7 @@ public class PlayerController : MonoBehaviour
     private float coyoteTime = 0.2f;
 
     private float cdRush;
-    private float _cdRush = 0.3f;
+    private float cdAlt;
     // private float rushDuration;
     // [SerializeField] private float _rushDuration = 0.2f; /* 删掉，以动画时间为标准 */
 
@@ -240,7 +235,7 @@ public class PlayerController : MonoBehaviour
     private float coef_floatShift = 0.1f;
     private float fallToFloat = -2f;
 
-    private float moveToLadderSpeed = 5f; // 也用于滑索
+    [SerializeField] private float moveToLadderSpeed = 4f; // 也用于滑索、其他互动
     [SerializeField] private float leaveLadderSpeed = 550f;
     private float leaveZiplineForce = 550f; /* 暂时未实现 */
 
@@ -295,6 +290,7 @@ public class PlayerController : MonoBehaviour
     List<ExecuteArea> executeAreas = new List<ExecuteArea>();  // 可处决列表
     [SerializeField] private ExecuteArea currentExecuteArea = null;  // 当前将要处决
 
+    private Transform originParent;
 
     #region 动画事件
     void RaiseInteractAnimationEvent()
@@ -307,12 +303,20 @@ public class PlayerController : MonoBehaviour
     private void Start()
     {
         CheckAnimator();
+
+        originParent = transform.parent;
     }
 
     private void OnEnable()
     {
         CheckFaceDirection();
         InitiateState();
+
+        physicsCheck.OnNewElevator.AddListener(SetPlayerTransformParent);
+    }
+    private void OnDisable()
+    {
+        physicsCheck.OnNewElevator.RemoveListener(SetPlayerTransformParent);
     }
 
     private void Update()
@@ -325,7 +329,22 @@ public class PlayerController : MonoBehaviour
         if (inSuperState) playerSuperStates[currentSuperState].OnFixedUpdate();
         playerStates[currentState].OnFixedUpdate();
 
-        CheckCanNotMoveTime();
+        CheckCallMenu();
+
+        /* 死亡  */
+        if (!currentState.Equals(e_PlayerStateType.Dead))
+        {
+            CheckDead();
+
+            CheckCanNotMoveTime();
+
+            if (!currentState.Equals(e_PlayerStateType.AltChar) && !currentState.Equals(e_PlayerStateType.AltCharAttack))
+            {
+                CheckAltCD();
+            }
+        }
+
+        //Debug.LogWarning($"current state = {currentState}, playerPos.y = {transform.position.y}, IsOnGround = {physicsCheck.IsOnGround}");
     }
 
     void InitiateState()
@@ -387,6 +406,13 @@ public class PlayerController : MonoBehaviour
         reInputs |= 0b01000000;
         Debug.Log("reInput() get RushButtonDown");
     }
+    public void ReInputJump()
+    {
+        if (!InputController.Instance.JumpButtonDown) return;
+        InputController.Instance.JumpButtonDown = false;
+        reInputs |= 0b00100000;
+        Debug.Log("reInput() get JumpButtonDown");
+    }
     public void ReInputAttackNormal()
     {
         if (!InputController.Instance.AttackNormalButtonDown) return;
@@ -425,6 +451,7 @@ public class PlayerController : MonoBehaviour
 
         if ((reInputs & 0b10000000) > 0) InputController.Instance.AltCharButtonDown = true;
         else if ((reInputs & 0b01000000) > 0) InputController.Instance.RushButtonDown = true;
+        else if ((reInputs & 0b00100000) > 0) InputController.Instance.JumpButtonDown = true;
         else if ((reInputs & 0b00000100) > 0) InputController.Instance.AttackNormalButtonDown = true;
         else if ((reInputs & 0b00000010) > 0) InputController.Instance.AttackUpButtonDown = true;
         else if ((reInputs & 0b00000001) > 0) InputController.Instance.AttackDownButtonDown = true;
@@ -453,6 +480,29 @@ public class PlayerController : MonoBehaviour
             case 1:
             case -1: MoveNormal(air); break;
             default: break;
+        }
+    }
+
+    public void CheckLookVertical()
+    {
+        switch (InputController.Instance.LookVerticalValue)
+        {
+            case 1:
+                LookUp();
+                break;
+            case -1:
+                LookDown();
+                break;
+            default: break;
+        }
+
+        void LookUp()
+        {
+            CameraFollowController.Instance.LookVertical(parameter.lookVerticalDistance);
+        }
+        void LookDown()
+        {
+            CameraFollowController.Instance.LookVertical(-parameter.lookVerticalDistance);
         }
     }
 
@@ -534,7 +584,7 @@ public class PlayerController : MonoBehaviour
             /* 跳跃方式二：长按跳 */
             jumpNormalPress = true;
             jumpNormalForceDuration = 0;
-            coef_jumpNormalForceStrong = 1; 
+            coef_jumpNormalForceStrong = 1;
             playJumpAirAnimation = true;
             SetVelocityZero(false, true);
 
@@ -554,30 +604,42 @@ public class PlayerController : MonoBehaviour
     public bool CheckInteract()
     {
         if (inSuperState) return false;
-        if (!InputController.Instance.InteractButtonDown) return false; // 没有按键
+
+        if (!currentInteractable || !canInteract)
+        {
+            InputController.Instance.InteractButtonDown = false;
+            return false; // 没有互动物品，或者不可与物品互动
+        }
+
+        if (rb.velocity.y <= 0 && currentInteractable.PressCanInteract && InputController.Instance.InteractButtonPress)
+        { }
+        else if (!InputController.Instance.InteractButtonDown) return false; // 没有按键
         InputController.Instance.InteractButtonDown = false;
 
-        if (!currentInteractable) return false; // 没有互动物品
-        if (!canInteract) return false; // 不可与物品互动
-
+        e_PlayerStateType nextState = currentInteractable.NextState; // 防止屏蔽后查询不到
         currentInteractable.OnInteract.Invoke();
 
         /* 切换互动状态 */
-        if (currentInteractable.NextState == 0) return false;
-        SwitchState(currentInteractable.NextState);
+        if (nextState == 0) return false;
+        SwitchState(nextState);
         return true;
     }
-    public void ForcedInteract()
+    public void ForcedInteract(e_PlayerStateType state)
     {
         /* 强制进入互动 */
+        if (state == 0) return;
         SwitchSuperState(e_PlayerSuperStateType.Default);
-        SwitchState(e_PlayerStateType.Interact);
+        SwitchState(state);
     }
-    public void ForcedResetState()
+    public void ForcedResetStateFromInteract()
     {
-        /* 强制重置状态 */
-        SwitchSuperState(e_PlayerSuperStateType.Default);
-        SwitchState(e_PlayerStateType.Default);
+        /* 从交互重置状态 */
+        if (currentState.Equals(e_PlayerStateType.Interact))
+        {
+            Debug.LogWarning("ForcedResetStateFromInteract");
+            SwitchSuperState(e_PlayerSuperStateType.Default);
+            SwitchState(e_PlayerStateType.Default);
+        }
     }
 
     public void CheckSwitchInteract()
@@ -682,18 +744,38 @@ public class PlayerController : MonoBehaviour
         if (!InputController.Instance.AltCharButtonDown) return false;
         InputController.Instance.AltCharButtonDown = false;
 
+        if (!PlayerDataManager.Instance.ActivePlayerData.UnlockMts) return false;
+
+        // if (IsDying) return false;
+        if (!cdAltOver) return false;
+
+        ResetAltTimer();
+
+        SwitchSuperState(e_PlayerSuperStateType.Default);
+        SwitchState(e_PlayerStateType.AltChar);
+        return true;
+    }
+    /*public bool CheckAltCharAgain()
+    {
+        if (!InputController.Instance.AltCharButtonDown) return false;
+        //InputController.Instance.AltCharButtonDown = false;
+
+        if (!ParrySuccess) return false;
         // if (IsDying) return false;
 
+        SetParrySuccessFalse();
         SwitchState(e_PlayerStateType.AltChar);
         SwitchSuperState(e_PlayerSuperStateType.Default);
         return true;
-    }
-    public bool CheckGuitarAttck(bool playing = false)
+    }*/
+    public bool CheckXvAttck(bool playing = false)
     {
-        if (EquipWeapon.Instance.CheckGuitarAttack(playing))
+        if (!PlayerDataManager.Instance.ActivePlayerData.UnlockGuitar) return false;
+
+        if (EquipWeapon.Instance.CheckXvAttack(playing))
         {
             SwitchSuperState(e_PlayerSuperStateType.Default);
-            SwitchState(e_PlayerStateType.GuitarAttck);
+            SwitchState(e_PlayerStateType.XvAttack);
             return true;
         }
         return false;
@@ -703,11 +785,12 @@ public class PlayerController : MonoBehaviour
     {
         if (!canAltCharAttack) return;
 
+        /*
         if (!InputController.Instance.AltCharButtonPress)
         {
             canAltCharAttack = false;
             return;
-        }
+        }*/
 
         CustomTimer(ref altCharAttackTimeCounter, parameter.altCharAttackTime);
         if (altCharAttackTimeCounter >= parameter.altCharAttackTime)
@@ -717,27 +800,51 @@ public class PlayerController : MonoBehaviour
     }
     public bool CheckAltCharAttack()
     {
-        if (!canAltCharAttack) return false;
+        /* 暂时弃用 */
+        return false;
 
+        /*
+        if (!canAltCharAttack) return false;
+        
         if (!InputController.Instance.AttackNormalButtonDown) return false;
         InputController.Instance.AttackNormalButtonDown = false;
+
         canAltCharAttack = false;
+        ResetAltTimer();
 
         SwitchState(e_PlayerStateType.AltCharAttack);
         SwitchSuperState(e_PlayerSuperStateType.Default);
         return true;
+        */
     }
     public void ResetAltCharAttack()
     {
         altCharAttackTimeCounter = 0;
         canAltCharAttack = true;
-        ParrySuccess = false;
+        cdAltOver = true;
+        //SetParrySuccessFalse();
     }
 
     /* OnParry事件 */
     public void SetParrySuccessTrue()
     {
         ParrySuccess = true;
+    }
+    public void SetParrySuccessFalse()
+    {
+        ParrySuccess = false;
+    }
+
+    void CheckCallMenu()
+    {
+        if (!InputController.Instance.CallMenuButtonDown) return;
+        InputController.Instance.CallMenuButtonDown = false;
+
+        if (!PlayerDataManager.Instance.ActivePlayerData.UnlockMenu) return;
+
+        if (currentState.Equals(e_PlayerStateType.Interact) || currentState.Equals(e_PlayerStateType.Dead)) return;
+
+        UIMenuController.Instance.UIShow();
     }
 
     /* -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- */
@@ -780,6 +887,8 @@ public class PlayerController : MonoBehaviour
 
     public bool CheckPlayGuitar()
     {
+        if (!PlayerDataManager.Instance.ActivePlayerData.UnlockGuitar) return false;
+
         if (IsMortis) return false;
         if (physicsCheck.IsInWater || (!physicsCheck.IsOnGround && !isFloating)) return false;
         if (!InputController.Instance.GuitarButtonDown) return false;
@@ -919,9 +1028,14 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    public void CheckOpenMenu()
+    public int GetFaceDirection()
     {
-
+        return faceDirection;
+    }
+    public void SetFaceDirection(int direction)
+    {
+        if (direction == 0) return;
+        faceDirection = direction;
     }
 
     public void CheckFaceDirection(bool readInput = true, bool reverse = false)
@@ -936,7 +1050,8 @@ public class PlayerController : MonoBehaviour
 
         switch ((int)InputController.Instance.InputDirection.x)
         {
-            case 0: faceDirection = -(int)transform.localScale.x; break;
+            //case 0: faceDirection = -(int)transform.localScale.x; break;
+            case 0: transform.localScale = new Vector3(-faceDirection, 1, 1); ; break;
             case 1: faceDirection = reverseDirection; break;
             case -1: faceDirection = -reverseDirection; break;
             default: break;
@@ -1169,6 +1284,30 @@ public class PlayerController : MonoBehaviour
         CheckFaceDirection(false);
     }
 
+    public void FaceTo(Vector3 pos)
+    {
+        transform.localScale = new Vector3(pos.x > transform.position.x ? -1 : 1, 1, 1);
+        CheckFaceDirection(false);
+    }
+
+    public bool MoveTo(Vector3 pos, bool onlyX = true)
+    {
+        pos = onlyX ? new Vector3(pos.x, transform.position.y, 0) : pos;
+        transform.position = Vector2.MoveTowards(transform.position, pos, moveToLadderSpeed * Time.fixedDeltaTime);
+
+        /* 到达目标点 */
+        if (PlayerCloseTo(pos, 0.05f))
+        {
+            return true;
+        }
+        else return false;
+    }
+
+    public bool PlayerCloseTo(Vector3 pos, float distance)
+    {
+        return Vector2.Distance(transform.position, pos) < distance;
+    }
+
     public void MoveToLadder()
     {
         //transform.position = Vector3.Lerp(transform.position, ladderPos,  GetAnimationLength());
@@ -1264,7 +1403,7 @@ public class PlayerController : MonoBehaviour
     }
     public void CheckRushCD()  // rush cd 冷却
     {
-        CustomTimer(ref cdRush, _cdRush, ref cdRushOver);
+        CustomTimer(ref cdRush, parameter.rushInterval, ref cdRushOver);
     }
 
     public bool CheckRushOver()
@@ -1372,7 +1511,7 @@ public class PlayerController : MonoBehaviour
         {
             foreach (var platform in ignorePlatforms)
             {
-                Physics2D.IgnoreCollision(platform, col, false);
+                if (platform != null) Physics2D.IgnoreCollision(platform, col, false);
             }
             ignorePlatforms.Clear();
         }
@@ -1457,7 +1596,7 @@ public class PlayerController : MonoBehaviour
     public void SetCurrentInteracting(Interactable interactable)
     {
         CurrentInteracting = interactable;
-        Debug.Log(CurrentInteracting.name);
+        //Debug.Log(CurrentInteracting.name);
     }
 
     public void ResetCurrentInteracting()
@@ -1485,6 +1624,8 @@ public class PlayerController : MonoBehaviour
 
     public void SetGravity()
     {
+        if (attackGravity < 999) return;
+
         if (physicsCheck.IsOnSlope)
         {
             rb.gravityScale = 0;
@@ -1528,14 +1669,15 @@ public class PlayerController : MonoBehaviour
     }
     public void SetGravityAttack()
     {
-        if (attackGravity < 998f)
+        /*if (attackGravity < 998f)
         {
             rb.gravityScale = attackGravity;
             return;
-        }
+        }*/
 
         if (isFloating) return;
 
+        SetGravity();
         if (physicsCheck.IsOnSlope)
         {
             rb.gravityScale = 0;
@@ -1725,13 +1867,8 @@ public class PlayerController : MonoBehaviour
         /* 自动切换 mts */
         if (!IsMortis)
         {
-            AltChar();
+            AltChar(2);
         }
-
-        /* 播放特效 */
-
-        /* UI */
-
     }
     public void ExitDying()
     {
@@ -1741,19 +1878,46 @@ public class PlayerController : MonoBehaviour
         /* UI */
 
     }
-    public void SetCanNotMove(Vector2 force, float time = 0f)
+    void CheckDied()
+    {
+
+    }
+    public bool GetCanNotMove()
+    {
+        return canNotMove;
+    }
+    public void SetCanNotMove(Vector2 force, float gravity = 999, float time = 0f)
     {
         if (time == 0f) time = defaultCanNotMoveTime;
+
+        if (gravity != 999f) SetGravity(gravity);
+        else SetGravity();
+
         canNotMoveTimeCounter = time;
         canNotMove = true;
         SetVelocityZero();
+        force = faceDirection == -1 ? new Vector2(-force.x, force.y) : force;
         rb.AddForce(force);
     }
     void CheckCanNotMoveTime()
     {
         if (canNotMoveTimeCounter < 0) return;
         canNotMoveTimeCounter -= Time.fixedDeltaTime;
-        if (canNotMoveTimeCounter < 0) canNotMove = false;
+        if (canNotMoveTimeCounter < 0)
+        {
+            canNotMove = false;
+
+            if (PlayerLifeController.Instance.IsDead)
+            {
+                SetGravity(0);
+                SetVelocityZero();
+            }
+            else
+            {
+                SetGravity();
+                SetVelocityZero(true, false);
+            }
+        }
     }
 
 
@@ -1840,14 +2004,18 @@ public class PlayerController : MonoBehaviour
     {
         animator.Play(name);
     }
+    public void PlayChatAnimation(string name)
+    {
+        animator.Play("c_" + name);
+    }
 
-    void PlayIdleAnimation()
+    public void PlayIdleAnimation()
     {
         if (physicsCheck.IsInWater) animator.Play("swimIdle");
         else animator.Play("idle");
     }
 
-    void PlayMoveAnimation()
+    public void PlayMoveAnimation()
     {
         if (physicsCheck.IsInWater) animator.Play("swimMove");
         else animator.Play("move");
@@ -1931,12 +2099,21 @@ public class PlayerController : MonoBehaviour
     {
         animator.Play("collapsed");
     }
+    public void PlayDeadAnimation()
+    {
+        animator.Play("dead");
+    }
+    public void PlayWakeUpAnimation()
+    {
+        animator.Play("wake_up");
+    }
     public void PlayWallSlideAnimation()
     {
         animator.Play("wall");
     }
     public void EnableSpriteRenderer(bool enabled = true)
     {
+        //Debug.LogWarning($"EnableSpriteRenderer {enabled}");
         spriteRenderer.enabled = enabled;
     }
 
@@ -1973,10 +2150,12 @@ public class PlayerController : MonoBehaviour
 
     #endregion
 
-    public void AltChar()
+    public void AltChar(int type = 0)  // type: 0-自动, 1-mtm, 2-mts
     {
+        if (type == 0 && IsDying) return;
+
         Debug.Log("切换角色");
-        IsMortis = !IsMortis;
+        IsMortis = type == 0 ? !IsMortis : type == 1 ? false : true;
 
         /* 切换动画器 */
         CheckAnimator();
@@ -1984,7 +2163,24 @@ public class PlayerController : MonoBehaviour
         /* 切换武器 */
         EquipWeapon.Instance.SwitchWeaponByChar();
     }
+    public void SetAltInvulnerable()
+    {
+        SetInvulnerable(parameter.altInvulnerableTime);
+    }
+    public void SetParrySuccessInvulnerable()
+    {
+        SetInvulnerable(parameter.parrySuccessInvulnerableTime);
+    }
 
+    public void CheckAltCD()  // alt char cd 冷却
+    {
+        CustomTimer(ref cdAlt, parameter.altInterval, ref cdAltOver);
+    }
+    public void ResetAltTimer()
+    {
+        cdAlt = 0;
+        cdAltOver = false;
+    }
     public bool CheckHurtAll(bool canRecoil = true, bool canCollapse = true)
     {
         CheckHurt();
@@ -2007,7 +2203,7 @@ public class PlayerController : MonoBehaviour
         if (hurt.DoKnocked)
         {
             hurt.DoKnocked = false;
-            if (knocked || hurt.IsCollapsed || hurt.IsDefendCollapsed)
+            if (!PlayerLifeController.Instance.IsDead && (knocked || hurt.IsCollapsed || hurt.IsDefendCollapsed))
             {
                 SetVelocityZero();
                 rb.AddForce(hurt.GetKnockForce());
@@ -2031,9 +2227,13 @@ public class PlayerController : MonoBehaviour
         if (hurt.IsCollapsed)
         {
             hurt.IsCollapsed = false;
-            // 小崩
-            SwitchState(e_PlayerStateType.Collapsed);
-            return true;
+
+            if (!PlayerLifeController.Instance.IsDead)
+            {
+                SwitchSuperState(e_PlayerSuperStateType.Default);
+                SwitchState(e_PlayerStateType.Collapsed);
+                return true;
+            }
         }
         return false;
     }
@@ -2050,6 +2250,44 @@ public class PlayerController : MonoBehaviour
     {
         if (IsAnimationEnd())
         {
+            SwitchState(e_PlayerStateType.Default);
+            return true;
+        }
+        return false;
+    }
+    public bool CheckDead()
+    {
+        if (!PlayerLifeController.Instance.IsDead) return false;
+
+        hurt.IsCollapsed = false;
+        hurt.DoKnocked = false;
+        hurt.IsKnocked = false;
+        hurt.ResetKnockForce();
+
+        SwitchSuperState(e_PlayerSuperStateType.Default);
+        SwitchState(e_PlayerStateType.Dead);
+        return true;
+    }
+    public void CheckDeadVelocity()
+    {
+        if (!canNotMove && !hurt.IsKnocked)
+        {
+            SetVelocityZero(true);
+        }
+    }
+    public bool CheckDeadOver()
+    {
+        if (PlayerLifeController.Instance.IsDead) return false;
+
+        //SwitchSuperState(e_PlayerSuperStateType.Default);
+        SwitchState(e_PlayerStateType.WakeUp);
+        return true;
+    }
+    public bool CheckAnimationEndToDefault(string name)
+    {
+        if (IsAnimationEnd(name))
+        {
+            Debug.LogWarning("CheckAnimationEndToDefault");
             SwitchState(e_PlayerStateType.Default);
             return true;
         }
@@ -2086,10 +2324,38 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    public void SetPlayerTransformParent()
+    {
+        if (physicsCheck.CurrentElevator != null)
+        {
+            transform.parent = physicsCheck.CurrentElevator;
+        }
+        else
+        {
+            transform.parent = originParent;
+        }
+    }
+    public void ClearCurrentElevator()
+    {
+        physicsCheck.ClearCurrentElevator();
+    }
+
+    public void ResetOnRest()
+    {
+        /* 重置玩家状态 */
+        PlayerLifeController.Instance.ResetLifeState();
+        UIDustController.Instance.ResetDust();
+
+        EquipMagic.Instance.UpdateHasEnoughDust();
+        EquipWeapon.Instance.UpdateHasEnoughDust();
+    }
+
     public void Test()
     {
         Debug.Log("Test >>> Exit Float");
         SetFloatFalse();
         SwitchState(e_PlayerStateType.Default);
+
+        EquipWeapon.Instance.UpdateHasEnoughDust();
     }
 }

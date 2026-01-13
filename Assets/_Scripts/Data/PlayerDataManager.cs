@@ -7,8 +7,14 @@ using UnityEngine;
 [Serializable]
 public class PlayerDataInfo
 {
-    public List<string> fileNameList = new List<string>();
-    public List<bool> fileUsableList = new List<bool>();
+    public string[] fileNameList;
+    public bool[] fileUsableList;
+
+    public PlayerDataInfo()
+    {
+        fileNameList = new string[5];
+        fileUsableList = new bool[5];
+    }
 }
 
 
@@ -19,53 +25,23 @@ public class PlayerDataManager
     {
         get
         {
-            if(instance == null)
+            if (instance == null)
             {
                 instance = new PlayerDataManager();
                 instance.GetPlayerDataInfo();
-                instance.CreateNewPlayerData();
-                instance.SetActivePlayerData();
             }
             return instance;
         }
 
     }
-    /*private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-
-        GetPlayerDataInfo();
-        CreateNewPlayerData();
-        SetActivePlayerData();
-    }*/
 
     public PlayerDataInfo playerDataInfo;
     string infoPath;
 
+    private PlayerData[] playerDatas;
     public PlayerData ActivePlayerData;
     private string savePath;
 
-    /*
-    bool needSave;
-    float saveCoolTime = 1;
-    float coolRemaining;
-    
-    private void Update()
-    {
-        if (coolRemaining > 0)
-        {
-            coolRemaining -= Time.deltaTime;
-        }
-        else if (needSave)
-        {
-            needSave = false;
-            coolRemaining = saveCoolTime;
-            DoSave();
-        }
-    }*/
 
     #region PlayerDataInfo
 
@@ -94,25 +70,16 @@ public class PlayerDataManager
         SavePlayerDataInfo();
     }
 
-    void UpdatePlayerDataInfo(string name, bool usable)
+    void UpdatePlayerDataInfo(string name, bool usable, int index)
     {
-        playerDataInfo.fileNameList.Add(name);
-        playerDataInfo.fileUsableList.Add(usable);
-
-        SavePlayerDataInfo();
-    }
-
-    public void ChangePlayerDataInfo(int index, bool usable)
-    {
-        if (index > playerDataInfo.fileNameList.Count - 1)
-        {
-            return;
-        }
-
+        //playerDataInfo.fileNameList.Add(name);
+        //playerDataInfo.fileUsableList.Add(usable);
+        playerDataInfo.fileNameList[index] = name;
         playerDataInfo.fileUsableList[index] = usable;
 
         SavePlayerDataInfo();
     }
+
 
     void SavePlayerDataInfo()
     {
@@ -120,31 +87,6 @@ public class PlayerDataManager
         File.WriteAllText(infoPath, jsonData);
     }
 
-    public bool PlayerDataExist()
-    {
-        return playerDataInfo.fileNameList.Count > 0;
-    }
-
-    public int GetFileCount()
-    {
-        return playerDataInfo.fileNameList.Count;
-    }
-    public string GetFileName(int index)
-    {
-        if (index > playerDataInfo.fileNameList.Count - 1)
-        {
-            return string.Empty;
-        }
-        return playerDataInfo.fileNameList[index];
-    }
-    public bool GetFileUsable(int index)
-    {
-        if (index > playerDataInfo.fileUsableList.Count - 1)
-        {
-            return false;
-        }
-        return playerDataInfo.fileUsableList[index];
-    }
 
     public bool SameNamePlayerDataExist(string name)
     {
@@ -163,64 +105,142 @@ public class PlayerDataManager
 
     #region PlayerData
 
-    public void CreateNewPlayerData(string name = "default")
+
+    public void CreateNewPlayerData(string name, int index)
     {
         //nowIndex = playerDataInfo.fileNameList.Count;
-
+        /*
         if (SameNamePlayerDataExist(name))
         {
             return;
         }
+        */
 
-        UpdatePlayerDataInfo(name, true);
+        if (index >= 5)
+        {
+            Debug.LogWarning("超出存档数量限制");
+            return;
+        }
+
+        UpdatePlayerDataInfo(name, true, index);
 
         savePath = Path.Combine(Application.persistentDataPath, name + ".json");
         ActivePlayerData = new PlayerData(name);
 
-        //Debug.Log("NewPlayerData Create Completely.");
+        Debug.Log("创建新存档：" + name);
 
         Save();
     }
 
     public void Save()
     {
+        if (ActivePlayerData == null)
+        {
+            Debug.LogWarning("ActivePlayerData is null");
+            return;
+        }
         string jsonData = JsonUtility.ToJson(ActivePlayerData);
         File.WriteAllText(savePath, jsonData);
 
-        //Debug.Log("PlayerData Save Completely.");
+        Debug.Log(">>>>>> PlayerData Save Completely.");
     }
 
-    public bool SetActivePlayerData(string name = "default")
+    public bool SetActivePlayerData(int index)
     {
-        savePath = Path.Combine(Application.persistentDataPath, name + ".json");
-        if (File.Exists(savePath))
+        if (PlayerDataExist(index))
         {
-            string jsonData = File.ReadAllText(savePath);
-            ActivePlayerData = JsonUtility.FromJson<PlayerData>(jsonData);
+            string name = playerDataInfo.fileNameList[index];
+            savePath = Path.Combine(Application.persistentDataPath, name + ".json");
+            if (File.Exists(savePath))
+            {
+                string jsonData = File.ReadAllText(savePath);
+                ActivePlayerData = JsonUtility.FromJson<PlayerData>(jsonData);
 
-            //Debug.Log("PlayerData Load Completely.");
-            return true;
+                //Debug.Log("PlayerData Load Completely.");
+                return true;
+            }
+            else
+            {
+                Debug.LogError($"Error: PlayerData \"{name}\" does not exist.");
+                return false;
+            }
         }
-        else
-        {
-            Debug.LogError($"Error: PlayerData \"{name}\" does not exist.");
-            return false;
-        }
+        else return false;
     }
 
     #endregion
 
-    public void DeletePlayerData(string name)
+
+    public void ChangePlayerDataInfo(int index, bool usable)
     {
-        int index = playerDataInfo.fileNameList.IndexOf(name);
-        playerDataInfo.fileUsableList.RemoveAt(index);
-        playerDataInfo.fileNameList.RemoveAt(index);
+        if (!PlayerDataExist(index))
+        {
+            return;
+        }
+
+        playerDataInfo.fileUsableList[index] = usable;
+
         SavePlayerDataInfo();
+    }
+    public void DeletePlayerData(int index)
+    {
+        string name = playerDataInfo.fileNameList[index];
 
         string path = Path.Combine(Application.persistentDataPath, name + ".json");
         if (File.Exists(path))
         {
             File.Delete(path);
+            Debug.LogWarning("删除存档" + (index + 1));
         }
+        else
+        {
+            Debug.LogWarning("无法删除存档" + (index + 1) + "，因为存档不存在");
+        }
+
+        playerDataInfo.fileNameList[index] = "";
+        playerDataInfo.fileUsableList[index] = false;
+        SavePlayerDataInfo();
+
     }
+
+
+
+    public bool PlayerDataExist(int index)
+    {
+        return playerDataInfo.fileNameList[index] != null && playerDataInfo.fileNameList[index] != "";
+    }
+
+    public bool GetDataUsable(int index)
+    {
+        if (!PlayerDataExist(index))
+        {
+            return false;
+        }
+        return playerDataInfo.fileUsableList[index];
+    }
+
+
+    public PlayerData GetPlayerDatas(int index)
+    {
+        PlayerData playerData;
+        string name;
+
+        name = playerDataInfo.fileNameList[index];
+        savePath = Path.Combine(Application.persistentDataPath, name + ".json");
+        if (File.Exists(savePath))
+        {
+            string jsonData = File.ReadAllText(savePath);
+            playerData = JsonUtility.FromJson<PlayerData>(jsonData);
+
+        }
+        else
+        {
+            Debug.LogWarning($"Error: PlayerData at {index} does not exist.");
+            playerData = null;
+        }
+
+        return playerData;
+
+    }
+
 }

@@ -7,6 +7,11 @@ TagManager:
   - Water
   - FxTemporaire
   - CameraBorder
+  - CompanionHit
+  - Quake
+  - Strike
+  - NoShake
+  - Elevator
   layers:
   - Default
   - TransparentFX

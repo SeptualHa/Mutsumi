@@ -19,7 +19,7 @@ public class PickUp : Interactable
     void GetItem()
     {
         // 判定获得道具
-        Debug.Log(">>> Get Item : " + TableManager.Instance.ItemTable.GetData(itemId).Name + " * " + itemCount);
+        Debug.Log(">>> Get Item : " + TableManager.tables.TbItem.Get(itemId).Name + " * " + itemCount);
         BagManager.Instance.UpdatePlayerItems(itemId, itemCount, 1);
         /* …… */
 

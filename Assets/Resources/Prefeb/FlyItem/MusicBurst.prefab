@@ -4884,7 +4884,7 @@ GameObject:
   - component: {fileID: 2523698061043857426}
   m_Layer: 14
   m_Name: MusicBurst
-  m_TagString: Untagged
+  m_TagString: CompanionHit
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4960,6 +4960,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   getDustOnHit: 0.1
+  timeScaleDuration: 0.1
 --- !u!114 &2523698061043857426
 MonoBehaviour:
   m_ObjectHideFlags: 0

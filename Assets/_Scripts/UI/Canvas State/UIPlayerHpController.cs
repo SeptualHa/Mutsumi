@@ -5,6 +5,9 @@ using UnityEngine;
 public class UIPlayerHpController : UIStateBarController
 {
     public static UIPlayerHpController Instance;
+
+    public ShowCanvasGroup showCanvasGroup;
+
     protected override void Awake()
     {
         if (Instance == null)
@@ -15,6 +18,11 @@ public class UIPlayerHpController : UIStateBarController
         base.Awake();
     }
 
+    private void OnEnable()
+    {
+        CheckShowUI();
+    }
+
     /* 初始化显示长度、bar进度 */
     public override void InitiateBar(float currentReal, float currentFloat, float maxValue)
     {
@@ -22,5 +30,27 @@ public class UIPlayerHpController : UIStateBarController
         FrameRect.sizeDelta = new Vector2(width, FrameRect.rect.height);
         RealFill.fillAmount = currentReal / maxValue;
         FloatFill.fillAmount = currentFloat / maxValue;
+        RealMask.SetActive(currentFloat > 0);
+    }
+
+
+    public void CheckShowUI()
+    {
+        if (PlayerDataManager.Instance.ActivePlayerData.UnlockMts)
+        {
+            ShowUI();
+        }
+        else
+        {
+            HideUI();
+        }
+    }
+    void ShowUI()
+    {
+        showCanvasGroup.Show();
+    }
+    void HideUI()
+    {
+        showCanvasGroup.Hide();
     }
 }

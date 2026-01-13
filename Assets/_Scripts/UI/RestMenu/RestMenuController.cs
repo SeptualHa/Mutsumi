@@ -37,7 +37,7 @@ public class RestMenuController : MonoBehaviour
 
     private void OnDisable()
     {
-        SetTimeScale(1f);
+        //SetTimeScale(1f);
 
         if (!InputController.Instance) return;
 
@@ -109,16 +109,18 @@ public class RestMenuController : MonoBehaviour
     public void Rest()
     {
         Debug.Log("RestMenuController > Rest()");
-        /* 重置玩家状态 */
-        PlayerLifeController.Instance.ResetLifeState();
-        UIDustController.Instance.ResetDust();
 
-        /* 重置敌人状态 */
+        /* 重置玩家状态 */
+        PlayerController.Instance.ResetOnRest();
+
+        /* 手动重置敌人状态 */
+        //
 
         /* 设置玩家最近休息点 */
+        GameManager.Instance.SaveRestPoint(PlayerController.Instance.transform.position);
 
         /* 存储数据 */
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData(true);
     }
     public void OpenTeleportPanel()
     {

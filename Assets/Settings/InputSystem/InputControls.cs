@@ -377,6 +377,24 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""LookUp"",
+                    ""type"": ""Button"",
+                    ""id"": ""6fbe51d7-3389-429e-9ec1-ccf77be52e46"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Hold"",
+                    ""initialStateCheck"": true
+                },
+                {
+                    ""name"": ""LookDown"",
+                    ""type"": ""Button"",
+                    ""id"": ""fd3fd733-d7ca-41ca-9c22-c9e4eef7230d"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": ""Hold"",
+                    ""initialStateCheck"": true
                 }
             ],
             ""bindings"": [
@@ -615,6 +633,28 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""name"": """",
                     ""id"": ""44eb854b-9fde-4eda-9f90-b2e3f247caff"",
                     ""path"": ""<Gamepad>/rightTrigger"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""edf82d04-c8f1-4c3a-b238-ad49625c1228"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Interact"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""74b62d09-e2a2-4917-9ecf-1d9b34c3debc"",
+                    ""path"": ""<Keyboard>/downArrow"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1009,8 +1049,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""3905c6e6-20ac-47d2-9362-30e0f6f5e21a"",
-                    ""path"": ""<Keyboard>/escape"",
+                    ""id"": ""dd4c8a07-847e-4d2d-8b85-f52cf1fffe41"",
+                    ""path"": ""<Keyboard>/i"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1147,6 +1187,28 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Guitar"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""f810add8-c9a1-4699-bae5-f749d7d1bb39"",
+                    ""path"": ""<Keyboard>/upArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LookUp"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""fe5f369d-33da-42d0-9bef-ea80373c7b91"",
+                    ""path"": ""<Keyboard>/downArrow"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""LookDown"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1286,6 +1348,15 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""name"": ""Last2"",
                     ""type"": ""Button"",
                     ""id"": ""cfb509b9-a854-4f1b-9b5e-e36671ebcad9"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Delete"",
+                    ""type"": ""Button"",
+                    ""id"": ""25ff1d91-c7d2-4363-a7f2-967b3c37b529"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -1526,6 +1597,17 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
+                    ""id"": ""87b3e7f0-1df1-4dff-baeb-13a7bb9e84fe"",
+                    ""path"": ""<Keyboard>/enter"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Submit"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
                     ""id"": ""77235d19-9400-4a3a-8acb-fff97bdc2762"",
                     ""path"": ""<Keyboard>/x"",
                     ""interactions"": """",
@@ -1680,8 +1762,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""13fc86a8-c519-4f9c-b33e-e31234415daa"",
-                    ""path"": ""<Keyboard>/escape"",
+                    ""id"": ""076db834-1732-4285-9750-e9f898326960"",
+                    ""path"": ""<Keyboard>/i"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
@@ -1754,6 +1836,17 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
                     ""action"": ""Last1"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""05c2c4d2-c6a6-46b0-a2f8-c506fa1623b0"",
+                    ""path"": ""<Keyboard>/d"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Delete"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -1801,6 +1894,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         m_CharControls_CallMenu = m_CharControls.FindAction("CallMenu", throwIfNotFound: true);
         m_CharControls_ShowFastMap = m_CharControls.FindAction("ShowFastMap", throwIfNotFound: true);
         m_CharControls_ExitFastMap = m_CharControls.FindAction("ExitFastMap", throwIfNotFound: true);
+        m_CharControls_LookUp = m_CharControls.FindAction("LookUp", throwIfNotFound: true);
+        m_CharControls_LookDown = m_CharControls.FindAction("LookDown", throwIfNotFound: true);
         // UIControls
         m_UIControls = asset.FindActionMap("UIControls", throwIfNotFound: true);
         m_UIControls_Navigate = m_UIControls.FindAction("Navigate", throwIfNotFound: true);
@@ -1818,6 +1913,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         m_UIControls_Last1 = m_UIControls.FindAction("Last1", throwIfNotFound: true);
         m_UIControls_Next2 = m_UIControls.FindAction("Next2", throwIfNotFound: true);
         m_UIControls_Last2 = m_UIControls.FindAction("Last2", throwIfNotFound: true);
+        m_UIControls_Delete = m_UIControls.FindAction("Delete", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -1918,6 +2014,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_CharControls_CallMenu;
     private readonly InputAction m_CharControls_ShowFastMap;
     private readonly InputAction m_CharControls_ExitFastMap;
+    private readonly InputAction m_CharControls_LookUp;
+    private readonly InputAction m_CharControls_LookDown;
     public struct CharControlsActions
     {
         private @InputControls m_Wrapper;
@@ -1961,6 +2059,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         public InputAction @CallMenu => m_Wrapper.m_CharControls_CallMenu;
         public InputAction @ShowFastMap => m_Wrapper.m_CharControls_ShowFastMap;
         public InputAction @ExitFastMap => m_Wrapper.m_CharControls_ExitFastMap;
+        public InputAction @LookUp => m_Wrapper.m_CharControls_LookUp;
+        public InputAction @LookDown => m_Wrapper.m_CharControls_LookDown;
         public InputActionMap Get() { return m_Wrapper.m_CharControls; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -2087,6 +2187,12 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @ExitFastMap.started += instance.OnExitFastMap;
             @ExitFastMap.performed += instance.OnExitFastMap;
             @ExitFastMap.canceled += instance.OnExitFastMap;
+            @LookUp.started += instance.OnLookUp;
+            @LookUp.performed += instance.OnLookUp;
+            @LookUp.canceled += instance.OnLookUp;
+            @LookDown.started += instance.OnLookDown;
+            @LookDown.performed += instance.OnLookDown;
+            @LookDown.canceled += instance.OnLookDown;
         }
 
         private void UnregisterCallbacks(ICharControlsActions instance)
@@ -2208,6 +2314,12 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @ExitFastMap.started -= instance.OnExitFastMap;
             @ExitFastMap.performed -= instance.OnExitFastMap;
             @ExitFastMap.canceled -= instance.OnExitFastMap;
+            @LookUp.started -= instance.OnLookUp;
+            @LookUp.performed -= instance.OnLookUp;
+            @LookUp.canceled -= instance.OnLookUp;
+            @LookDown.started -= instance.OnLookDown;
+            @LookDown.performed -= instance.OnLookDown;
+            @LookDown.canceled -= instance.OnLookDown;
         }
 
         public void RemoveCallbacks(ICharControlsActions instance)
@@ -2244,6 +2356,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
     private readonly InputAction m_UIControls_Last1;
     private readonly InputAction m_UIControls_Next2;
     private readonly InputAction m_UIControls_Last2;
+    private readonly InputAction m_UIControls_Delete;
     public struct UIControlsActions
     {
         private @InputControls m_Wrapper;
@@ -2263,6 +2376,7 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         public InputAction @Last1 => m_Wrapper.m_UIControls_Last1;
         public InputAction @Next2 => m_Wrapper.m_UIControls_Next2;
         public InputAction @Last2 => m_Wrapper.m_UIControls_Last2;
+        public InputAction @Delete => m_Wrapper.m_UIControls_Delete;
         public InputActionMap Get() { return m_Wrapper.m_UIControls; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -2317,6 +2431,9 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Last2.started += instance.OnLast2;
             @Last2.performed += instance.OnLast2;
             @Last2.canceled += instance.OnLast2;
+            @Delete.started += instance.OnDelete;
+            @Delete.performed += instance.OnDelete;
+            @Delete.canceled += instance.OnDelete;
         }
 
         private void UnregisterCallbacks(IUIControlsActions instance)
@@ -2366,6 +2483,9 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
             @Last2.started -= instance.OnLast2;
             @Last2.performed -= instance.OnLast2;
             @Last2.canceled -= instance.OnLast2;
+            @Delete.started -= instance.OnDelete;
+            @Delete.performed -= instance.OnDelete;
+            @Delete.canceled -= instance.OnDelete;
         }
 
         public void RemoveCallbacks(IUIControlsActions instance)
@@ -2424,6 +2544,8 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         void OnCallMenu(InputAction.CallbackContext context);
         void OnShowFastMap(InputAction.CallbackContext context);
         void OnExitFastMap(InputAction.CallbackContext context);
+        void OnLookUp(InputAction.CallbackContext context);
+        void OnLookDown(InputAction.CallbackContext context);
     }
     public interface IUIControlsActions
     {
@@ -2442,5 +2564,6 @@ public partial class @InputControls: IInputActionCollection2, IDisposable
         void OnLast1(InputAction.CallbackContext context);
         void OnNext2(InputAction.CallbackContext context);
         void OnLast2(InputAction.CallbackContext context);
+        void OnDelete(InputAction.CallbackContext context);
     }
 }

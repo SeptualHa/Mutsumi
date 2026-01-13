@@ -1,10 +1,7 @@
-using GDT;
-using System;
+
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class UIMagicDialogController : MonoBehaviour
 {
@@ -27,7 +24,7 @@ public class UIMagicDialogController : MonoBehaviour
     }
 
     [SerializeField] bool isUsingMagic;
-    DRItem curDRItem;
+    cfg.mtm.Item curMtmItem;
     [SerializeField] float showInterval;
     WaitForSeconds waitForSeconds;
     [SerializeField] int showIndex;
@@ -38,7 +35,7 @@ public class UIMagicDialogController : MonoBehaviour
     //public Image img_panel, img_arrow;
     //public Color color1, color2;
 
-    public bool TryUseMagic(DRItem dRItem)
+    public bool TryUseMagic(cfg.mtm.Item mtmItem)
     {
         if (isUsingMagic)
         {
@@ -46,22 +43,22 @@ public class UIMagicDialogController : MonoBehaviour
             return false;
         }
 
-        curDRItem = dRItem;
+        curMtmItem = mtmItem;
         isUsingMagic = true;
         Chant();
 
         /* test > 消耗 */
-        if (dRItem.UseCost[0] == 999)
+        if (mtmItem.UseCost[0] == 999)
         {
             /* 减少血量 */
             Debug.Log("UIMagicDialogController > TryUseMagic() > 消耗生命值");
-            PlayerLifeController.Instance.UpdateAnyHpByCost(dRItem.UseCost[1] * -1);
+            PlayerLifeController.Instance.UpdateAnyHpByCost(mtmItem.UseCost[1] * -1);
         }
         else
         {
             /* 减少Dust */
             Debug.Log("UIMagicDialogController > TryUseMagic() > 消耗 Dust");
-            UIDustController.Instance.UpdateDust(dRItem.UseCost[1] * -1);
+            UIDustController.Instance.UpdateDust(mtmItem.UseCost[1] * -1);
         }
 
         return true;
@@ -79,7 +76,7 @@ public class UIMagicDialogController : MonoBehaviour
 
     void Chant()
     {
-        Debug.Log(">>> TryUseMagic: " + curDRItem.Name);
+        Debug.Log(">>> TryUseMagic: " + curMtmItem.Name);
 
         WaitForSeconds waitForSeconds = new WaitForSeconds(showInterval); // delete
 
@@ -125,11 +122,11 @@ public class UIMagicDialogController : MonoBehaviour
 
     void SetFitterText()
     {
-        string str = curDRItem.MagicFitter.Replace("\\n", "\n").Replace("\\t", "\t").Replace("#", "");
+        string str = curMtmItem.MagicFitter.Replace("\\n", "\n").Replace("\\t", "\t").Replace("#", "");
         txt_fitter.text = str;
     }
     string GetShowText()
     {
-        return curDRItem.MagicShow.Replace("\\n", "\n").Replace("\\t", "\t");
+        return curMtmItem.MagicShow.Replace("\\n", "\n").Replace("\\t", "\t");
     }
 }

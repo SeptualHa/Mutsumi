@@ -1,7 +1,3 @@
-using GDT;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EquipCharm : MonoBehaviour
@@ -26,7 +22,7 @@ public class EquipCharm : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -48,17 +44,17 @@ public class EquipCharm : MonoBehaviour
 
     void ActivateCharmEffect(int id)
     {
-        DRItem dRItem = TableManager.Instance.ItemTable.GetData(id);
-        if (dRItem.Type != 3) return;
-        Debug.Log(">>> activate charm effect: " + dRItem.Name);
-        AnyEffect.Instance.anyEffects[EAnyEffect.ADD_BUFF].Invoke(dRItem.OnUseArg);
+        cfg.mtm.Item mtmItem = TableManager.tables.TbItem.Get(id);
+        if (mtmItem.Type != 3) return;
+        Debug.Log(">>> activate charm effect: " + mtmItem.Name);
+        AnyEffect.Instance.anyEffects[EAnyEffect.ADD_BUFF].Invoke(mtmItem.OnUseArg.ToArray());
     }
     void InactivateCharmEffect(int id)
     {
-        DRItem dRItem = TableManager.Instance.ItemTable.GetData(id);
-        if (dRItem.Type != 3) return;
-        Debug.Log(">>> activate charm effect: " + dRItem.Name);
-        AnyEffect.Instance.anyEffects[EAnyEffect.REMOVE_BUFF].Invoke(dRItem.OnUseArg);
+        cfg.mtm.Item mtmItem = TableManager.tables.TbItem.Get(id);
+        if (mtmItem.Type != 3) return;
+        Debug.Log(">>> activate charm effect: " + mtmItem.Name);
+        AnyEffect.Instance.anyEffects[EAnyEffect.REMOVE_BUFF].Invoke(mtmItem.OnUseArg.ToArray());
     }
 
 

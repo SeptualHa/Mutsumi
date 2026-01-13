@@ -15,8 +15,13 @@ public class TransitionPanel : MonoBehaviour
         {
             Instance = this;
         }
+        else
+        {
+            Destroy(transform.parent.gameObject);
+        }
 
         animator = GetComponent<Animator>();
+        animator.updateMode = AnimatorUpdateMode.UnscaledTime;
     }
     private void OnDestroy()
     {

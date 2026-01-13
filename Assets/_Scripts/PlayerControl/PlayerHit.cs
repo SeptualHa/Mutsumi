@@ -7,6 +7,8 @@ public class PlayerHit : Hit
 {
     [Header("ªÒ»°Dust")]
     [SerializeField] float getDustOnHit = 0.1f;
+    [Header("ø®»‚")]
+    [SerializeField] protected float timeScaleDuration = 0.1f;
 
     public PlayerHit()
     {
@@ -37,5 +39,10 @@ public class PlayerHit : Hit
         {
             UIDustController.Instance.UpdateDust(getDustOnHit);
         }
+    }
+
+    protected override void SetHitTimeScale()
+    {
+        GameManager.Instance.SetHitTimeScale(timeScaleDuration);
     }
 }

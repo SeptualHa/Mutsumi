@@ -1,0 +1,242 @@
+[
+  {
+    "Id": 990101,
+    "Type": 1,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 990102,
+    "Content": "^anim:0,sleep^^play_anime:Test^^wait:0.2^^anim:0,exitSleep^^wait:0.2^^open^刚才的是……"
+  },
+  {
+    "Id": 990102,
+    "Type": 1,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 990103,
+    "Content": "^close^^wait:0.2^^anim:0,exitRest^^wait:1^^anim:0,lookAround^^wait:0.2^^emote:0,question^^wait:0.2^^open^这里是……家里的地下室？"
+  },
+  {
+    "Id": 990103,
+    "Type": 1,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_1",
+    "NextIndex": 990104,
+    "Content": "^reset^可是吉他不见了。"
+  },
+  {
+    "Id": 990104,
+    "Type": 1,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 0,
+    "Content": "我得去找才行。"
+  },
+  {
+    "Id": 990201,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 990202,
+    "Content": "^open^这是……我的日志本。"
+  },
+  {
+    "Id": 990202,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 990203,
+    "Content": "^reset^……今天的安排是照顾温室里的黄瓜。\\n"
+  },
+  {
+    "Id": 990203,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_0",
+    "NextIndex": 0,
+    "Content": "找到吉他后就去温室吧。"
+  },
+  {
+    "Id": -101,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": ""
+  },
+  {
+    "Id": 10101,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10102,
+    "Content": "^anim:0,idle^^open^这些石头似乎散发着诡异的光……^wait:0.5^它们到底是从哪里来的？"
+  },
+  {
+    "Id": 10102,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10103,
+    "Content": "^close^^emote:1,question^^wait:0.5^^open^若叶小姐，^wait:0.5^你醒了吗。"
+  },
+  {
+    "Id": 10103,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_1",
+    "NextIndex": 10104,
+    "Content": "^reset^这些石头……"
+  },
+  {
+    "Id": 10104,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10105,
+    "Content": "^reset^嗯……^wait:0.5^今天一出门就看到这幅惨象，^wait:0.5^花园的入口完全被这些石头堵住了。^npc_chat:umiri,10201^"
+  },
+  {
+    "Id": 10105,
+    "Type": 0,
+    "TalkerName": "",
+    "TalkerImage": "",
+    "NextIndex": 0,
+    "Content": "^branch:none;10106;询问关于奇怪石头的事|none;101010;询问有没有看见自己的吉他|none;101013;询问如何前往温室^"
+  },
+  {
+    "Id": 10106,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_1",
+    "NextIndex": 10107,
+    "Content": "^reset^这些石头……？"
+  },
+  {
+    "Id": 10107,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10108,
+    "Content": "^reset^这些石头可能是从天上掉下来的。"
+  },
+  {
+    "Id": 10108,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10109,
+    "Content": "\\n也就是说——^wait:0.5^陨石^wait:0.5^……之类的？"
+  },
+  {
+    "Id": 10109,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": "^reset^抱歉，这只是我的胡乱推测。^wait:0.5^忘记吧。"
+  },
+  {
+    "Id": 101010,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_1",
+    "NextIndex": 101011,
+    "Content": "^reset^…………^wait:0.5^我的吉他，^wait:0.5^找不到了。"
+  },
+  {
+    "Id": 101011,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 101012,
+    "Content": "^reset^吉他？^wait:0.5^啊啊——^wait:0.5^我记得前段日子若叶小姐说吉他部件损坏了。"
+  },
+  {
+    "Id": 101012,
+    "Type": 0,
+    "TalkerName": "",
+    "TalkerImage": "",
+    "NextIndex": 0,
+    "Content": "应该是拿到乐器屋维修了吧。"
+  },
+  {
+    "Id": 101013,
+    "Type": 0,
+    "TalkerName": "睦",
+    "TalkerImage": "mtm_1",
+    "NextIndex": 101014,
+    "Content": "^reset^现在该怎么去温室？"
+  },
+  {
+    "Id": 101014,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 101015,
+    "Content": "^reset^花园这边被堵住了，看样子只能从后面绕过去。"
+  },
+  {
+    "Id": 101015,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": "^reset^从小镇东边的入口出发，在森林前走小路就能到温室了。"
+  },
+  {
+    "Id": 10201,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 10105,
+    "Content": "^anim:0,idle^^open^我正在观察这些石头。"
+  },
+  {
+    "Id": 10301,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": ""
+  },
+  {
+    "Id": 10401,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": ""
+  },
+  {
+    "Id": 10402,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": ""
+  },
+  {
+    "Id": 10403,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": ""
+  },
+  {
+    "Id": 10404,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": "^branch:none;10403;这些石头是什么？|has_item:12001,1;10404;送出黄瓜汁|none;10405;今天天气真好^"
+  },
+  {
+    "Id": 10405,
+    "Type": 0,
+    "TalkerName": "海铃",
+    "TalkerImage": "umr_0",
+    "NextIndex": 0,
+    "Content": "^anim:0,idle^^open^大家现在都一头雾水。^npc_chat:umiri,10301^^npc_state:umiri,1002^^get_item:12001,-1^"
+  }
+]

@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -56,7 +54,7 @@ public class BagSelect : MonoBehaviour, IPointerClickHandler
         }
 
         //Debug.Log(TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
-        img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
+        img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.tables.TbItem.Get(playerItem.Id).Image);
         txt_count.text = playerItem.Count.ToString();
         img_item.gameObject.SetActive(true);
         img_mask.gameObject.SetActive(false);
@@ -83,7 +81,7 @@ public class BagSelect : MonoBehaviour, IPointerClickHandler
             return;
         }
 
-        string name = TableManager.Instance.ItemTable.GetData(playerItem.Id).Name;
+        string name = TableManager.tables.TbItem.Get(playerItem.Id).Name;
         if (txt_magic == null) Debug.Log("txt_magic == null");
         txt_magic.text = name.Length > 13 ? name.Substring(0, 12) + "..." : name;
         img_bg.color = playerItem.Id % 1000 <= 900 ? color1 : color2;

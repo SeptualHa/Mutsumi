@@ -15,7 +15,8 @@ public class PlayerItem
         Count = count;
         NewGet = true;
         if (Id == 10001) UICoinController.Instance.UpdateCoinCount(Count);
-        //if (Id == 10002) UIDustController.Instance.UpdateDustCount(Count);
+
+        GlobalManager.Instance.CheckItemUnlock(id);
     }
 
     public void UpdateCount(int count)
@@ -45,6 +46,7 @@ public class PlayerItem
         }*/
         else EquipItem.Instance.CheckEquipItem(Id, Count);
     }
+
 }
 
 
@@ -66,7 +68,7 @@ public class BagManager : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -88,22 +90,7 @@ public class BagManager : MonoBehaviour
             return;
         }
 
-        /* 显示prompt */
-        if (count > 0)
-        {
-            switch (showPromptType)
-            {
-                case 0: break;
-                case 1:
-                    UISidePrompt.Instance.TryShowNewPrompt(TableManager.Instance.ItemTable.GetData(id).Name, count.ToString());
-                    break;
-                case 2:
-                    UISidePrompt.Instance.TryShowNewPrompt(TableManager.Instance.ItemTable.GetData(id).Name, count.ToString());
-                    break;
-                default: break;
-            }
-        }
-
+        Debug.Log($"UpdatePlayerItems() > id = {id}, count = {count}");
 
         int i;
         for (i = 0; i < PlayerItems.Count; i++)
@@ -111,11 +98,18 @@ public class BagManager : MonoBehaviour
             // 物品已拥有
             if (PlayerItems[i].Id.Equals(id))
             {
+                /* 物品唯一，不可多次获取 */
+                if (count > 0 && TableManager.tables.TbItem.Get(id).OnlyOne)
+                {
+                    Debug.LogWarning($"重复获得唯一物品 id = {id}");
+                    return;
+                }
+
                 /* 更新已有物品 */
                 PlayerItems[i].UpdateCount(count);
 
                 /* 物品数量变为0，且物品不能自动补充 */
-                if (PlayerItems[i].Count <= 0 && !TableManager.Instance.ItemTable.GetData(id).AutoSupply)
+                if (PlayerItems[i].Count <= 0 && !TableManager.tables.TbItem.Get(id).AutoSupply)
                 {
                     /* 从背包里移除 */
                     Debug.Log("物品用尽，从背包移除：" + PlayerItems[i].Id);
@@ -136,6 +130,33 @@ public class BagManager : MonoBehaviour
         //PlayerItems.Add(new PlayerItem(id, count));
         PlayerItems.Insert(i, new PlayerItem(id, count));
         SaveData();
+
+
+        /* 不显示获取tips */
+        if (!TableManager.tables.TbItem.Get(id).CanShowPrompt)
+        {
+            Debug.LogWarning($"不显示获取tips id = {id}");
+            return;
+        }
+        /* 未解锁魔法时获取魔法 */
+        if (!PlayerDataManager.Instance.ActivePlayerData.UnlockMagic && id / 1000 == 14)
+        {
+            Debug.LogWarning($"未解锁魔法时获取魔法 id = {id}");
+            PlayerDataManager.Instance.ActivePlayerData.LockedMagics.Add(id);
+            return;
+        }
+        /* 检查显示获取tips */
+        switch (showPromptType)
+        {
+            case 0: break;
+            case 1:
+                UISidePrompt.Instance.TryShowNewPrompt(TableManager.tables.TbItem.Get(id).Name, count.ToString());
+                break;
+            case 2:
+                UISidePrompt.Instance.TryShowNewPrompt(TableManager.tables.TbItem.Get(id).Name, count.ToString());
+                break;
+            default: break;
+        }
     }
 
     void InitiateUICoin()
@@ -170,7 +191,7 @@ public class BagManager : MonoBehaviour
         List<PlayerItem> list = new List<PlayerItem>();
         foreach (PlayerItem item in PlayerItems)
         {
-            if (item.Id % 10000 / 1000 == type)
+            if (item.Id % 10000 / 1000 == type && (item.Count > 0 || TableManager.tables.TbItem.Get(item.Id).AutoSupply))
             {
                 list.Add(item);
             }
@@ -181,6 +202,23 @@ public class BagManager : MonoBehaviour
         }
 
         return list;
+    }
+
+    public int GetItemCount(int id)
+    {
+        int i;
+        for (i = 0; i < PlayerItems.Count; i++)
+        {
+            if (PlayerItems[i].Id.Equals(id))
+            {
+                // 物品已拥有
+                return PlayerItems[i].Count;
+
+            }
+            // 根据排序得知物品未拥有
+            if (PlayerItems[i].Id > id) break;
+        }
+        return 0;
     }
 
 }

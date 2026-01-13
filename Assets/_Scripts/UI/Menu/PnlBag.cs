@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -75,11 +74,41 @@ public class PnlBag : MonoBehaviour
 
     void LastToggle(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        SwitchToggleOn(currentToggleIndex == 0 ? toggles.Count - 1 : currentToggleIndex - 1);
+        int cur = currentToggleIndex;
+        DoLastToggle();
+
+        void DoLastToggle()
+        {
+            int target = cur == 0 ? toggles.Count - 1 : cur - 1;
+            if (toggles[target].gameObject.activeInHierarchy)
+            {
+                SwitchToggleOn(target);
+            }
+            else
+            {
+                cur = target;
+                DoLastToggle();
+            }
+        }
     }
     void NextToggle(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
-        SwitchToggleOn(currentToggleIndex == toggles.Count - 1 ? 0 : currentToggleIndex + 1);
+        int cur = currentToggleIndex;
+        DoNextToggle();
+
+        void DoNextToggle()
+        {
+            int target = cur == toggles.Count - 1 ? 0 : cur + 1;
+            if (toggles[target].gameObject.activeInHierarchy)
+            {
+                SwitchToggleOn(target);
+            }
+            else
+            {
+                cur = target;
+                DoNextToggle();
+            }
+        }
     }
     void UICancel(UnityEngine.InputSystem.InputAction.CallbackContext obj)
     {
@@ -282,12 +311,12 @@ public class PnlBag : MonoBehaviour
         }
         else
         {
-            txt_namebg.text = TableManager.Instance.ItemTable.GetData(pItem.Id).Name;
+            txt_namebg.text = TableManager.tables.TbItem.Get(pItem.Id).Name;
             txt_name.text = txt_namebg.text;
-            txt_type.text = GetTypeName(TableManager.Instance.ItemTable.GetData(pItem.Id).Type);
+            txt_type.text = GetTypeName(TableManager.tables.TbItem.Get(pItem.Id).Type);
             txt_count.text = pItem.Count.ToString();
 
-            string[] descriptions = TableManager.Instance.ItemTable.GetData(pItem.Id).Description.Split('&');
+            string[] descriptions = TableManager.tables.TbItem.Get(pItem.Id).Description.Split('&');
             txt_descripion1.text = descriptions[0].Replace("\\n", "\n");
             txt_descripion2.text = descriptions.Length > 1 ? descriptions[1].Replace("\\n", "\n") : "";
 
@@ -296,7 +325,7 @@ public class PnlBag : MonoBehaviour
             if (pItem.Id / 1000 == 14)
             {
                 cost_for_magic.SetActive(true);
-                int[] cost = TableManager.Instance.ItemTable.GetData(pItem.Id).UseCost;
+                int[] cost = TableManager.tables.TbItem.Get(pItem.Id).UseCost.ToArray();
                 if (cost[0] == 999)
                 {
                     txt_cost.color = color2;

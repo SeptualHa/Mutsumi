@@ -29,7 +29,6 @@ public class Check : Interactable
     public override void OnInteractExit()
     {
         base.OnInteractExit();
-        TriggerCanInteract(true);
     }
 
     public override bool OnInteractFixedUpdate()

@@ -25,7 +25,7 @@ public class UIDustController : MonoBehaviour
             return;
         }
 
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
     /* ²ÎÊý */
@@ -76,6 +76,7 @@ public class UIDustController : MonoBehaviour
 
     public void InitiateDust()
     {
+        if (currentDust < initDust) currentDust = initDust;
         slider.value = currentDust / maxDust;
         UpdateSplits();
 
@@ -85,9 +86,9 @@ public class UIDustController : MonoBehaviour
 
     public void ResetDust()
     {
-        Debug.Log($"1 currentDust = {currentDust}, initDust = {initDust}");
+        //Debug.Log($"1 currentDust = {currentDust}, initDust = {initDust}");
         if (currentDust < initDust) UpdateDustTo(initDust);
-        Debug.Log($"2 currentDust = {currentDust}, initDust = {initDust}");
+        //Debug.Log($"2 currentDust = {currentDust}, initDust = {initDust}");
     }
 
     public void UpdateDust(float value)

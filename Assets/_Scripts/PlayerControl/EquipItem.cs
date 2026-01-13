@@ -1,9 +1,5 @@
-using GDT;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class EquipItem : MonoBehaviour
 {
@@ -30,7 +26,7 @@ public class EquipItem : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -52,7 +48,7 @@ public class EquipItem : MonoBehaviour
     }
 
     [SerializeField] private int currentItemIndex;
-    private DRItem currentDRItem;
+    private cfg.mtm.Item currentMtmItem;
 
 
     private void Start()
@@ -64,7 +60,7 @@ public class EquipItem : MonoBehaviour
         currentItemIndex = -1;
         if (equippedCount == 0)
         {
-            currentDRItem = null;
+            currentMtmItem = null;
             UIItemController.Instance.UpdateItems();
         }
         else
@@ -77,7 +73,7 @@ public class EquipItem : MonoBehaviour
     {
         //Debug.Log("current item index = " + index);
         currentItemIndex = index;
-        if (index > -1) currentDRItem = TableManager.Instance.ItemTable.GetData(equippedItems[currentItemIndex].Id);
+        if (index > -1) currentMtmItem = TableManager.tables.TbItem.Get(equippedItems[currentItemIndex].Id);
 
         UIItemController.Instance.UpdateItems();
         //PlayerController.Instance.OverrideAnimator("item", (AnimationClip)Resources.Load(currentDRItem.AnimClip));
@@ -127,10 +123,10 @@ public class EquipItem : MonoBehaviour
         /* 检查道具数量 > 0 */
         if (equippedItems[currentItemIndex].Count == 0) return false;
         /* 检查道具是否可用 */
-        if (!currentDRItem.Usable) return false;
+        if (!currentMtmItem.Usable) return false;
         /* 检查道具在空中或地面是否可用 */
-        if (air && !currentDRItem.UsableAir) return false;
-        if (!air && !currentDRItem.UsableGround) return false;
+        if (air && !currentMtmItem.UsableAir) return false;
+        if (!air && !currentMtmItem.UsableGround) return false;
         return true;
     }
 
@@ -144,14 +140,14 @@ public class EquipItem : MonoBehaviour
             return;
         }*/
 
-        Debug.Log(">>> use item: " + currentDRItem.Name);
-        AnyEffect.Instance.anyEffects[(EAnyEffect)Enum.Parse(typeof(EAnyEffect), currentDRItem.OnUse)].Invoke(currentDRItem.OnUseArg);
+        Debug.Log(">>> use item: " + currentMtmItem.Name);
+        AnyEffect.Instance.anyEffects[(EAnyEffect)Enum.Parse(typeof(EAnyEffect), currentMtmItem.OnUse)].Invoke(currentMtmItem.OnUseArg.ToArray());
         BagManager.Instance.UpdatePlayerItems(equippedItems[currentItemIndex].Id, -1);
     }
 
     public void PlayItemAnimation()
     {
-        animator.Play(currentDRItem.AnimClip);
+        animator.Play(currentMtmItem.AnimClip);
     }
     public void EndItemAnimation()
     {
@@ -169,20 +165,22 @@ public class EquipItem : MonoBehaviour
     /* 物品变化影响 */
     public void CheckEquipItem(int id, int count)
     {
-        foreach (var item in equippedItems)
+        for(int i = 0; i < equippedItems.Length; i++)
         {
-            if (item.Id == id)
+            if (equippedItems[i].Id == id)
             {
-                item.Count = count;
                 /* 物品数量变为0，且物品不能自动补充 */
-                if (count <= 0 && !TableManager.Instance.ItemTable.GetData(id).AutoSupply)
+                if (count <= 0 && !TableManager.tables.TbItem.Get(id).AutoSupply)
                 {
                     /* 从装备里移除，切换当前item（并更新ui） */
-                    item.Id = 0;
+
+                    equippedItems[i] = null;
+
                     SwitchNextItem();
                 }
-                else if (item.Equals(equippedItems[currentItemIndex]))
+                else if (equippedItems[i].Equals(equippedItems[currentItemIndex]))
                 {
+                    equippedItems[i].Count = count;
                     /* 更新UI显示数量 */
                     UIItemController.Instance.UpdateCurrentItemCount(count.ToString());
                 }
@@ -198,9 +196,9 @@ public class EquipItem : MonoBehaviour
     {
         if (currentItemIndex > -1)
         {
-            name = currentDRItem.Name;
+            name = currentMtmItem.Name;
             count = equippedItems[currentItemIndex].Count.ToString();
-            imgPath = currentDRItem.Image;
+            imgPath = currentMtmItem.Image;
             return true;
         }
         else
@@ -222,8 +220,8 @@ public class EquipItem : MonoBehaviour
         }
         else
         {
-            nextImgPath = TableManager.Instance.ItemTable.GetData(equippedItems[FindNextItemIndex()].Id).Image;
-            lastImgPath = TableManager.Instance.ItemTable.GetData(equippedItems[FindLastItemIndex()].Id).Image;
+            nextImgPath = TableManager.tables.TbItem.Get(equippedItems[FindNextItemIndex()].Id).Image;
+            lastImgPath = TableManager.tables.TbItem.Get(equippedItems[FindLastItemIndex()].Id).Image;
             return true;
         }
     }

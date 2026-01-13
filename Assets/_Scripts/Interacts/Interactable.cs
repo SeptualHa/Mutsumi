@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public enum e_InteractableType
 {
-    DoNotShow, PickUp, Check, Touch, Speach, Rest, Enter, Exit
+    DoNotShow, PickUp, Check, Touch, Talk, Rest, Enter, Exit
 }
 
 
@@ -14,6 +14,7 @@ public class Interactable : MonoBehaviour
 {
     public e_InteractableType type;
     public bool CanInteract = true;  // 该物品是否可被互动，只与物品状态有关
+    public bool PressCanInteract = false;  // 按住互动键是否可被互动
     public bool AutoInteract = false;  // 自动产生互动 
     public bool EnterInteracting = true;  // 该物品互动后是否进入一个持续状态
     public bool ResetInteractable = false;  // 互动结束后可以再次互动
@@ -29,6 +30,8 @@ public class Interactable : MonoBehaviour
     public UnityEvent OnInteract;
     [Tooltip("动画播放期间调用")]
     public UnityEvent OnAnimationRaiseEvent = new UnityEvent();
+    [Tooltip("互动结束后调用")]
+    public UnityEvent OnInteractEnd;
 
 
     protected void OnEnable()
@@ -52,7 +55,13 @@ public class Interactable : MonoBehaviour
     public void TriggerCanInteract(bool canInteract)
     {
         CanInteract = canInteract;
-        col.enabled = CanInteract;
+        col.enabled = canInteract;
+        if (canInteract)
+        {
+            Vector2 offset = col.offset;
+            col.offset = Vector2.left;
+            col.offset = offset;
+        }
     }
 
 
@@ -70,7 +79,7 @@ public class Interactable : MonoBehaviour
                 OnInteract.Invoke();
 
                 /* 玩家状态 */
-                PlayerController.Instance.ForcedInteract();
+                PlayerController.Instance.ForcedInteract(NextState);
                 return;
             }
 
@@ -91,8 +100,10 @@ public class Interactable : MonoBehaviour
 
     public void SetHighLine(bool show = true)
     {
+        /*
         if (!GameSOManager.Instance) return;
         spriteRenderer.material = show ? GameSOManager.Instance.interactablSO.highlightMaterial : GameSOManager.Instance.interactablSO.normalMaterial;
+        */
     }
 
     public virtual void DoOnInteract()
@@ -102,6 +113,13 @@ public class Interactable : MonoBehaviour
         if (EnterInteracting)
         {
             PlayerController.Instance.SetCurrentInteracting(this);
+        }
+        else
+        {
+            if (!ResetInteractable)
+            {
+                TriggerCanInteract(false);
+            }
         }
     }
 
@@ -120,6 +138,8 @@ public class Interactable : MonoBehaviour
         {
             PlayerController.Instance.SetInvulnerableFalse();
         }
+
+        OnInteractEnd.Invoke();
     }
     public virtual bool OnInteractFixedUpdate()
     {

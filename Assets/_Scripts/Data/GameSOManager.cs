@@ -21,6 +21,7 @@ public class GameSOManager : MonoBehaviour
 
     public InteractableSO interactablSO;
     public FlyItemSO flyItemSO;
+    public HitEffectSO hitEffectSO;
 
 }
 

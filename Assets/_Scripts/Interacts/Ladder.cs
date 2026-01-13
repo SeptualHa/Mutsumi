@@ -26,6 +26,7 @@ public class Ladder : Interactable
 
     public Ladder()
     {
+        PressCanInteract = true;
         NextState = e_PlayerStateType.Interact;
     }
 

@@ -13,15 +13,22 @@ public class UIWeaponController : MonoBehaviour
         {
             Instance = this;
         }
+
+        animator = GetComponent<Animator>();
     }
+
+    private Animator animator;
 
     [SerializeField] GameObject[] weaponSkills = new GameObject[3];
     public Image weaponImage;
     public Image[] img_masks;
-    public Image[] img_costBgs;
-    public TMP_Text[] txt_costs;
-    public Color cost1, cost2;
-
+    public Image[] img_skillBgs;
+    public Color dustColor, healthColor, freeColor;
+    [Space]
+    [Space]
+    [Header("当前角色标识")]
+    public Image charImage;
+    public Color mtmColor, mtsColor;
 
 
     public void UpdateShowingWeapon(Weapon weapon)
@@ -30,15 +37,19 @@ public class UIWeaponController : MonoBehaviour
         int[] costs;
         bool[] isHpCost;
         bool[] unlocks;
-        weapon.GetWeaponInfo(out img, out costs, out isHpCost,out unlocks);
+        weapon.GetWeaponInfo(out img, out costs, out isHpCost, out unlocks);
 
         /* 武器图标 */
-        //weaponImage.sprite = Resources.Load<Sprite>("Art/Weapon/" + img);
+        weaponImage.sprite = Resources.Load<Sprite>("Art/Weapon/" + img);
+        animator.SetTrigger("alt");
+
+        /* 当前角色标识 */
+        charImage.color = PlayerController.Instance.IsMortis ? mtsColor : mtmColor;
 
         /* 特殊武器隐藏技能 */
         if (unlocks.Length == 0)
         {
-            foreach(var weaponSkill in weaponSkills)
+            foreach (var weaponSkill in weaponSkills)
             {
                 weaponSkill.SetActive(false);
             }
@@ -46,11 +57,13 @@ public class UIWeaponController : MonoBehaviour
         }
 
         /* 通常武器更新技能 */
-        for (int i = 0;i < 3;i++)
+        for (int i = 0; i < 3; i++)
         {
             weaponSkills[i].SetActive(unlocks[i]);
-            img_costBgs[i].color = isHpCost[i] ? cost2 : cost1;
-            txt_costs[i].text = isHpCost[i] ? costs[i] + "%" : costs[i].ToString();
+            //Debug.Log($"isHpCost[{i}] = {isHpCost[i]}");
+            //Debug.Log($"costs[{i}] = {costs[i]}");
+            if (unlocks[i]) img_skillBgs[i].color = isHpCost[i] ? healthColor : costs[i] == 0 ? freeColor : dustColor;
+            //txt_costs[i].text = isHpCost[i] ? costs[i] + "%" : costs[i].ToString();
         }
     }
 

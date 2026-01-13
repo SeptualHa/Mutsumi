@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Parry : MonoBehaviour
 {
+    public GameObject successEffect;
+
     private void OnTriggerEnter2D(Collider2D other)
     {
         Debug.Log("parry");
@@ -13,6 +15,11 @@ public class Parry : MonoBehaviour
         Debug.Log("parry get hit");
         other.GetComponent<Hit>().SetIsParriedTrue();
         UIDustController.Instance.UpdateDust(1f);
-        PlayerController.Instance.SetParrySuccessTrue();
+
+        PlayerController.Instance.ResetAltCharAttack();
+        PlayerController.Instance.SetParrySuccessInvulnerable();
+        GameManager.Instance.SetParryTimeScale();
+
+        successEffect.SetActive(true);
     }
 }

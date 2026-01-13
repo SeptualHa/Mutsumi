@@ -21,6 +21,6 @@ EditorBuildSettings:
     path: Assets/Scenes/4_room.unity
     guid: 4f0616931c3e86e4692211eab1c4dbe8
   - enabled: 1
-    path: Assets/Scenes/5_outdoor.unity
+    path: Assets/Scenes/5_spring_rest.unity
     guid: c5837b596c9e96742b1c28882dd2bb74
   m_configObjects: {}

@@ -59,6 +59,7 @@ public class LifeController : MonoBehaviour
         currentPoise = maxPoise;
         currentDefendPoise = maxDefendPoise;
         IsDead = false;
+        hurt.SetInvulnerableFalse();
     }
 
     public virtual void GetHurt(Hit hit)
@@ -262,7 +263,7 @@ public class LifeController : MonoBehaviour
     }
     protected virtual void Die()
     {
-        hurt.gameObject.layer = 0;
+        hurt.SetInvulnerable();
     }
 
     void UpdateDefendPoise(float deltaDefendPoise)

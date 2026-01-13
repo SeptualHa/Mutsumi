@@ -13,6 +13,7 @@ public class UIStateBarController : MonoBehaviour
     protected RectTransform FrameRect;
     public Image RealFill;
     public Image FloatFill;
+    public GameObject RealMask;
 
     public float IncreaseSpeed;
     public float ReduceSpeed;
@@ -31,6 +32,7 @@ public class UIStateBarController : MonoBehaviour
     {
         RealFill.fillAmount = currentReal / maxValue;
         FloatFill.fillAmount = currentFloat / maxValue;
+        RealMask.SetActive(currentFloat > 0);
     }
 
     /* 更新当前血量 */
@@ -51,12 +53,15 @@ public class UIStateBarController : MonoBehaviour
         {
             if (ReduceSpeed > 0) coroutineFloat = StartCoroutine(ReduceFloat(amount));
             else FloatFill.fillAmount = amount;
+
+            if (amount == 0) RealMask.SetActive(false);
+
             return;
         }
 
         if (amount > FloatFill.fillAmount)
         {
-            if(IncreaseSpeed>0)coroutineFloat = StartCoroutine(IncreaseFloat(amount));
+            if (IncreaseSpeed > 0) coroutineFloat = StartCoroutine(IncreaseFloat(amount));
             else FloatFill.fillAmount = amount;
             return;
         }
@@ -83,7 +88,7 @@ public class UIStateBarController : MonoBehaviour
 
         if (amount > RealFill.fillAmount)
         {
-            if(IncreaseSpeed > 0) coroutineReal = StartCoroutine(IncreaseReal(amount));
+            if (IncreaseSpeed > 0) coroutineReal = StartCoroutine(IncreaseReal(amount));
             else RealFill.fillAmount = amount;
             return;
         }

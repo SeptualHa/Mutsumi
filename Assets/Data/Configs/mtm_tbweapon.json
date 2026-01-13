@@ -1,0 +1,153 @@
+[
+  {
+    "Id": 2001,
+    "Name": "吉他MTS",
+    "Image": "weapon_2001",
+    "UseAttack": true,
+    "Interval": 0.3,
+    "NormalAnimationIndex": [
+      1,
+      2,
+      3
+    ],
+    "UpAnimationIndex": 1,
+    "DownAnimationIndex": 1,
+    "SpecialAnimationIndex": 1,
+    "AltAnimationIndex": 1,
+    "UpUseCost": [
+      999,
+      10
+    ],
+    "DownUseCost": [
+      1,
+      1
+    ],
+    "SpecialUseCost": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "NormalSuperState": [
+      0,
+      0,
+      0
+    ],
+    "OtherSuperState": [
+      0,
+      0
+    ],
+    "NormalAir": [
+      0,
+      0,
+      1
+    ],
+    "OtherAir": [
+      1,
+      2
+    ],
+    "XvAnimationIndex": 1,
+    "XvUseCost": [
+      1,
+      1
+    ]
+  },
+  {
+    "Id": 2002,
+    "Name": "剑MTS",
+    "Image": "weapon_2002",
+    "UseAttack": true,
+    "Interval": 0.05,
+    "NormalAnimationIndex": [
+      4,
+      5
+    ],
+    "UpAnimationIndex": 2,
+    "DownAnimationIndex": 2,
+    "SpecialAnimationIndex": 2,
+    "AltAnimationIndex": 2,
+    "UpUseCost": [
+      1,
+      1
+    ],
+    "DownUseCost": [
+      1,
+      0
+    ],
+    "SpecialUseCost": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "NormalSuperState": [
+      1,
+      1
+    ],
+    "OtherSuperState": [
+      0,
+      1
+    ],
+    "NormalAir": [
+      0,
+      0
+    ],
+    "OtherAir": [
+      1,
+      2
+    ],
+    "XvAnimationIndex": 1,
+    "XvUseCost": [
+      1,
+      1
+    ]
+  },
+  {
+    "Id": 2003,
+    "Name": "吉他MTM",
+    "Image": "weapon_2003",
+    "UseAttack": false,
+    "Interval": 0,
+    "NormalAnimationIndex": [],
+    "UpAnimationIndex": 0,
+    "DownAnimationIndex": 0,
+    "SpecialAnimationIndex": 0,
+    "AltAnimationIndex": 0,
+    "UpUseCost": [],
+    "DownUseCost": [],
+    "SpecialUseCost": [],
+    "NormalSuperState": [],
+    "OtherSuperState": [],
+    "NormalAir": [],
+    "OtherAir": [],
+    "XvAnimationIndex": 2,
+    "XvUseCost": [
+      1,
+      1
+    ]
+  },
+  {
+    "Id": 2004,
+    "Name": "镰刀MTM",
+    "Image": "weapon_2004",
+    "UseAttack": false,
+    "Interval": 0,
+    "NormalAnimationIndex": [],
+    "UpAnimationIndex": 0,
+    "DownAnimationIndex": 0,
+    "SpecialAnimationIndex": 0,
+    "AltAnimationIndex": 0,
+    "UpUseCost": [],
+    "DownUseCost": [],
+    "SpecialUseCost": [],
+    "NormalSuperState": [],
+    "OtherSuperState": [],
+    "NormalAir": [],
+    "OtherAir": [],
+    "XvAnimationIndex": 3,
+    "XvUseCost": [
+      999,
+      10
+    ]
+  }
+]

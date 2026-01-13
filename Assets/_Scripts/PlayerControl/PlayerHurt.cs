@@ -8,9 +8,8 @@ public class PlayerHurt : Hurt
     {
         hurtType = 4;
     }
-    public override void SetInvulnerableFalse()
+    protected override void SetHurtTimeScale()
     {
-        StopCoroutine("InvulnerableCountDown");
-        gameObject.layer = 13;
+        //GameManager.Instance.SetHurtTimeScale();
     }
 }

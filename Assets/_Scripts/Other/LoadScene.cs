@@ -7,6 +7,9 @@ public class LoadScene : MonoBehaviour
     public int TargetSceneIndex = -1;
     public bool HasPlayer;
     public Vector3 TargetPosition;
+    public int TargetFaceDirection = 0;
+    public int cameraBorderIndex = 0;
+    public int cameraFollowIndex = -1;
     public float waitTime = 0.2f;
     private float waitTimeCounter;
     public bool flag;
@@ -37,6 +40,9 @@ public class LoadScene : MonoBehaviour
             if (HasPlayer)
             {
                 GameManager.Instance.SetTargetPosition(TargetPosition);
+                GameManager.Instance.SetTargetFaceDirection(TargetFaceDirection);
+                GameManager.Instance.SetCameraBorderIndex(cameraBorderIndex);
+                GameManager.Instance.SetCameraFollowIndex(cameraFollowIndex);
             }
         }
 

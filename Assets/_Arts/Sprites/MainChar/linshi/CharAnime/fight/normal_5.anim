@@ -30,7 +30,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.1
+        time: 0.083333336
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -39,7 +39,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.15
+        time: 0.20833333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -58,19 +58,19 @@ AnimationClip:
   - curve:
     - time: 0
       value: {fileID: 21300000, guid: 833eafe19a3ab2547be2a4c54a55b289, type: 3}
-    - time: 0.1
+    - time: 0.083333336
       value: {fileID: 21300000, guid: 12a5905578f928343afd93a371f02644, type: 3}
-    - time: 0.2
+    - time: 0.125
       value: {fileID: 21300000, guid: 15ef2b6b7d6a6c540bc6c19e3079c602, type: 3}
-    - time: 0.3
+    - time: 0.20833333
       value: {fileID: 21300000, guid: 27e411c1ff414724eb56f1a67b11dc06, type: 3}
-    - time: 0.4
+    - time: 0.29166666
       value: {fileID: 21300000, guid: 906343b52ae4ca64797ca3dd8916e622, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
-  m_SampleRate: 20
+  m_SampleRate: 24
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -102,7 +102,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 0.5
+    m_StopTime: 0.375
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
@@ -131,7 +131,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.1
+        time: 0.083333336
         value: 1
         inSlope: Infinity
         outSlope: Infinity
@@ -140,7 +140,7 @@ AnimationClip:
         inWeight: 0
         outWeight: 0
       - serializedVersion: 3
-        time: 0.15
+        time: 0.20833333
         value: 0
         inSlope: Infinity
         outSlope: Infinity
@@ -166,21 +166,21 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.05
+  - time: 0.041666668
     functionName: OnRelease
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.45
+  - time: 0.33333334
     functionName: OnPost
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 0.5
+  - time: 0.375
     functionName: OnAttackNormalEnd
     data: 
     objectReferenceParameter: {fileID: 0}

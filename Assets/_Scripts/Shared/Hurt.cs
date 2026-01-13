@@ -54,6 +54,7 @@ public class Hurt : MonoBehaviour
             }
             IsHurt = true;
             lifeController.GetHurt(hit);
+            SetHurtTimeScale();
         }
 
         if (IsHurt && AutoInvulnerable) SetInvulnerable(hurtInvulnerableTime);
@@ -72,7 +73,7 @@ public class Hurt : MonoBehaviour
         currentHits.Add(hit);
     }
 
-    public bool CheckHitCanHurt(Hit hit)
+    public virtual bool CheckHitCanHurt(Hit hit)
     {
         if ((hit.GetHitType() & hurtType) > 0)
         {
@@ -83,12 +84,13 @@ public class Hurt : MonoBehaviour
 
     public void SetInvulnerable(float time = 0)
     {
+        if (time > 0 && time < invulnerableTime - invulnerableTimeCounter) return;
+
         StopCoroutine("InvulnerableCountDown");
         gameObject.layer = 0;
 
         if (time == 0) return;
 
-        if (time < invulnerableTime - invulnerableTimeCounter) return;
         invulnerableTime = time;
         invulnerableTimeCounter = 0;
         StartCoroutine("InvulnerableCountDown");
@@ -97,7 +99,7 @@ public class Hurt : MonoBehaviour
     public virtual void SetInvulnerableFalse()
     {
         StopCoroutine("InvulnerableCountDown");
-        // gameObject.layer = 13;  // Ö»¶Ô player
+        gameObject.layer = 13;
     }
 
 
@@ -157,5 +159,9 @@ public class Hurt : MonoBehaviour
             yield return null;
         }
         SetInvulnerableFalse();
+    }
+    protected virtual void SetHurtTimeScale()
+    {
+
     }
 }

@@ -1,7 +1,3 @@
-using GDT;
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class EquipMagic : MonoBehaviour
@@ -28,7 +24,7 @@ public class EquipMagic : MonoBehaviour
     }
     void SaveData()
     {
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
 
@@ -37,29 +33,29 @@ public class EquipMagic : MonoBehaviour
 
     public int usingIndex;
     [SerializeField] private PlayerItem[] equippedMagics;
-    private DRItem[] equippedDRItems = new DRItem[4];
+    private cfg.mtm.Item[] equippedMtmItems = new cfg.mtm.Item[4];
     [SerializeField] private bool[] hasEnoughDust = new bool[4];
 
 
     private void Start()
     {
-        UpdateDRItems();
+        UpdateMtmItems();
         UIMagicController.Instance.UpdateMagics();
         UpdateHasEnoughDust();
     }
 
-    void UpdateDRItems()
+    void UpdateMtmItems()
     {
         for (int i = 0; i < equippedMagics.Length; i++)
         {
             if (equippedMagics[i] == null || equippedMagics[i].Id == 0)
             {
-                equippedDRItems[i] = null;
+                equippedMtmItems[i] = null;
                 continue;
             }
-            Debug.Log($"EquipMagic > UpdateDRItems {i} : {equippedMagics[i].Id}");
-            if (TableManager.Instance == null) Debug.Log("TableManager.Instance == null");
-            equippedDRItems[i] = TableManager.Instance.ItemTable.GetData(equippedMagics[i].Id);
+            Debug.Log($"EquipMagic > UpdateMtmItems {i} : {equippedMagics[i].Id}");
+            //if (TableManager.Instance == null) Debug.Log("TableManager.Instance == null");
+            equippedMtmItems[i] = TableManager.tables.TbItem.Get(equippedMagics[i].Id);
         }
     }
 
@@ -73,15 +69,15 @@ public class EquipMagic : MonoBehaviour
                 continue;
             }
 
-            if (equippedDRItems[i].UseCost[0] == 999)
+            if (equippedMtmItems[i].UseCost[0] == 999)
             {
                 /* 检测 hp */
-                if (mode != 2) hasEnoughDust[i] = PlayerLifeController.Instance.HpMoreThan(equippedDRItems[i].UseCost[1]);
+                if (mode != 2) hasEnoughDust[i] = PlayerLifeController.Instance.HpMoreThan(equippedMtmItems[i].UseCost[1]);
             }
             else
             {
                 /* 检测 dust */
-                if (mode != 1) hasEnoughDust[i] = UIDustController.Instance.DustMoreThan(equippedDRItems[i].UseCost[1]);
+                if (mode != 1) hasEnoughDust[i] = UIDustController.Instance.DustMoreThan(equippedMtmItems[i].UseCost[1]);
             }
         }
 
@@ -95,19 +91,19 @@ public class EquipMagic : MonoBehaviour
         /* 检查有无装备魔法或 cost 是否足够 */
         if (!hasEnoughDust[index]) return false;
         /* 检查魔法是否是 mtm 或 mts 专用 */
-        if ((equippedDRItems[index].UsableChar == 1 && PlayerController.Instance.IsMortis)
-            || (equippedDRItems[index].UsableChar == 2 && !PlayerController.Instance.IsMortis))
+        if ((equippedMtmItems[index].UsableChar == 1 && PlayerController.Instance.IsMortis)
+            || (equippedMtmItems[index].UsableChar == 2 && !PlayerController.Instance.IsMortis))
             return false;
         /* 检查魔法在空中或地面是否可用 */
-        if (air && !equippedDRItems[index].UsableAir) return false;
-        if (!air && !equippedDRItems[index].UsableGround) return false;
+        if (air && !equippedMtmItems[index].UsableAir) return false;
+        if (!air && !equippedMtmItems[index].UsableGround) return false;
         usingIndex = index;
         return true;
     }
 
     public bool TryUseMagic(int index)
     {
-        return UIMagicDialogController.Instance.TryUseMagic(equippedDRItems[index]);
+        return UIMagicDialogController.Instance.TryUseMagic(equippedMtmItems[index]);
         //AnyEffect.Instance.anyEffects[(EAnyEffect)Enum.Parse(typeof(EAnyEffect), currentDRItem.OnUse)].Invoke(currentDRItem.OnUseArg);
         //BagManager.Instance.UpdatePlayerItems(equippedItems[currentItemIndex].Id, -1);
     }
@@ -142,10 +138,10 @@ public class EquipMagic : MonoBehaviour
         {
             if (equippedMagics[i] == null || equippedMagics[i].Id == 0) continue;
 
-            names[i] = equippedDRItems[i].Name;
-            isSpMagic[i] = equippedDRItems[i].Id % 1000 > 900;
-            costs[i] = equippedDRItems[i].UseCost[1];
-            isHpCost[i] = equippedDRItems[i].UseCost[0] == 999;
+            names[i] = equippedMtmItems[i].Name;
+            isSpMagic[i] = equippedMtmItems[i].Id % 1000 > 900;
+            costs[i] = equippedMtmItems[i].UseCost[1];
+            isHpCost[i] = equippedMtmItems[i].UseCost[0] == 999;
         }
     }
 
@@ -189,7 +185,7 @@ public class EquipMagic : MonoBehaviour
             equippedMagics[index] = item;
         }
 
-        UpdateDRItems();
+        UpdateMtmItems();
         UIMagicController.Instance.UpdateMagics();
         UpdateHasEnoughDust();
 

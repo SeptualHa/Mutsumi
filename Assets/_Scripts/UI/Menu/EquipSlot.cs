@@ -1,7 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -50,7 +47,7 @@ public class EquipSlot : MonoBehaviour, IPointerClickHandler
         }
         else
         {
-            img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
+            img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.tables.TbItem.Get(playerItem.Id).Image);
             img_item.gameObject.SetActive(true);
             img_mask.gameObject.SetActive(false);
         }
@@ -66,7 +63,7 @@ public class EquipSlot : MonoBehaviour, IPointerClickHandler
         else
         {
             //Debug.Log(TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
-            img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.Instance.ItemTable.GetData(playerItem.Id).Image);
+            img_item.sprite = Resources.Load<Sprite>("Art/Item/" + TableManager.tables.TbItem.Get(playerItem.Id).Image);
             txt_count.text = playerItem.Count.ToString();
             img_item.gameObject.SetActive(true);
             img_mask.gameObject.SetActive(false);
@@ -82,7 +79,7 @@ public class EquipSlot : MonoBehaviour, IPointerClickHandler
         }
         else
         {
-            string name = TableManager.Instance.ItemTable.GetData(playerItem.Id).Name;
+            string name = TableManager.tables.TbItem.Get(playerItem.Id).Name;
             txt_magic.text = name.Length > 13 ? name.Substring(0, 12) + "..." : name;
             img_bg.color = playerItem.Id % 1000 <= 900 ? color1 : color2;
             img_bg.gameObject.SetActive(true);

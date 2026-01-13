@@ -10,9 +10,4 @@ public class EnemyHurt : Hurt
     {
         hurtType = 2;
     }
-    public override void SetInvulnerableFalse()
-    {
-        StopCoroutine("InvulnerableCountDown");
-        gameObject.layer = 13;
-    }
 }

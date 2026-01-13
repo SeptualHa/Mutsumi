@@ -13,6 +13,7 @@ public class UIItemController : MonoBehaviour
         {
             Instance = this;
         }
+        showCanvasGroup = GetComponent<ShowCanvasGroup>();
     }
 
     public TMP_Text txt_name;
@@ -23,6 +24,13 @@ public class UIItemController : MonoBehaviour
     public GameObject nextItem;
     public Image img_lastItem;
     public GameObject lastItem;
+
+    private ShowCanvasGroup showCanvasGroup;
+
+    private void OnEnable()
+    {
+        CheckShowUI();
+    }
 
     public void UpdateItems()
     {
@@ -60,5 +68,26 @@ public class UIItemController : MonoBehaviour
     public void UpdateCurrentItemCount(string count)
     {
         txt_currentCount.text = count;
+    }
+
+
+    public void CheckShowUI()
+    {
+        if (PlayerDataManager.Instance.ActivePlayerData.UnlockEquip)
+        {
+            ShowUI();
+        }
+        else
+        {
+            HideUI();
+        }
+    }
+    void ShowUI()
+    {
+        showCanvasGroup.Show();
+    }
+    void HideUI()
+    {
+        showCanvasGroup.Hide();
     }
 }

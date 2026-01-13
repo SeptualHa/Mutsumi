@@ -1,3 +1,4 @@
+using BehaviorDesigner.Runtime.Tasks.Unity.Math;
 using System.Reflection;
 using UnityEngine;
 using UnityEngine.Events;
@@ -40,6 +41,7 @@ public class Hit : MonoBehaviour
     {
         if (!collision.GetComponent<Hurt>()) return;
         CheckCanHit(collision);
+
     }
 
     public bool CheckCanHit(Collider2D collision)
@@ -51,6 +53,8 @@ public class Hit : MonoBehaviour
         {
             Debug.Log($"OnHit.Invoke()  {name} > {collision.name}");
             OnHit.Invoke(collision);
+            SetHitTimeScale();
+            PlayHitEffect(collision);
             return true;
         }
         return false;
@@ -102,5 +106,25 @@ public class Hit : MonoBehaviour
     public virtual void SetIsParriedTrue()
     {
         isParried = true;
+    }
+    protected virtual void SetHitTimeScale()
+    {
+
+    }
+    protected void PlayHitEffect(Collider2D col)
+    {
+        if (col is BoxCollider2D)
+        {
+            Vector2 center = col.transform.position;
+            center += col.offset;
+            ParticleSystem obj = Instantiate(GameSOManager.Instance.hitEffectSO[e_HitType.normal]);
+            obj.transform.position = center;
+        }
+        else
+        {
+            Vector3 hitPos = col.bounds.ClosestPoint(transform.position);
+            ParticleSystem obj = Instantiate(GameSOManager.Instance.hitEffectSO[e_HitType.normal]);
+            obj.transform.position = hitPos;
+        }
     }
 }

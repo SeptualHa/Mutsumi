@@ -20,16 +20,22 @@ public class MtmParameter : ScriptableObject
     public float mtsRushSpeed = 900f;
 
     [Header("通用")]
+    public float rushInterval = 1f;
+    public float altInterval = 0.3f;
+    public float altInvulnerableTime = 0.3f;
+    public float parrySuccessInvulnerableTime = 0.5f;
+    public float altCharAttackTime = 1f;
     public float swimSpeed = 250f;
     public float doubleJumpSpeed = 750f;
     public float slideWallSpeed = 60f;
     public float jumpWallSpeed = 300f;
     public float jumpWallTime = 0.2f;
-    public float altCharAttackTime = 1f;
+    public float xvModifier = 1f;
     public float executeModifier_1 = 1f;
     public float executeModifier_2 = 3f;
     public float executeGetDust_1 = 0.1f;
     public float executeGetDust_2 = 0.6f;
+    public float lookVerticalDistance = 3f;
 
     /* 暂时不需要 */
     [Space]

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Net;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Playables;
 
 public class PhysicsCheck : MonoBehaviour
@@ -41,6 +42,9 @@ public class PhysicsCheck : MonoBehaviour
 
     public bool IsInAirflow;
     public bool IsInWater;
+    public bool IsOnElevator;
+    public Transform CurrentElevator;
+    public UnityEvent OnNewElevator;
 
 
     private void FixedUpdate()
@@ -58,6 +62,8 @@ public class PhysicsCheck : MonoBehaviour
         IsOnGround = false;
         IsOnPlatform = true;
 
+        //bool onElevatorFlag = false;
+
         for (int i = 0; i < checkDownPoints.Length; i++)
         {
             if (!checkDownPoints[i])
@@ -70,9 +76,25 @@ public class PhysicsCheck : MonoBehaviour
 
             if (!ray) continue;
 
-            if (!IsOnGround && ray.distance < _checkGroundDistance)
+            if (ray.distance < _checkGroundDistance)
             {
                 IsOnGround = true;
+
+                /* 在电梯上 */
+                if (ray.transform.CompareTag("Elevator"))
+                {
+                    //onElevatorFlag = true;
+                    if (!IsOnElevator)
+                    {
+                        IsOnElevator = true;
+                        Transform parent = ray.transform.GetComponent<ElevatorFloor>().elevatorParent;
+                        if (CurrentElevator != parent)
+                        {
+                            CurrentElevator = parent;
+                            OnNewElevator.Invoke();
+                        }
+                    }
+                }
             }
 
             if (ray.collider.gameObject.layer == 7)
@@ -85,10 +107,25 @@ public class PhysicsCheck : MonoBehaviour
             }
         }
 
+        if (!IsOnGround)
+        {
+            IsOnPlatform = false;
+        }
+
         if (CurrentPlatform && !IsOnPlatform)
         {
             CurrentPlatform = null;
         }
+
+        /* 不在电梯上（改为通过离开较大的触发器来离开电梯） */
+        /*
+        if (!onElevatorFlag && IsOnElevator)
+        {
+            IsOnElevator = false;
+            CurrentElevator = null;
+            OnNewElevator.Invoke();
+        }
+        */
 
         /*if (!IsOnGround)
         {
@@ -169,6 +206,12 @@ public class PhysicsCheck : MonoBehaviour
     {
         if (!checkHeadPoint) return;
 
+        if (!IsOnGround)
+        {
+            IsInTunnel = false;
+            return;
+        }
+
         RaycastHit2D hit = Physics2D.Raycast(checkHeadPoint.position, Vector2.up, _checkHeadDistance, 1 << 6);
 
         if (hit)
@@ -187,12 +230,33 @@ public class PhysicsCheck : MonoBehaviour
         {
             IsInWater = true;
         }
+        /*
+        else if (other.CompareTag("Elevator"))
+        {
+            IsOnElevator = true;
+        }
+        */
     }
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Water"))
         {
             IsInWater = false;
+        }
+        else if (other.CompareTag("Elevator"))
+        {
+            IsOnElevator = false;
+            CurrentElevator = null;
+            OnNewElevator.Invoke();
+        }
+    }
+
+    public void ClearCurrentElevator()
+    {
+        if (IsOnElevator)
+        {
+            CurrentElevator = null;
+            OnNewElevator.Invoke();
         }
     }
 

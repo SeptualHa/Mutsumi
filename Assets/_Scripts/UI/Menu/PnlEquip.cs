@@ -1,8 +1,6 @@
-using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 
@@ -49,6 +47,8 @@ public class PnlEquip : MonoBehaviour
         AutoSelect();
 
         AddInputEvents();
+
+        CheckSlotsNavi();
     }
 
     private void OnDisable()
@@ -205,21 +205,21 @@ public class PnlEquip : MonoBehaviour
         }
         else
         {
-            txt_namebg.text = TableManager.Instance.ItemTable.GetData(pItem.Id).Name;
+            txt_namebg.text = TableManager.tables.TbItem.Get(pItem.Id).Name;
             txt_name.text = txt_namebg.text;
-            txt_type.text = GetTypeName(TableManager.Instance.ItemTable.GetData(pItem.Id).Type);
+            txt_type.text = GetTypeName(TableManager.tables.TbItem.Get(pItem.Id).Type);
             txt_count.text = pItem.Count.ToString();
 
-            string[] descriptions = TableManager.Instance.ItemTable.GetData(pItem.Id).Description.Split('&');
+            string[] descriptions = TableManager.tables.TbItem.Get(pItem.Id).Description.Split('&');
             txt_descripion1.text = descriptions[0].Replace("\\n", "\n");
             txt_descripion2.text = descriptions.Length > 1 ? descriptions[1].Replace("\\n", "\n") : "";
 
             txt_descripion1.gameObject.SetActive(true);
 
-            if(pItem.Id/1000 == 14)
+            if (pItem.Id / 1000 == 14)
             {
                 cost_for_magic.SetActive(true);
-                int[] cost = TableManager.Instance.ItemTable.GetData(pItem.Id).UseCost;
+                int[] cost = TableManager.tables.TbItem.Get(pItem.Id).UseCost.ToArray();
                 if (cost[0] == 999)
                 {
                     txt_cost.color = color2;
@@ -247,6 +247,26 @@ public class PnlEquip : MonoBehaviour
             case 5: return "Ãÿ ‚ŒÔ∆∑";
             case 6: return "¿÷∆◊";
             default: return "-";
+        }
+    }
+
+    public void CheckSlotsNavi()
+    {
+        Selectable up = PlayerDataManager.Instance.ActivePlayerData.UnlockMagic ? MagicSlots[3].GetComponent<Toggle>() : ItemSlots[0].GetComponent<Toggle>();
+        Selectable down = PlayerDataManager.Instance.ActivePlayerData.UnlockMagic ? MagicSlots[0].GetComponent<Toggle>() : CharmSlots[0].GetComponent<Toggle>();
+
+        foreach (var obj in CharmSlots)
+        {
+            Navigation nav = obj.GetComponent<Toggle>().navigation;
+            nav.selectOnUp = up;
+            obj.GetComponent<Toggle>().navigation = nav;
+        }
+
+        foreach (var obj in ItemSlots)
+        {
+            Navigation nav = obj.GetComponent<Toggle>().navigation;
+            nav.selectOnDown = down;
+            obj.GetComponent<Toggle>().navigation = nav;
         }
     }
 }

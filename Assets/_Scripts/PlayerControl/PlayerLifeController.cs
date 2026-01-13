@@ -29,41 +29,20 @@ public class PlayerLifeController : LifeController
         }
 
         PlayerDataManager.Instance.ActivePlayerData.MaxHp = maxHp;
-        PlayerDataManager.Instance.Save();
+        GameManager.Instance.TrySaveData();
     }
 
-    protected override float CurrentHp
-    {
-        get
-        {
-            return PlayerDataManager.Instance.ActivePlayerData.CurrentHp;
-        }
-        set
-        {
-            PlayerDataManager.Instance.ActivePlayerData.CurrentHp = value;
-        }
-    }
 
-    protected float currentFloatHp
-    {
-        get
-        {
-            return PlayerDataManager.Instance.ActivePlayerData.CurrentFloatHp;
-        }
-        set
-        {
-            PlayerDataManager.Instance.ActivePlayerData.CurrentFloatHp = value;
-        }
-    }
+    protected float currentFloatHp;
 
 
     private void Start()
     {
-        UIPlayerHpController.Instance.InitiateBar(CurrentHp, currentFloatHp, maxHp);
+        //UIPlayerHpController.Instance.InitiateBar(CurrentHp, currentFloatHp, maxHp);
     }
     protected override void OnEnable()
     {
-        currentPoise = maxPoise;
+        ResetLifeState();
     }
     protected override void FixedUpdate()
     {
@@ -79,7 +58,8 @@ public class PlayerLifeController : LifeController
         currentFloatHp = maxHp;
         CurrentHp = maxHp;
         currentPoise = maxPoise;
-        IsDead = false; 
+        IsDead = false;
+        hurt.SetInvulnerableFalse();
         PlayerController.Instance.ExitDying();
         UIPlayerHpController.Instance.InitiateBar(CurrentHp, currentFloatHp, maxHp);
     }
@@ -159,7 +139,7 @@ public class PlayerLifeController : LifeController
             }
             else
             {
-                if (!IsDead) PlayerController.Instance.EnterDying();
+                if (!IsDead) GameManager.Instance.OnDying();
             }
         }
         else if (PlayerController.Instance.IsDying)
@@ -174,7 +154,7 @@ public class PlayerLifeController : LifeController
         EquipMagic.Instance.UpdateHasEnoughDust(1);
         EquipWeapon.Instance.UpdateHasEnoughDust(1);
 
-        SaveData(true);
+        //SaveData(true);
     }
 
     protected override void UpdateHp(float deltaHp)
@@ -204,7 +184,7 @@ public class PlayerLifeController : LifeController
         EquipMagic.Instance.UpdateHasEnoughDust(1);
         EquipWeapon.Instance.UpdateHasEnoughDust(1);
 
-        SaveData(true);
+        //SaveData(true);
     }
 
     public void UpdateAnyHpByCost(float delta)

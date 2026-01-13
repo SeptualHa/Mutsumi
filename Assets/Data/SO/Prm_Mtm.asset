@@ -13,23 +13,28 @@ MonoBehaviour:
   m_Name: Prm_Mtm
   m_EditorClassIdentifier: 
   normalGravity: 3
-  fallGravity: 4
-  mtmRunSpeed: 270
-  mtmJumpSpeed: 230
+  fallGravity: 5
+  mtmRunSpeed: 200
+  mtmJumpSpeed: 150
   mtmRushSpeed: 500
-  mtsRunSpeed: 280
-  mtsJumpSpeed: 230
-  mtsRushSpeed: 700
+  mtsRunSpeed: 210
+  mtsJumpSpeed: 170
+  mtsRushSpeed: 650
+  rushInterval: 0.7
+  altInterval: 0.05
+  altInvulnerableTime: 0.2
+  parrySuccessInvulnerableTime: 0.5
+  altCharAttackTime: 0.6
   swimSpeed: 150
   doubleJumpSpeed: 600
-  slideWallSpeed: 60
+  slideWallSpeed: 40
   jumpWallSpeed: 200
   jumpWallTime: 0.2
-  altCharAttackTime: 2
   executeModifier_1: 1.5
   executeModifier_2: 3
   executeGetDust_1: 0.1
   executeGetDust_2: 0.6
+  lookVerticalDistance: 3
   floatSpeed: 200
   ladderSpeed: 150
   ziplineSpeed: 10

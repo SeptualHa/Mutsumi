@@ -1,4 +1,3 @@
-using GDT;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -15,6 +14,7 @@ public class Weapon : MonoBehaviour
     [SerializeField] private bool upUsable;
     [SerializeField] private bool downUsable;
     [SerializeField] private bool specialUsable;
+    [SerializeField] private bool xvUsable;
 
     [Header("¶Á±í")]
     [SerializeField] private int weaponId;
@@ -24,8 +24,8 @@ public class Weapon : MonoBehaviour
     [SerializeField] private bool useAttack;  // ÊÇ·ñÊ¹ÓÃÍ¨ÓÃ¹¥»÷Âß¼­
     [SerializeField] private int attackNormalCombo;
     [SerializeField] PlayerSepcialAttack specialAttack;
-    private DRWeapon drWeapon;
-    private DRWeaponLevel drWeaponLevel;
+    private cfg.mtm.Weapon mtmWeapon;
+    private cfg.mtm.WeaponLevel mtmWeaponLevel;
 
     [SerializeField] private PlayerHit[] playerHits;
 
@@ -34,8 +34,16 @@ public class Weapon : MonoBehaviour
 
     [SerializeField] private float attackNormalComboTime = 0.5f; // ¹Ì¶¨
 
-    private int attackNormalCounter;
+    [SerializeField] private int attackNormalCounter;
     private Coroutine resetComboCountDown;
+
+    [SerializeField] private bool inInterval;
+    public bool InInterval
+    {
+        get { return inInterval; }
+    }
+
+
 
     public bool UseAttack
     {
@@ -65,17 +73,17 @@ public class Weapon : MonoBehaviour
 
     public void InitiateTableData()
     {
-        drWeapon = TableManager.Instance.WeaponTable.GetData(weaponId);
-        drWeaponLevel = TableManager.Instance.WeaponLevelTable.GetData(weaponId * 10 + weaponLevel);
-        useAttack = drWeapon.UseAttack;
+        mtmWeapon = TableManager.tables.TbWeapon.Get(weaponId);
+        mtmWeaponLevel = TableManager.tables.TbWeaponLevel.Get(weaponId * 10 + weaponLevel);
+        useAttack = mtmWeapon.UseAttack;
         SetHitsData();
 
         // ÆÕÍ¨¹¥»÷Á¬»÷´ÎÊý
-        attackNormalCombo = drWeapon.NormalAnimationIndex.Length;
+        attackNormalCombo = mtmWeapon.NormalAnimationIndex.Count;
 
         /*
         // ÌØÊâ¹¥»÷Ä£×é¼ÓÔØ
-        gameObject.AddComponent(Type.GetType(drWeapon.SAtkName));
+        gameObject.AddComponent(Type.GetType(mtmWeapon.SAtkName));
         specialAttack = GetComponent<PlayerSepcialAttack>();
         // ÉËº¦ºÍÉËº¦¹¹³É
         InitiateDamage();
@@ -83,7 +91,7 @@ public class Weapon : MonoBehaviour
     }
     void SetHitsData()
     {
-        basicDamage = drWeaponLevel.Damage;
+        basicDamage = mtmWeaponLevel.Damage;
 
         if (!useAttack)
         {
@@ -134,50 +142,62 @@ public class Weapon : MonoBehaviour
 
     public void UpdateHasEnoughDust(int mode = 0) // 0:¼ì²âËùÓÐ  1:¼ì²âhp  2:¼ì²âdust
     {
+        /* x+v¹¥»÷ */
+        if (mtmWeapon.XvUseCost[0] == 999)
+        {
+            // ¼ì²â hp 
+            if (mode != 2) xvUsable = PlayerLifeController.Instance.HpMoreThan(mtmWeapon.XvUseCost[1]);
+        }
+        else
+        {
+            // ¼ì²â dust
+            if (mode != 1) xvUsable = UIDustController.Instance.DustMoreThan(mtmWeapon.XvUseCost[1]);
+        }
+
         if (!useAttack) { return; }
 
         /* ÉÏ¹¥»÷ */
         if (unlockWeaponSkills[0])
         {
-            if (drWeapon.UpUseCost[0] == 999)
+            if (mtmWeapon.UpUseCost[0] == 999)
             {
                 // ¼ì²â hp 
-                if (mode != 2) upUsable = PlayerLifeController.Instance.HpMoreThan(drWeapon.UpUseCost[1]);
+                if (mode != 2) upUsable = PlayerLifeController.Instance.HpMoreThan(mtmWeapon.UpUseCost[1]);
             }
             else
             {
                 // ¼ì²â dust
-                if (mode != 1) upUsable = UIDustController.Instance.DustMoreThan(drWeapon.UpUseCost[1]);
+                if (mode != 1) upUsable = UIDustController.Instance.DustMoreThan(mtmWeapon.UpUseCost[1]);
             }
         }
 
         /* ÏÂ¹¥»÷ */
         if (unlockWeaponSkills[1])
         {
-            if (drWeapon.DownUseCost[0] == 999)
+            if (mtmWeapon.DownUseCost[0] == 999)
             {
-                //¼ì²â hp 
-                if (mode != 2) downUsable = PlayerLifeController.Instance.HpMoreThan(drWeapon.DownUseCost[1]);
+                // ¼ì²â hp 
+                if (mode != 2) downUsable = PlayerLifeController.Instance.HpMoreThan(mtmWeapon.DownUseCost[1]);
             }
             else
             {
                 // ¼ì²â dust
-                if (mode != 1) downUsable = UIDustController.Instance.DustMoreThan(drWeapon.DownUseCost[1]);
+                if (mode != 1) downUsable = UIDustController.Instance.DustMoreThan(mtmWeapon.DownUseCost[1]);
             }
         }
 
         /* ÌØÊâ¹¥»÷ */
         if (unlockWeaponSkills[2])
         {
-            if (drWeapon.SpecialUseCost[0] == 999)
+            if (mtmWeapon.SpecialUseCost[0] == 999)
             {
-                //¼ì²â hp 
-                if (mode != 2) specialUsable = PlayerLifeController.Instance.HpMoreThan(drWeapon.SpecialUseCost[1]);
+                // ¼ì²â hp 
+                if (mode != 2) specialUsable = PlayerLifeController.Instance.HpMoreThan(mtmWeapon.SpecialUseCost[1]);
             }
             else
             {
                 // ¼ì²â dust
-                if (mode != 1) specialUsable = UIDustController.Instance.DustMoreThan(drWeapon.SpecialUseCost[1]);
+                if (mode != 1) specialUsable = UIDustController.Instance.DustMoreThan(mtmWeapon.SpecialUseCost[1]);
             }
         }
 
@@ -220,20 +240,20 @@ public class Weapon : MonoBehaviour
     {
         if (type == 0)
         {
-            return drWeapon.NormalSuperState[attackNormalCounter] == 1;
+            return mtmWeapon.NormalSuperState[attackNormalCounter] == 1;
         }
         else if (type == 1)
         {
-            return drWeapon.OtherSuperState[index] == 1;
+            return mtmWeapon.OtherSuperState[index] == 1;
         }
 
         return false;
     }
     public bool CheckCanAttackGround(int index) // ÅÐ¶Ï¿ÕÖÐ»òµØÃæ
     {
-        if (index >= drWeapon.OtherAir.Length) return false;
+        if (index >= mtmWeapon.OtherAir.Count) return false;
 
-        int otherAir = drWeapon.OtherAir[index];
+        int otherAir = mtmWeapon.OtherAir[index];
         if (otherAir == 0) return true;
         if (otherAir == 1 && PlayerController.Instance.CanAttackGround()) return true;
         if (otherAir == 2 && PlayerController.Instance.CanAttackAir()) return true;
@@ -257,6 +277,26 @@ public class Weapon : MonoBehaviour
             default: return false;
         }
     }
+    public bool CheckCanXvAttackConsume()
+    {
+        return xvUsable;
+    }
+
+
+    /* ¿ªÊ¼¼ÆÊ± -> ¹¥»÷ÀäÈ´¼ä¸ô */
+    public void StartAttackInterval(bool normal)
+    {
+        if (normal && attackNormalCounter != 0) return;
+
+        inInterval = true;
+        StopCoroutine(IEStartAttackInterval());
+        StartCoroutine(IEStartAttackInterval());
+    }
+    IEnumerator IEStartAttackInterval()
+    {
+        yield return new WaitForSeconds(mtmWeapon.Interval);
+        inInterval = false;
+    }
 
 
     public void ExitAttackAnimation()
@@ -268,40 +308,58 @@ public class Weapon : MonoBehaviour
     public void AttackNormal()
     {
         if (resetComboCountDown != null) StopCoroutine(resetComboCountDown);
-
-        int normalAir = drWeapon.NormalAir[attackNormalCounter];
+        /*
+        int normalAir = mtmWeapon.NormalAir[attackNormalCounter];
         if ((normalAir == 1 && !PlayerController.Instance.CanAttackGround()) || (normalAir == 2 && !PlayerController.Instance.CanAttackAir()))
         {
             attackNormalCounter = 1;
         }
-        else attackNormalCounter++;
+        else */attackNormalCounter++;
+
 
         PlayerController.Instance.EnableSpriteRenderer(false);
-        charAnimator.Play("normal_" + drWeapon.NormalAnimationIndex[attackNormalCounter - 1]);
+        charAnimator.Play("normal_" + mtmWeapon.NormalAnimationIndex[attackNormalCounter - 1]);
         //weaponAnimator.Play("normal_" + attackNormalCounter);
+
+
+        /* Ò»¶ÎÁ¬»÷½áÊø */
         if (attackNormalCounter == attackNormalCombo) attackNormalCounter = 0;
+
+        
+        else
+        {
+            int normalAir = mtmWeapon.NormalAir[attackNormalCounter];
+            if ((normalAir == 1 && !PlayerController.Instance.CanAttackGround())
+                || (normalAir == 2 && !PlayerController.Instance.CanAttackAir())) attackNormalCounter = 0;
+        }
+        
     }
     public void AttackUp()
     {
-        consumeDust = drWeapon.UpUseCost;
+        consumeDust = mtmWeapon.UpUseCost.ToArray();
 
         //PlayerController.Instance.EnableSpriteRenderer(false);
-        charAnimator.Play("up_" + drWeapon.UpAnimationIndex, 0, 0);
+        charAnimator.Play("up_" + mtmWeapon.UpAnimationIndex, 0, 0);
         //weaponAnimator.Play("up", 0, 0);
     }
     public void AttackDown()
     {
-        consumeDust = drWeapon.DownUseCost;
+        consumeDust = mtmWeapon.DownUseCost.ToArray();
 
         //PlayerController.Instance.EnableSpriteRenderer(false);
-        charAnimator.Play("down_" + drWeapon.DownAnimationIndex, 0, 0);
+        charAnimator.Play("down_" + mtmWeapon.DownAnimationIndex, 0, 0);
         //weaponAnimator.Play("down", 0, 0);
     }
     public void AttackAlt()
     {
         //PlayerController.Instance.EnableSpriteRenderer(false);
-        charAnimator.Play("alt_" + drWeapon.AltAnimationIndex, 0, 0);
+        charAnimator.Play("alt_" + mtmWeapon.AltAnimationIndex, 0, 0);
         //weaponAnimator.Play("down", 0, 0);
+    }
+    public void XvAttack()
+    {
+        consumeDust = mtmWeapon.XvUseCost.ToArray();
+        charAnimator.Play("xv_" + mtmWeapon.XvAnimationIndex, 0, 0);
     }
 
     public void StartResetCombo()
@@ -334,7 +392,7 @@ public class Weapon : MonoBehaviour
     }
     public void SpecialAttack()
     {
-        consumeDust = drWeapon.SpecialUseCost;
+        consumeDust = mtmWeapon.SpecialUseCost.ToArray();
 
         specialAttack.SwitchState(1);
     }
@@ -352,7 +410,7 @@ public class Weapon : MonoBehaviour
     }
     public void PlayerSAtkAnimation(int step)
     {
-        charAnimator.Play("special_" + drWeapon.SpecialAnimationIndex + "_" + step, 0, 0);
+        charAnimator.Play("special_" + mtmWeapon.SpecialAnimationIndex + "_" + step, 0, 0);
         //weaponAnimator.Play("special_" + step, 0, 0);
     }
     public void SetAnimatorValue(float value)
@@ -384,7 +442,8 @@ public class Weapon : MonoBehaviour
         if (consumeDust[0] == 999)
         {
             /* ¼õÉÙÑªÁ¿ */
-            PlayerLifeController.Instance.UpdateAnyHpByCost(consumeDust[1] * -1);
+            float delta = consumeDust[1] * -0.01f;
+            PlayerLifeController.Instance.UpdateAnyHpByCost(delta);
         }
         else
         {
@@ -397,18 +456,18 @@ public class Weapon : MonoBehaviour
     /* state UI */
     public void GetWeaponInfo(out string img, out int[] costs, out bool[] isHpCost, out bool[] unlocks)
     {
-        img = "aaa";
+        img = mtmWeapon.Image;
         costs = new int[3];
         isHpCost = new bool[3];
         unlocks = unlockWeaponSkills;
 
         if (!useAttack) return;
 
-        costs[0] = drWeapon.UpUseCost[1];
-        costs[1] = drWeapon.DownUseCost[1];
-        costs[2] = drWeapon.SpecialUseCost[1];
-        isHpCost[0] = drWeapon.UpUseCost[0] == 999;
-        isHpCost[1] = drWeapon.DownUseCost[0] == 999;
-        isHpCost[2] = drWeapon.SpecialUseCost[0] == 999;
+        costs[0] = mtmWeapon.UpUseCost[1];
+        costs[1] = mtmWeapon.DownUseCost[1];
+        costs[2] = mtmWeapon.SpecialUseCost[1];
+        isHpCost[0] = mtmWeapon.UpUseCost[0] == 999;
+        isHpCost[1] = mtmWeapon.DownUseCost[0] == 999;
+        isHpCost[2] = mtmWeapon.SpecialUseCost[0] == 999;
     }
 }

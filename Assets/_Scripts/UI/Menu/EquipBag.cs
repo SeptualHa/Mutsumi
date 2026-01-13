@@ -7,15 +7,16 @@ using UnityEngine.UI;
 
 public class EquipBag : MonoBehaviour
 {
-    public static EquipBag Instance;
-    private void Awake()
-    {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-    }
-
+    /*
+     public static EquipBag Instance;
+     private void Awake()
+     {
+         if (Instance == null)
+         {
+             Instance = this;
+         }
+     }
+    */
 
     [SerializeField] int showingType; // 2物品，3护符，4魔法
     [SerializeField] int currentIndex;
@@ -33,7 +34,7 @@ public class EquipBag : MonoBehaviour
 
     private void OnEnable()
     {
-        playerItem = null;
+        //playerItem = null;
         AddInputEvents();
     }
     private void OnDisable()
@@ -61,7 +62,7 @@ public class EquipBag : MonoBehaviour
     }
     public void OnSubmit()
     {
-        if(playerItem == null || playerItem.Id == 0) return;
+        if (playerItem == null || playerItem.Id == 0) return;
 
         switch (showingType)
         {
@@ -209,7 +210,7 @@ public class EquipBag : MonoBehaviour
     {
         EquipSelect[] selectList = showingType != 4 ? ctt_normal.GetComponentsInChildren<EquipSelect>(false) : ctt_magic.GetComponentsInChildren<EquipSelect>(false);
 
-        if(selectList.Length == 0)
+        if (selectList.Length == 0)
         {
             PnlEquip.Instance.UpdateRight(null);
             msg_blank.SetActive(true);
@@ -217,7 +218,7 @@ public class EquipBag : MonoBehaviour
         }
         msg_blank.SetActive(false);
 
-        
+
         foreach (var item in selectList)
         {
             item.GetComponent<Toggle>().isOn = false;

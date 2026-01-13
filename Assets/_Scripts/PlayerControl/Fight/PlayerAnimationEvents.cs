@@ -73,6 +73,10 @@ public class PlayerAnimationEvents : MonoBehaviour
     {
         EquipWeapon.Instance.SwitchWeapon();
     }
+    void SetInvulnerable(float time)
+    {
+        PlayerController.Instance.SetInvulnerable(time);
+    }
 
     void SetDoCheckLandTrue()
     {

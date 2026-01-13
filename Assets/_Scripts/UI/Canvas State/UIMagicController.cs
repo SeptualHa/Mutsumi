@@ -13,6 +13,7 @@ public class UIMagicController : MonoBehaviour
         {
             Instance = this;
         }
+        showCanvasGroup = GetComponent<ShowCanvasGroup>();
     }
 
     public Image[] img_bgs;
@@ -21,6 +22,13 @@ public class UIMagicController : MonoBehaviour
     public Image[] img_costBgs;
     public TMP_Text[] txt_costs;
     public Color magic1, magic2, cost1, cost2;
+
+    private ShowCanvasGroup showCanvasGroup;
+
+    private void OnEnable()
+    {
+        CheckShowUI();
+    }
 
     public void UpdateMagics()
     {
@@ -59,5 +67,25 @@ public class UIMagicController : MonoBehaviour
         {
             img_masks[i].gameObject.SetActive(!hasEnoughDust[i]);
         }
+    }
+
+    public void CheckShowUI()
+    {
+        if (PlayerDataManager.Instance.ActivePlayerData.UnlockMagic)
+        {
+            ShowUI();
+        }
+        else
+        {
+            HideUI();
+        }
+    }
+     void ShowUI()
+    {
+        showCanvasGroup.Show();
+    }
+    void HideUI()
+    {
+        showCanvasGroup.Hide();
     }
 }
